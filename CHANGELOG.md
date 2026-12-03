@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.3 — 2026-12-03
+### Corrigé
+- Export PDF / PowerPoint dans Safari (PDF vide signalé) : les variables de couleur du thème et le fond de chaque diapositive
+  sont écrits directement sur l'image dessinée (Safari ne les transmettait pas), le fond est peint avant le dessin ; le repli
+  par impression tient sur une page portrait comme paysage.
+
 ## 3.4.2 — 2026-12-03
 ### Corrigé
 - PDF vide signalé par l'utilisateur : le Studio vérifie maintenant que chaque diapositive est réellement dessinée (Safari peut

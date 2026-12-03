@@ -87,7 +87,7 @@ function printPdf() {
   document.body.appendChild(f);
   // paper-safe print: whatever the paper size, each slide is scaled to fit a landscape A4/Letter page
   f.srcdoc = built.replace('</head>', '<style>@media print{@page{size:landscape;margin:0}html,body{width:auto!important;background:#fff!important}'
-    + '.stage{width:auto!important}.slide{zoom:.66;break-inside:avoid;page-break-inside:avoid}}</style></head>');
+    + '.stage{width:auto!important}.slide{zoom:.46;break-inside:avoid;page-break-inside:avoid;margin:0 auto 24px}}</style></head>');
   notesState = notesState.filter(n => n[1] !== 'pdfHelp').concat([['fix', 'pdfHelp']]); render();
 }
 async function buildPdf(imgs) {
@@ -132,15 +132,20 @@ async function renderSlides(scale = 1.5, onStep = () => {}, type = 'image/png') 
   const w = frame.contentWindow, d = frame.contentDocument;
   const css = [...d.querySelectorAll('style')].filter(s => s.id !== 'dh-edit').map(s => s.textContent).join('\n')
     + '\n.slide{visibility:visible!important;opacity:1!important;transform:none!important;transition:none!important}';
+  // theme variables written on the wrapper itself: some engines (Safari) do not carry :root variables into the drawn image
+  const vars = [...css.matchAll(/:root\s*\{([^}]*)\}/g)].map(m => m[1].trim().replace(/;$/, '')).filter(Boolean).join(';');
   const out = [], slides = liveSlides();
   for (let i = 0; i < slides.length; i++) {
     onStep(i + 1, slides.length);
     w.DeckHTML.show(i); w.DeckHTML.finish();
     const wrap = d.createElementNS('http://www.w3.org/1999/xhtml', 'div');
     wrap.setAttribute('class', d.body.className);
-    wrap.setAttribute('style', 'position:relative;width:1600px;height:900px;overflow:hidden;font-family:var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility');
+    const bg = w.getComputedStyle(slides[i]).backgroundColor;
+    wrap.setAttribute('style', vars + ';position:relative;width:1600px;height:900px;overflow:hidden;font-family:var(--font);'
+      + `background:${bg};-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility`);
     const st = d.createElementNS('http://www.w3.org/1999/xhtml', 'style'); st.textContent = css; wrap.appendChild(st);
     const c = slides[i].cloneNode(true);
+    c.style.background = bg;
     c.classList.remove('past'); [...c.classList].filter(x => x.startsWith('tr-')).forEach(x => c.classList.remove(x)); c.classList.add('active');
     c.removeAttribute('inert'); c.removeAttribute('aria-hidden');
     c.querySelectorAll('.speaker-notes,[data-dh-edit]').forEach(x => { if (x.classList.contains('speaker-notes')) x.remove(); else { x.removeAttribute('contenteditable'); x.removeAttribute('data-dh-edit'); } });
@@ -157,12 +162,13 @@ async function renderSlides(scale = 1.5, onStep = () => {}, type = 'image/png') 
       const x = t.getContext('2d'); x.drawImage(cv, 0, 0, 64, 36);
       const d = x.getImageData(0, 0, 64, 36).data; let lo = 255, hi = 0, clear = 0;
       for (let k = 0; k < d.length; k += 4) { if (d[k + 3] < 250) clear++; const v = d[k] + d[k + 1] + d[k + 2]; lo = Math.min(lo, v); hi = Math.max(hi, v); }
-      return clear < 64 && hi - lo > 24;
+      return clear < 64 && hi - lo > 40;
     };
     let ok = false;
     for (const wait of [0, 250, 700]) {
       if (wait) await new Promise(r => setTimeout(r, wait));
-      g.clearRect(0, 0, 1600, 900); g.drawImage(img, 0, 0, 1600, 900);
+      g.fillStyle = bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg) ? bg : '#ffffff';
+      g.fillRect(0, 0, 1600, 900); g.drawImage(img, 0, 0, 1600, 900);
       if ((ok = painted())) break;
     }
     if (!ok) throw new Error('blank');
