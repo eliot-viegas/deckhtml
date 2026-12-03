@@ -169,6 +169,28 @@ class TestStudio(unittest.TestCase):
         self.assertNotIn("%%DH_", html)
 
 
+@unittest.skipUnless(HAVE_PW, "Playwright not installed: edge-case test BLOCKED")
+class TestEngineEdgeCases(unittest.TestCase):
+    """Combinations that produced contrast/overflow defects in real AI tests (Gemini, 3.1.0-rc1)."""
+
+    def test_edge_cases_are_clean(self):
+        spec = json.loads((ROOT / "tests" / "fixtures" / "edge_cases.json").read_text(encoding="utf-8"))
+        html, _ = compile_spec(spec)
+        with sync_playwright() as pw:
+            b = pw.chromium.launch()
+            pg = b.new_page(viewport={"width": 1600, "height": 900}, reduced_motion="reduce")
+            pg.set_content(html)
+            pg.wait_for_function("!!window.DeckHTML")
+            bad = {}
+            for i in range(pg.evaluate("DeckHTML.count")):
+                pg.evaluate("(i)=>{DeckHTML.show(i);DeckHTML.finish()}", i)
+                r = pg.evaluate(GEOMETRY)
+                if r["bad"]:
+                    bad[i] = r["bad"]
+            b.close()
+        self.assertEqual(bad, {})
+
+
 class TestSpecLevelRegressions(unittest.TestCase):
     """Defects that must be stopped before any HTML exists."""
 

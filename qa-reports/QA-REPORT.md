@@ -1,6 +1,6 @@
 # DeckHTML — rapport QA
 
-Généré le 2026-12-03 15:58 · macOS-26.2-arm64-arm-64bit-Mach-O · Python 3.14.5
+Généré le 2026-12-03 16:11 · macOS-26.2-arm64-arm-64bit-Mach-O · Python 3.14.5
 
 Statuts : PASS / FAIL / BLOCKED (environnement indisponible) / NOT RUN. Un test non exécuté n'est jamais compté comme PASS.
 
@@ -9,10 +9,10 @@ Statuts : PASS / FAIL / BLOCKED (environnement indisponible) / NOT RUN. Un test 
 | Contrôle | Statut | Preuve |
 |---|---|---|
 | Build examples + gallery (`python -m deckhtml build-examples`) | PASS |   WARNING [g18list] $.blocks: Contenu textuel court : la zone de contenu reste en partie vide -> Ajouter un visuel de preuve, associer un bandeau KPI/schéma, ou passer en layout statement avec ces blocs. |
-| Build SKILL.md + skill folder (`python -m deckhtml build-skill`) | PASS | OK SKILL.md (92 KB) + skill/deckhtml/ + schemas/deck.schema.json |
-| Unit tests: compiler, schema, theme, components, determinism, skill sync | PASS | Ran 34 tests in 0.624s OK |
+| Build SKILL.md + skill folder (`python -m deckhtml build-skill`) | PASS | OK SKILL.md (93 KB) + skill/deckhtml/ + schemas/deck.schema.json |
+| Unit tests: compiler, schema, theme, components, determinism, skill sync | PASS | Ran 34 tests in 0.648s OK |
 | JSON Schema validates every example spec | PASS | 7 specs |
-| Validator regressions (12 defects + healthy cases) and Studio repair test | PASS | Ran 13 tests in 80.391s OK |
+| Validator regressions (12 defects + healthy cases) and Studio repair test | PASS | Ran 14 tests in 80.525s OK |
 | Mode B proof: deck rebuilt only from SKILL.md passes browser QA | PASS | Platform: macOS-26.2-arm64-arm-64bit-Mach-O · load: file:// · NOT RUN: 2 · PASS: 44 · WARN: 2 |
 
 ## Matrice navigateurs × decks (validateur `python -m deckhtml validate`)

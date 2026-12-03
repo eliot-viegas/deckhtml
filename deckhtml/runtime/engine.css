@@ -51,6 +51,7 @@ svg{display:block;overflow:visible}svg text{font-family:var(--font)}svg text:not
 .card.dark{background:var(--inverse);color:var(--inverseText);--text:var(--inverseText);--muted:var(--inverseMuted);--line:var(--inverseLine);--track:var(--inverseLine);--accentText:var(--accentDark);--surface:var(--inverseSurface);--surface2:var(--inverseSurface2);box-shadow:none;border:0}
 .card.accent{background:var(--accent);color:var(--accentOn);--text:var(--accentOn);--muted:var(--accentOn);--accentText:var(--accentOn);box-shadow:none}
 .card.top{border-top:4px solid var(--accent)}
+.card.dark.flat,.card.dark.plainish,.card.dark.top{background:var(--inverse)}
 .card.flat{background:var(--surface2);box-shadow:none;border:0}
 .card.ghost{background:none;box-shadow:none;border:0;padding:0}
 .blk-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
@@ -90,7 +91,7 @@ svg{display:block;overflow:visible}svg text{font-family:var(--font)}svg text:not
 .section-div h1{font-family:var(--display);font-size:76px;line-height:1.04;letter-spacing:-.03em;font-weight:800}
 .section-div p{margin-top:22px;font-size:26px;color:var(--muted);max-width:900px;line-height:1.4}
 .statement{display:grid;align-content:center;gap:30px;max-width:1240px}
-.statement .big{font-family:var(--display);font-size:66px;line-height:1.1;letter-spacing:-.03em;font-weight:var(--title-weight);text-wrap:balance}
+.statement .big{padding-top:.08em;font-family:var(--display);font-size:66px;line-height:1.1;letter-spacing:-.03em;font-weight:var(--title-weight);text-wrap:balance}
 .statement .sup{font-size:26px;line-height:1.45;color:var(--muted);max-width:980px}
 
 /* ---------- KPI ---------- */
@@ -158,7 +159,7 @@ svg{display:block;overflow:visible}svg text{font-family:var(--font)}svg text:not
 .tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
 .tbl td.c,.tbl th.c{text-align:center}
 .tbl td.strong{font-weight:700}.tbl td.muted{color:var(--muted)}.tbl td.mono{font-family:var(--mono);font-size:17px}
-.tbl tr.hi td{background:var(--accentSoft)}
+.tbl tr.hi td{background:var(--accentSoft)}.tbl tr.hi td.muted{color:var(--text)}
 .tbl tr.total td{font-weight:750;border-top:2px solid var(--text)}
 .tbl .badge{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--inverse);color:var(--inverseText);font-size:15px;font-weight:700;margin-right:14px;vertical-align:middle}
 .tbl.roomy{font-size:21px}.tbl.roomy td{padding:20px 24px}.tbl.roomy th{padding:19px 24px;font-size:15px}

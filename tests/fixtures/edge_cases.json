@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {"title": "Cas limites trouvés en test IA", "language": "fr"},
+  "theme": {"colors": "vert sapin et jaune moutarde"},
+  "slides": [
+    {"id": "darkflat", "layout": "content", "title": "Carte sombre en variante à plat", "notes": "Gemini test 1.",
+     "columns": [3, 2],
+     "blocks": [{"component": "points", "data": {"items": [{"title": "Point", "text": "Texte."}]}},
+                {"component": "cards", "variant": "flat", "data": {"items": [{"eyebrow": "Effet de cumul", "title": "Le décalage du week-end", "text": "Se coucher et se lever beaucoup plus tard le samedi et le dimanche accentue la désynchronisation.", "tone": "dark"}]}}]},
+    {"id": "hirow", "layout": "content", "title": "Ligne de tableau mise en avant", "notes": "Gemini tests 2 et 3.",
+     "blocks": [{"component": "table", "data": {"columns": [{"label": "Erreur", "style": "strong"}, {"label": "Conséquence", "style": "muted"}],
+       "rows": [{"cells": ["Fraude manquée", "Perte financière directe non interceptée"], "highlight": true}, ["Fausse alerte", "Friction pour le client"]]}}]},
+    {"id": "stmt", "layout": "statement", "kicker": "Mécanismes", "title": "Trois mécanismes perturbent l'endormissement des adolescents chaque soir",
+     "subtitle": "L'effet ne se réduit pas à l'écran : il combine temps, biologie et charge émotionnelle.", "notes": "Gemini test 1.",
+     "blocks": [{"component": "cards", "variant": "top", "data": {"items": [{"eyebrow": "01", "title": "Temps", "text": "Texte court."}, {"eyebrow": "02", "title": "Biologie", "text": "Texte court."}, {"eyebrow": "03", "title": "Psychologie", "text": "Texte court."}]}}]},
+    {"id": "darktop", "layout": "content", "title": "Carte sombre à bordure", "notes": "Variante.",
+     "blocks": [{"component": "cards", "variant": "top", "data": {"items": [{"eyebrow": "Data honesty", "title": "No KPI yet", "text": "Baseline measurements will only be reported after the pilot.", "tone": "dark"}, {"eyebrow": "Plan", "title": "Phase 2", "text": "Pilot."}]}}]}
+  ]
+}

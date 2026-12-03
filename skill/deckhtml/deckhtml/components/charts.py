@@ -102,7 +102,7 @@ def bars(data: dict, ctx: Ctx) -> Rendered:
                    f'<line x1="{r(x0)}" y1="{r(rh * 0.5 - bt / 2 - 8)}" x2="{r(x0)}" y2="{r(h - rh * 0.5 + bt / 2 + 8)}" stroke="var(--line)" stroke-width="1.5"/>')
         if track and variant == "horizontal":
             sdec = 0 if float(dmax).is_integer() else dec
-            out.append(text(x1, h - 2, ctx.t("échelle ", "scale ") + vfmt(0, ctx, 0, "") + "–" + vfmt(dmax, ctx, sdec, unit), 15, "end", 600, fill="var(--muted)"))
+            out.append(text(x1, h - 2, ctx.t("échelle ", "scale ") + vfmt(0, ctx, 0, "") + "–" + vfmt(dmax, ctx, sdec, unit), 16, "end", 600, fill="var(--muted)"))
         tgt = data.get("target")
         if isinstance(tgt, dict) and finite(tgt.get("value")):
             tx = x0 + (tgt["value"] - dmin) * s

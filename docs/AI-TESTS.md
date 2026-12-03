@@ -27,5 +27,26 @@ exemples) ; avertissement quand une même composition couvre ≥ 40 % des slides
 grands pour les petits schémas ; libellés SVG secondaires portés de 15 à 16–17 px ; règles de composition ajoutées
 à `SKILL.md` ; protocole précisé (une conversation par test).
 
+## Gemini — kit 3.1.0-rc1, 2026-12-03
+Fichiers HTML complets pour les tests 1 à 3 et réponse brute en mode compact (test 1b). Les fichiers portent les
+marques du compilateur rc1 (moteur identique à l'original, identifiants de composants) : Gemini a vraisemblablement
+exécuté `deckhtml.py`. Message de l'IA et notes utilisateur non fournis.
+
+| Test | Résultat | Contrôle DeckHTML (Chromium / Firefox / WebKit) | Exactitude |
+|---|---|---|---|
+| 1 — sommeil des adolescents | 8 diapositives, fichier complet | 1 échec ×3 : contrastes 3,99–4,39 (carte sombre « à plat ») ; titre de déclaration à 3 px du bord | aucun chiffre, aucune source inventée |
+| 1b — mode compact | 30 Ko (au lieu de 65 Ko), réparé par le Studio | mêmes résultats que le test 1 : le Studio produit un fichier équivalent | idem |
+| 2 — détection de fraude | 8 diapositives | 1 échec ×3 : contraste 4,12 (ligne de tableau surlignée) ; libellé d'échelle 13,2 px | 85,0 / 80,0 / 88,9 / 81,8 / 84,2 %, erreurs 15,0 %, FP 18,2 %, FN 11,1 %, VPN 90,0 % : **tous justes** ; AUC refusée avec explication |
+| 3 — plan RH (anglais) | 8 diapositives | 1 échec ×3 : contrastes 3,80–4,45 (carte sombre, ligne surlignée) | aucun KPI inventé |
+
+**Constat** : les défauts bloquants venaient **du moteur**, pas de Gemini (combinaisons non couvertes par les
+exemples : carte sombre en variante `flat`/`top`, texte grisé dans une ligne de tableau mise en avant, grand titre
+collé au bord). Navigation et moteur intacts dans les 4 fichiers. Mise en page du même niveau que ChatGPT : propre,
+plus variée (déclaration + cartes, matrice 2×2, cycle), quelques schémas encore petits.
+
+**Corrections 3.1.0-rc3** : fond sombre garanti pour les cartes sombres quelle que soit la variante, texte des
+lignes surlignées au contraste du texte principal, marge haute des grands titres, libellé d'échelle à 16 px et sans
+décimale inutile. Nouveau test de non-régression `tests/fixtures/edge_cases.json` (échoue sur rc2, passe sur rc3).
+
 ## En attente
-ChatGPT gratuit, Gemini, Claude.ai, Mistral ou Copilot.
+ChatGPT gratuit (sans outils), Claude.ai, Mistral ou Copilot.
