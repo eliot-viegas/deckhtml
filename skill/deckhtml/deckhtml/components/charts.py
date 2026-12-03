@@ -101,7 +101,8 @@ def bars(data: dict, ctx: Ctx) -> Rendered:
                    if variant == "diverging" else
                    f'<line x1="{r(x0)}" y1="{r(rh * 0.5 - bt / 2 - 8)}" x2="{r(x0)}" y2="{r(h - rh * 0.5 + bt / 2 + 8)}" stroke="var(--line)" stroke-width="1.5"/>')
         if track and variant == "horizontal":
-            out.append(text(x1, h - 2, ctx.t("échelle ", "scale ") + vfmt(0, ctx, 0, "") + "–" + vfmt(dmax, ctx, dec, unit), 14, "end", 600, fill="var(--muted)"))
+            sdec = 0 if float(dmax).is_integer() else dec
+            out.append(text(x1, h - 2, ctx.t("échelle ", "scale ") + vfmt(0, ctx, 0, "") + "–" + vfmt(dmax, ctx, sdec, unit), 15, "end", 600, fill="var(--muted)"))
         tgt = data.get("target")
         if isinstance(tgt, dict) and finite(tgt.get("value")):
             tx = x0 + (tgt["value"] - dmin) * s
@@ -220,7 +221,7 @@ def compare(data: dict, ctx: Ctx) -> Rendered:
     for t in ticks:
         y = top + ph - t * s
         out.append(f'<line x1="{left}" y1="{r(y)}" x2="{r(w)}" y2="{r(y)}" stroke="var(--line)" stroke-width="1"/>')
-        out.append(text(left - 12, y, vfmt(t, ctx, td), 15, "end", fill="var(--muted)", baseline="middle"))
+        out.append(text(left - 12, y, vfmt(t, ctx, td), 16, "end", fill="var(--muted)", baseline="middle"))
     for j, m in enumerate(metrics):
         gx = left + j * gw + gw / 2
         x_start = gx - nb * bw_ / 2 - (nb - 1) * 4 / 2
@@ -319,7 +320,7 @@ def line(data: dict, ctx: Ctx) -> Rendered:
         for s in series))]
     for t in ticks:
         out.append(f'<line x1="{r(left)}" y1="{r(y(t))}" x2="{r(left + pw)}" y2="{r(y(t))}" stroke="var(--line)" stroke-width="1"/>')
-        out.append(text(left - 12, y(t), vfmt(t, ctx, td), 15, "end", fill="var(--muted)", baseline="middle"))
+        out.append(text(left - 12, y(t), vfmt(t, ctx, td), 16, "end", fill="var(--muted)", baseline="middle"))
     step = max(1, round(n / 12))
     for i, lab in enumerate(xs):
         if i % step == 0 or i == n - 1:

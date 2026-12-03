@@ -2,7 +2,7 @@
 name: deckhtml
 description: Create professional, animated, standalone HTML presentations from just a topic and a colour theme — thesis defences, master coursework, research talks, consulting recommendations, board and finance reviews, technical architecture, product pitches and qualitative essays. Produces one offline presentation.html with navigation, speaker notes, print/PDF and accessible, data-honest visuals.
 ---
-# DeckHTML 3.1.0-rc1
+# DeckHTML 3.1.0-rc2
 
 > **In 10 lines (read this first, then the whole file):**
 > 1. Deliverable: ONE complete `presentation.html` (16:9, offline, animated, with speaker notes). Never just a plan.
@@ -42,9 +42,11 @@ a default count. If a count is imposed, respect it and say which density trade-o
 - **Mode A — you can run Python** (ChatGPT with data analysis, Claude with code execution, Gemini with code
   execution, any coding agent) **and the user attached `deckhtml.py`** (or the `deckhtml/` folder is next to this file):
   write the DeckSpec JSON (section 5) to `brief.json`, run `python deckhtml.py compile brief.json -o presentation.html`
-  (or `python -m deckhtml …` in the folder). Fix every reported error and recompile. Warnings `empty-space` and
-  `density` are design defects: fix them too. If a browser is available, also run
-  `python -m deckhtml validate presentation.html --out qa` (needs Playwright) and look at the PNGs. Budget: 3 loops.
+  (or `python -m deckhtml …` in the folder). Fix every reported error and recompile. Warnings `empty-space`,
+  `density` and `rhythm` are design defects: fix them too. If Playwright and a browser are available, also run
+  `python deckhtml.py validate presentation.html --out qa --quick`: FAIL lines are blocking; the WARN
+  “Content area fill” lists slides whose content covers too little of the canvas — recompose them (bigger visual,
+  KPI strip, table, statement layout) rather than adding filler text. Look at the PNGs. Budget: 3 loops.
   Hand the user the downloadable `presentation.html`.
 - **Mode B — no code execution, or no `deckhtml.py`**: write the HTML yourself from the shell, runtime and recipes in
   sections 8–9. Copy the runtime verbatim; build slides from the recipes; adapt sizes and data.
@@ -107,6 +109,11 @@ max 2 lines; cover 84–112 px; body 24–32 px; card text 19–22 px; legends/a
 14–16 px; never below 14 px. Big KPI 72–120 px with tabular numbers. Spacing on an 8 px rhythm (16/24/32/48/64).
 Chrome: a short accent bar at top-left, a section tracker (current section underlined in accent), a context
 pill at top-right, source + data-status badge bottom-left, page number bottom-right in accent.
+
+**Composition rules learned from tests**: a 3–5 node `flow`, a 4-item `concept` or a short `timeline` never carries
+a slide alone above two bullet points — give it the full width, or pair it with evidence (KPI strip, table, chart,
+dark insight card). Do not reuse the same pair of components on more than a third of the content slides. Each slide
+should have one dominant visual that occupies most of the body.
 
 **Anti-generic rules**: no wall of three identical cards slide after slide; no decorative icons, blobs, arbitrary
 gradients or glassmorphism; no text blocks; vary compositions (asymmetric 60/40 and 70/30 splits, KPI strip over
@@ -370,11 +377,11 @@ Theme variables go in the first `:root{…}` (compute the roles of section 4). K
 runtime unchanged; replace only `<title>`, `lang`, the `:root` variables and the slides between the markers.
 ```html
 <!doctype html>
-<html lang="fr" data-deckhtml="3.1.0-rc1" data-msg-full="Plein écran indisponible : utilisez celui du navigateur.">
+<html lang="fr" data-deckhtml="3.1.0-rc2" data-msg-full="Plein écran indisponible : utilisez celui du navigateur.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="generator" content="DeckHTML 3.1.0-rc1">
+<meta name="generator" content="DeckHTML 3.1.0-rc2">
 <title>PRESENTATION TITLE</title>
 <style>
 :root{--bg:#F7F7F5;--surface:#FFFFFF;--surface2:#EBEBEA;--text:#0E0E10;--muted:#696969;--soft:#B6B6B5;--line:#D6D6D5;--track:#E0E0DE;--accent:#E10A1E;--accentText:#D3091C;--accentOn:#FFFFFF;--accentSoft:#F4D6D7;--accentDark:#F74E5E;--inverse:#0E0E10;--inverseText:#FFFFFF;--inverseMuted:#B2B2B3;--inverseLine:#39393B;--inverseSurface:#242426;--inverseSurface2:#323234;--positive:#1E9E5A;--positiveText:#19864C;--positiveFill:#19864C;--negative:#E10A1E;--negativeText:#E10A1E;--s1:#E10A1E;--s2:#0E0E10;--s3:#777777;--s4:#EC808A;--s5:#B1B1B0;--font:"Inter", "InterVariable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--display:"Inter", "InterVariable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--mono:ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;--radius:14px;--shadow:0 1px 2px rgba(15,18,25,.05), 0 10px 30px rgba(15,18,25,.07);--title-weight:750}:root{--letterbox:#08090b}
@@ -603,7 +610,7 @@ replace the `<title>` and the `aria-label` of `<main>` with your presentation ti
 ```
 ### System flow — actor, core system, data store, labelled connectors
 ```html
-<section class="slide l-content" id="r5" aria-label="Un flux entre systèmes" data-layout="content" data-section="Système"><div class="s-bar" aria-hidden="true"></div><header class="s-top"><ol class="tracker" aria-label="Sections"><li class="">Contexte</li><li class="">Analyse</li><li class="on">Système</li><li class="">Actions</li><li class="">Histoire</li><li class="">Notions</li><li class="">Options</li><li class="">Thèse</li></ol><span class="ctx">Contexte · pilule</span></header><div class="s-main"><div class="s-head"><h2 class="s-title m-rev" style="--d:0ms">Un <em class="hl">flux</em> entre systèmes</h2></div><div class="s-body" style="grid-template-columns:minmax(0,1fr)"><div class="blk" data-component="flow" data-variant="system"><div class="viz"><svg viewBox="-8 -4 1456 632" preserveAspectRatio="xMidYMid meet" role="img" aria-label="diagram: Utilisateur → Application; Application → Base (écrit)" ><defs><marker id="r5-b1-flow1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--muted)"/></marker><marker id="r5-b1-flow1-aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--accent)"/></marker></defs><path class="m-draw" style="--d:370ms" pathLength="1" d="M325,312 L570,312" fill="none" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#r5-b1-flow1-aa)"/><path class="m-draw" style="--d:530ms" pathLength="1" d="M870,312 L1050,312" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#r5-b1-flow1-a)"/><g class="m-fade" style="--d:930ms"><rect x="935.6" y="299" width="48.8" height="26" rx="6" fill="var(--bg)"/><text x="960" y="312" font-size="15" text-anchor="middle" font-weight="500" fill="var(--muted)" dominant-baseline="middle" >écrit</text></g><g class="m-rev" style="--d:220ms"><rect x="155" y="277" width="170" height="70" rx="35" fill="var(--accent)" stroke="none" stroke-width="1.5" filter="drop-shadow(0 4px 10px rgba(0,0,0,.08))"/><text font-size="19" text-anchor="middle" dominant-baseline="middle" font-weight="700" fill="var(--accentOn)"><tspan x="240" y="312">Utilisateur</tspan></text></g><g class="m-rev" style="--d:380ms"><rect x="570" y="277" width="300" height="70" rx="12" fill="var(--inverse)" stroke="none" stroke-width="1.5" filter="drop-shadow(0 4px 10px rgba(0,0,0,.08))"/><text font-size="19" text-anchor="middle" dominant-baseline="middle" font-weight="700" fill="var(--inverseText)"><tspan x="720" y="312">Application</tspan></text></g><g class="m-rev" style="--d:540ms"><path d="M1050,286 A150,9 0 0 1 1350,286 V338 A150,9 0 0 1 1050,338 Z" fill="var(--surface)" stroke="var(--text)" stroke-width="1.5"/><path d="M1050,286 A150,9 0 0 0 1350,286" fill="none" stroke="var(--text)" stroke-width="1.5"/><text font-size="19" text-anchor="middle" dominant-baseline="middle" font-weight="700" fill="var(--text)"><tspan x="1200" y="312">Base</tspan></text></g></svg></div></div></div></div><footer class="s-foot"><span class="src"><span class="status">Schéma conceptuel</span></span><span class="pg" aria-label="Diapositive 5">05</span></footer><aside class="speaker-notes">Notes.</aside></section>
+<section class="slide l-content" id="r5" aria-label="Un flux entre systèmes" data-layout="content" data-section="Système"><div class="s-bar" aria-hidden="true"></div><header class="s-top"><ol class="tracker" aria-label="Sections"><li class="">Contexte</li><li class="">Analyse</li><li class="on">Système</li><li class="">Actions</li><li class="">Histoire</li><li class="">Notions</li><li class="">Options</li><li class="">Thèse</li></ol><span class="ctx">Contexte · pilule</span></header><div class="s-main"><div class="s-head"><h2 class="s-title m-rev" style="--d:0ms">Un <em class="hl">flux</em> entre systèmes</h2></div><div class="s-body" style="grid-template-columns:minmax(0,1fr)"><div class="blk" data-component="flow" data-variant="system"><div class="viz"><svg viewBox="-8 -4 1456 632" preserveAspectRatio="xMidYMid meet" role="img" aria-label="diagram: Utilisateur → Application; Application → Base (écrit)" ><defs><marker id="r5-b1-flow1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--muted)"/></marker><marker id="r5-b1-flow1-aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--accent)"/></marker></defs><path class="m-draw" style="--d:370ms" pathLength="1" d="M325,312 L550,312" fill="none" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#r5-b1-flow1-aa)"/><path class="m-draw" style="--d:530ms" pathLength="1" d="M890,312 L1030,312" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#r5-b1-flow1-a)"/><g class="m-fade" style="--d:930ms"><rect x="934.4" y="299" width="51.1" height="26" rx="6" fill="var(--bg)"/><text x="960" y="312" font-size="16" text-anchor="middle" font-weight="500" fill="var(--muted)" dominant-baseline="middle" >écrit</text></g><g class="m-rev" style="--d:220ms"><rect x="155" y="266" width="170" height="92" rx="46" fill="var(--accent)" stroke="none" stroke-width="1.5" filter="drop-shadow(0 4px 10px rgba(0,0,0,.08))"/><text font-size="23" text-anchor="middle" dominant-baseline="middle" font-weight="700" fill="var(--accentOn)"><tspan x="240" y="312">Utilisateur</tspan></text></g><g class="m-rev" style="--d:380ms"><rect x="550" y="266" width="340" height="92" rx="12" fill="var(--inverse)" stroke="none" stroke-width="1.5" filter="drop-shadow(0 4px 10px rgba(0,0,0,.08))"/><text font-size="23" text-anchor="middle" dominant-baseline="middle" font-weight="700" fill="var(--inverseText)"><tspan x="720" y="312">Application</tspan></text></g><g class="m-rev" style="--d:540ms"><path d="M1030,275 A170,9 0 0 1 1370,275 V349 A170,9 0 0 1 1030,349 Z" fill="var(--surface)" stroke="var(--text)" stroke-width="1.5"/><path d="M1030,275 A170,9 0 0 0 1370,275" fill="none" stroke="var(--text)" stroke-width="1.5"/><text font-size="23" text-anchor="middle" dominant-baseline="middle" font-weight="700" fill="var(--text)"><tspan x="1200" y="312">Base</tspan></text></g></svg></div></div></div></div><footer class="s-foot"><span class="src"><span class="status">Schéma conceptuel</span></span><span class="pg" aria-label="Diapositive 5">05</span></footer><aside class="speaker-notes">Notes.</aside></section>
 ```
 ### Analytical table with numbered badges
 ```html

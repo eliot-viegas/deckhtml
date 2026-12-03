@@ -42,9 +42,11 @@ a default count. If a count is imposed, respect it and say which density trade-o
 - **Mode A — you can run Python** (ChatGPT with data analysis, Claude with code execution, Gemini with code
   execution, any coding agent) **and the user attached `deckhtml.py`** (or the `deckhtml/` folder is next to this file):
   write the DeckSpec JSON (section 5) to `brief.json`, run `python deckhtml.py compile brief.json -o presentation.html`
-  (or `python -m deckhtml …` in the folder). Fix every reported error and recompile. Warnings `empty-space` and
-  `density` are design defects: fix them too. If a browser is available, also run
-  `python -m deckhtml validate presentation.html --out qa` (needs Playwright) and look at the PNGs. Budget: 3 loops.
+  (or `python -m deckhtml …` in the folder). Fix every reported error and recompile. Warnings `empty-space`,
+  `density` and `rhythm` are design defects: fix them too. If Playwright and a browser are available, also run
+  `python deckhtml.py validate presentation.html --out qa --quick`: FAIL lines are blocking; the WARN
+  “Content area fill” lists slides whose content covers too little of the canvas — recompose them (bigger visual,
+  KPI strip, table, statement layout) rather than adding filler text. Look at the PNGs. Budget: 3 loops.
   Hand the user the downloadable `presentation.html`.
 - **Mode B — no code execution, or no `deckhtml.py`**: write the HTML yourself from the shell, runtime and recipes in
   sections 8–9. Copy the runtime verbatim; build slides from the recipes; adapt sizes and data.
@@ -107,6 +109,11 @@ max 2 lines; cover 84–112 px; body 24–32 px; card text 19–22 px; legends/a
 14–16 px; never below 14 px. Big KPI 72–120 px with tabular numbers. Spacing on an 8 px rhythm (16/24/32/48/64).
 Chrome: a short accent bar at top-left, a section tracker (current section underlined in accent), a context
 pill at top-right, source + data-status badge bottom-left, page number bottom-right in accent.
+
+**Composition rules learned from tests**: a 3–5 node `flow`, a 4-item `concept` or a short `timeline` never carries
+a slide alone above two bullet points — give it the full width, or pair it with evidence (KPI strip, table, chart,
+dark insight card). Do not reuse the same pair of components on more than a third of the content slides. Each slide
+should have one dominant visual that occupies most of the body.
 
 **Anti-generic rules**: no wall of three identical cards slide after slide; no decorative icons, blobs, arbitrary
 gradients or glassmorphism; no text blocks; vary compositions (asymmetric 60/40 and 70/30 splits, KPI strip over

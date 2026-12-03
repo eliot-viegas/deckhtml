@@ -124,7 +124,7 @@ def flow(data: dict, ctx: Ctx) -> Rendered:
     gap_need = 0.0
     for e in edges:
         if e.get("label") and grid[e["from"]][1] == grid[e["to"]][1] and abs(grid[e["from"]][0] - grid[e["to"]][0]) == 1:
-            gap_need = max(gap_need, text_w(e["label"], 15) + 30)
+            gap_need = max(gap_need, text_w(e["label"], 16) + 30)
     warn: list[Issue] = []
     for n in nodes:
         c, ro = grid[n["id"]]
@@ -138,12 +138,13 @@ def flow(data: dict, ctx: Ctx) -> Rendered:
             s = min(ch * 0.62, 84, cw * 0.5)
             box[n["id"]] = (cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2)
         else:
-            bw = min(cw * (0.86 if variant == "swimlane" else 0.8), 300 if variant == "system" else 230)
+            big = len(nodes) <= 6 and nrows <= 2
+            bw = min(cw * (0.86 if variant == "swimlane" else 0.8), (340 if big else 300) if variant == "system" else (280 if big else 230))
             # leave a corridor wide enough for labelled horizontal edges in the same row
             bw = max(min(bw, cw - gap_need), min(150, cw * 0.86))
-            bh = min(ch * 0.66, 96 if n.get("sub") else 70)
-            if n.get("sub") and text_w(n["sub"], 15) > bw - 24:
-                bh = min(ch * 0.8, bh + 18)  # room for a second subtitle line
+            bh = min(ch * 0.66, (118 if big else 104) if n.get("sub") else (92 if big else 76))
+            if n.get("sub") and text_w(n["sub"], 17) > bw - 24:
+                bh = min(ch * 0.8, bh + 20)  # room for a second subtitle line
             if kind == "actor":
                 bw = min(bw, 170)
             box[n["id"]] = (cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2)
@@ -242,7 +243,7 @@ def flow(data: dict, ctx: Ctx) -> Rendered:
             (x1, y1), (x2, y2) = max(segs, key=lambda s: abs(s[0][0] - s[1][0]) + abs(s[0][1] - s[1][1]))
             mx, my = (x1 + x2) / 2, (y1 + y2) / 2
             lab = plain(e["label"])
-            tw = text_w(lab, 15) + 14
+            tw = text_w(lab, 16) + 14
             seg_len = abs(x1 - x2) + abs(y1 - y2)
             if y1 == y2 and seg_len < tw + 10:
                 my -= 17  # short horizontal edge: label sits above the line
@@ -250,7 +251,7 @@ def flow(data: dict, ctx: Ctx) -> Rendered:
                     warn.append(Issue("warning", "routing", f"Libellé « {lab} » plus large que le couloir", "$",
                                       suggestion="Raccourcir le libellé ou espacer les colonnes."))
             out.append(f'<g {motion("m-fade", d + 400)}><rect x="{r(mx - tw / 2)}" y="{r(my - 13)}" width="{r(tw)}" height="26" rx="6" fill="var(--bg)"/>'
-                       + text(mx, my, lab, 15, "middle", 500, fill="var(--muted)", baseline="middle") + "</g>")
+                       + text(mx, my, lab, 16, "middle", 500, fill="var(--muted)", baseline="middle") + "</g>")
     # nodes on top
     for n in nodes:
         x1, y1, x2, y2 = box[n["id"]]
@@ -285,19 +286,19 @@ def flow(data: dict, ctx: Ctx) -> Rendered:
         tc = {"actor": "var(--accentOn)", "core": "var(--inverseText)"}.get(kind, "var(--inverseText)" if emph and kind not in ("decision", "start", "end", "store") else "var(--text)")
         mc = {"actor": "var(--accentOn)", "core": "var(--inverseMuted)"}.get(kind, "var(--inverseMuted)" if emph and kind not in ("decision", "start", "end", "store") else "var(--muted)")
         if kind in ("start", "end", "decision"):
-            lab_lines = wrap(n["label"], 16, max(cw * 0.9, 120), True, 2)
+            lab_lines = wrap(n["label"], 17, max(cw * 0.9, 120), True, 2)
             ly = y2 + 14 if kind != "decision" else y2 + 12
-            g.append(tspans(cx, ly, lab_lines, 16, anchor="middle", weight=600, valign="top", fill="var(--text)"))
+            g.append(tspans(cx, ly, lab_lines, 17, anchor="middle", weight=600, valign="top", fill="var(--text)"))
         else:
-            fs = 19 if variant == "system" else 17
+            fs = (23 if len(nodes) <= 6 and nrows <= 2 else 20) if variant == "system" else (21 if len(nodes) <= 6 and nrows <= 2 else 18)
             lines = wrap(n["label"], fs, bw - 24, True, 2)
             sub = n.get("sub")
             if sub:
-                sl = wrap(sub, 15, bw - 24, False, 2 if len(lines) == 1 else 1)
-                tot = len(lines) * fs * 1.15 + 6 + 15 * 1.2
+                sl = wrap(sub, 17, bw - 24, False, 2 if len(lines) == 1 else 1)
+                tot = len(lines) * fs * 1.15 + 6 + 17 * 1.2 * len(sl)
                 top = cy - tot / 2 + fs * 0.6
                 g.append(tspans(cx, top, lines, fs, 1.15, "middle", 700, tc, valign="top"))
-                g.append(tspans(cx, top + len(lines) * fs * 1.15 + 4, sl, 15, 1.2, "middle", 400, mc, valign="top"))
+                g.append(tspans(cx, top + len(lines) * fs * 1.15 + 4, sl, 17, 1.2, "middle", 400, mc, valign="top"))
             else:
                 g.append(tspans(cx, cy, lines, fs, 1.15, "middle", 700, tc))
         if isinstance(n.get("badge"), (int, str)):
@@ -836,14 +837,14 @@ def concept(data: dict, ctx: Ctx) -> Rendered:
         longest = max((text_w(wd, 1, True) for wd in plain(it["title"]).split()), default=1)
         fs = max(15, min(21, int((bw - 28) / longest)))
         tl = wrap(it["title"], fs, bw - 24, True, 3)
-        xl = wrap(it.get("text", ""), 16, bw - 24, False, 2) if it.get("text") else []
-        bh = 22 + len(tl) * (fs + 4) + (len(xl) * 21 + 6 if xl else 0)
+        xl = wrap(it.get("text", ""), 17, bw - 24, False, 2) if it.get("text") else []
+        bh = 22 + len(tl) * (fs + 4) + (len(xl) * 22 + 6 if xl else 0)
         acc = it.get("emphasis")
         x0 = min(max(x - bw / 2, 0), w - bw)
         y0 = min(max(y - bh / 2, 0), h - bh)
         out.append(f'<g {motion("m-rev", d)}><rect x="{r(x0)}" y="{r(y0)}" width="{r(bw)}" height="{r(bh)}" rx="12" fill="{"var(--accent)" if acc else "var(--surface)"}" stroke="var(--line)"/>'
                    + tspans(x0 + bw / 2, y0 + 14 + 10, tl, fs, 1.18, "middle", 750, "var(--accentOn)" if acc else None, valign="top")
-                   + (tspans(x0 + bw / 2, y0 + 18 + len(tl) * (fs + 4) + 8, xl, 16, 1.3, "middle", 400, "var(--accentOn)" if acc else "var(--muted)", valign="top") if xl else "")
+                   + (tspans(x0 + bw / 2, y0 + 18 + len(tl) * (fs + 4) + 8, xl, 17, 1.3, "middle", 400, "var(--accentOn)" if acc else "var(--muted)", valign="top") if xl else "")
                    + "</g>")
     out.append("</svg>")
     return Rendered("".join(out), [], {})
@@ -891,7 +892,7 @@ def gantt(data: dict, ctx: Ctx) -> Rendered:
         if p % 2 == 0:
             out.append(f'<rect x="{r(x)}" y="{top - 6}" width="{r(cw)}" height="{r(rh * len(tasks) + 6)}" fill="var(--surface2)"/>')
         if p % step == 0:
-            out.append(text(x + cw / 2, 18, f"{unit}{p + 1}", 15, "middle", 600, fill="var(--muted)"))
+            out.append(text(x + cw / 2, 18, f"{unit}{p + 1}", 16, "middle", 600, fill="var(--muted)"))
     groups = []
     for t in tasks:
         if t.get("group") and t["group"] not in groups:
@@ -909,8 +910,8 @@ def gantt(data: dict, ctx: Ctx) -> Rendered:
             x = lw + t["start"] * cw
             bw = (t["end"] - t["start"]) * cw
             out.append(f'<rect {motion("m-gx", d)} x="{r(x + 2)}" y="{r(y + rh * 0.2)}" width="{r(bw - 4)}" height="{r(rh * 0.6)}" rx="8" fill="{fill}"/>')
-            if t.get("group") and bw > text_w(t["group"], 15, True) + 24:
-                out.append(f'<g {motion("m-fade", d + 400)}>' + text(x + 14, y + rh / 2, plain(t["group"]), 15, "start", 700,
+            if t.get("group") and bw > text_w(t["group"], 17, True) + 24:
+                out.append(f'<g {motion("m-fade", d + 400)}>' + text(x + 14, y + rh / 2, plain(t["group"]), 17, "start", 700,
                                                                       fill="var(--accentOn)" if t.get("emphasis") else "var(--inverseText)", baseline="middle") + "</g>")
     out.append("</svg>")
     return Rendered("".join(out), [], {"periods": P})
@@ -949,7 +950,7 @@ def stepper(data: dict, ctx: Ctx) -> Rendered:
     hi = set(data.get("highlight") or [])
     n = len(steps)
     w = ctx.w
-    h = min(ctx.h, 96)
+    h = min(ctx.h, 104)
     slot = w / n
     out = [svg_open(ctx, w, h, "; ".join(f"{i + 1}. {plain(s)}" for i, s in enumerate(steps)), natural=True)]
     out.append(f'<line x1="{r(slot / 2)}" y1="26" x2="{r(w - slot / 2)}" y2="26" stroke="var(--line)" stroke-width="2"/>')
@@ -959,7 +960,7 @@ def stepper(data: dict, ctx: Ctx) -> Rendered:
         d = stagger(i, n, ctx.delay + 100, 800)
         out.append(f'<g {motion("m-pop", d)}><circle cx="{r(cx)}" cy="26" r="{19 if on else 16}" fill="{"var(--accent)" if on else "var(--surface)"}" stroke="{"var(--accent)" if on else "var(--line)"}" stroke-width="2"/>'
                    + text(cx, 26, str(i + 1), 15, "middle", 750, fill="var(--accentOn)" if on else "var(--muted)", baseline="central") + "</g>")
-        out.append(tspans(cx, 64, wrap(s, 15, slot - 6, on, 2), 15, 1.15, "middle", 700 if on else 400, None if on else "var(--muted)", valign="top"))
+        out.append(tspans(cx, 64, wrap(s, 17, slot - 6, on, 2), 17, 1.15, "middle", 700 if on else 400, None if on else "var(--muted)", valign="top"))
     out.append("</svg>")
     return Rendered("".join(out), [], {})
 

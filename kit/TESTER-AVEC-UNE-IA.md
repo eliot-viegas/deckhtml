@@ -12,7 +12,8 @@ Vous n'avez rien de technique à vérifier : rassemblez les fichiers, l'analyse 
 | `claude` | Claude.ai | `SKILL.md` + `deckhtml.py` (ou skill installé : `deckhtml-skill.zip`) |
 | `mistral` ou `copilot` | Mistral Le Chat ou Microsoft Copilot | `SKILL.md` |
 
-Règles : **une nouvelle conversation par test**, aucune autre consigne, aucune aide à l'IA pendant le premier essai.
+Règles : **une nouvelle conversation par test** (ne pas enchaîner les 3 tests dans la même conversation, sinon l'IA
+apprend du test précédent), aucune autre consigne, aucune aide à l'IA pendant le premier essai.
 
 ## Les tests
 **Test 1 — sujet minimal**

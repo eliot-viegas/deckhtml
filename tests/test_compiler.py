@@ -365,3 +365,43 @@ class TestCompiler(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestValidatorFallback(unittest.TestCase):
+    """Regression (found by ChatGPT Plus): when file:// is blocked, the validator must retry on a FRESH page."""
+
+    def test_open_deck_uses_new_page_after_blocked_file_url(self):
+        try:
+            from deckhtml.qa.validate import open_deck
+        except Exception as e:  # pragma: no cover
+            self.skipTest(f"validator import failed: {e}")
+
+        class Page:
+            def __init__(self, ctx, n):
+                self.ctx, self.n, self.closed, self.content = ctx, n, False, None
+            def goto(self, *a, **k):
+                raise RuntimeError("net::ERR_BLOCKED_BY_ADMINISTRATOR")
+            def close(self):
+                self.closed = True
+            def set_content(self, html, **k):
+                if self.closed or self.n == 0:
+                    raise RuntimeError("Execution context was destroyed")
+                self.content = html
+            def on(self, *a):
+                pass
+
+        class Ctx:
+            def __init__(self):
+                self.pages = []
+            def new_page(self):
+                p = Page(self, len(self.pages))
+                self.pages.append(p)
+                return p
+
+        ctx = Ctx()
+        page, how, err = open_deck(ctx, ROOT / "examples" / "html" / "04-finance-festival.html")
+        self.assertEqual(how, "set_content")
+        self.assertIn("BLOCKED", err)
+        self.assertEqual(len(ctx.pages), 2)
+        self.assertTrue(ctx.pages[0].closed)
+        self.assertIn("window.DeckHTML", page.content)

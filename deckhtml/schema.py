@@ -286,6 +286,14 @@ def validate(spec: Any) -> list[Issue]:
         if run >= 3:
             iss.append(Issue("warning", "rhythm", f"3 diapositives consécutives avec la même composition {list(cb)}", "$.slides", b,
                              "Varier la composition selon le type de preuve."))
+    # non-contiguous repetition: the same composition on many slides reads as a template
+    from collections import Counter
+    freq = Counter(comps for _, comps in content_layouts if comps)
+    n_content = len(content_layouts)
+    for comps, k in freq.items():
+        if n_content >= 5 and k >= 3 and k / n_content >= 0.4:
+            iss.append(Issue("warning", "rhythm", f"Composition {list(comps)} sur {k} des {n_content} diapositives de contenu", "$.slides",
+                             suggestion="Varier : bandeau KPI + cartes, graphique + carte sombre, statement, schéma pleine largeur, tableau…"))
     card_grids = sum(1 for _, comps in content_layouts if comps == ("cards",))
     if card_grids >= 3:
         iss.append(Issue("warning", "rhythm", f"{card_grids} slides en simple grille de cartes : design générique", "$.slides"))

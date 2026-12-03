@@ -35,6 +35,9 @@ Valeurs attendues du brief 9 (pour contrôle) : exactitude 85,0 %, précision 80
    part de slides < 75, désaccord inter-évaluateurs (κ pondéré), révisions, temps. Intervalles bootstrap.
 
 ## Résultats
+Voir aussi `docs/AI-TESTS.md` (tests réels du kit public par IA).
+
 | Bras | Modèle | Decks | Médiane | P10 | Bloquants | Statut |
 |---|---|---:|---:|---:|---:|---|
-| A / B | Claude, GPT, Gemini | 0 | — | — | — | NOT RUN (accès non disponible) |
+| B (compilateur) | ChatGPT Plus, 3.1.0-rc1, 2026-12-03 | 3 | 7/10 (note utilisateur) | — | 0 | Pilote : 1 génération par brief, même conversation |
+| A (SKILL seul) | ChatGPT, Gemini, Mistral/Copilot | 0 | — | — | — | NOT RUN (en attente) |
