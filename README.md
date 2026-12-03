@@ -1,4 +1,4 @@
-# DeckHTML 3.0
+# DeckHTML 3.1
 
 ![Exemples de présentations générées](docs/showcase.jpg)
 
@@ -7,7 +7,7 @@ n'importe quelle IA, sur n'importe quel ordinateur. *Professional, animated, off
 and colours, with any AI.*
 
 ## Utiliser
-**[⬇ Télécharger le kit (DeckHTML-kit-3.0.0.zip)](https://github.com/devlexus-cmd/deckhtml/releases/latest)**,
+**[⬇ Télécharger le kit (DeckHTML-kit-3.1.0.zip)](https://github.com/devlexus-cmd/deckhtml/releases/latest)**,
 décompressez-le et suivez `COMMENCER-ICI.md` (EN : `START-HERE.md`). Sans compte ni installation :
 1. Joignez `SKILL.md` à votre IA (+ `deckhtml.py` si elle exécute du Python).
 2. Écrivez : `Utilise DeckHTML. Sujet : … Couleurs : …` (ajoutez `mode compact` pour une IA de chat sans outils).
@@ -22,6 +22,17 @@ décompressez-le et suivez `COMMENCER-ICI.md` (EN : `START-HERE.md`). Sans compt
 | `deckhtml-skill.zip` | Skill installable (Claude.ai, Claude Code et agents compatibles) |
 | `integrations/` | Instructions courtes pour GPT personnalisé, Gem, Projet Claude |
 | `TESTER-AVEC-UNE-IA.md` | Protocole pour tester une IA et remonter les résultats |
+
+## Compatibilité testée (décembre 2026)
+| IA | Mode | Résultat |
+|---|---|---|
+| ChatGPT Plus (analyse de données) | `SKILL.md` + `deckhtml.py` | 3/3 présentations valides, chiffres justes, rien d'inventé ; mise en page à varier |
+| Gemini | fichiers complets et mode compact + Studio | 3/3 présentations navigables, chiffres justes ; défauts de contraste du moteur corrigés en 3.1.0 |
+| Claude (agents de test à l'aveugle) | `SKILL.md` seul et `SKILL.md` + `deckhtml.py` | 2/2 présentations valides |
+| ChatGPT gratuit, Claude.ai, Mistral, Copilot | — | **non testés** : protocole dans `TESTER-AVEC-UNE-IA.md`, retours bienvenus |
+
+Qualité visuelle constatée : environ 7/10 en moyenne ; les compositions restent parfois répétitives.
+Détails : `docs/AI-TESTS.md`.
 
 ## Exemples (dans `examples/html/`)
 | Fichier | Genre | Langue | Style · couleurs |

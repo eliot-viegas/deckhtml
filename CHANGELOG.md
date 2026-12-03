@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.1.0 — 2026-12-03
+Version issue des premiers tests réels dans ChatGPT Plus et Gemini (`docs/AI-TESTS.md`).
+
+### Ajouté
+- `deckhtml.py` : compilateur en un seul fichier (Python 3.9+, sans installation) pour les IA qui exécutent du code.
+- `deckhtml-studio.html` : vérification et réparation hors ligne d'une présentation produite par n'importe quelle IA.
+- Mode compact (palette + diapositives seulement, assemblées par le Studio).
+- Kit public : guides FR/EN, instructions pour GPT personnalisé / Gem, protocole de test par IA, skill installable.
+- Champs déclarés pour chaque composant : type vérifié, champ inconnu signalé, référence complète dans `SKILL.md`.
+- Validateur : mesure du remplissage réel de la zone de contenu ; avertissement de composition répétée.
+- 4 recettes qualitatives (frise, schéma conceptuel, matrice 2×2, déclaration + cartes).
+
+### Corrigé
+- Validateur : repli quand l'ouverture `file://` est bloquée (bug trouvé par ChatGPT).
+- Contrastes : cartes sombres en variante `flat`/`top`, texte grisé des lignes de tableau surlignées (trouvés par Gemini).
+- Libellé « bas » de l'axe vertical de la matrice 2×2 ; grands titres collés au bord ; libellés secondaires agrandis.
+
 ## 3.0.0 — 2026-12-03
 Refonte complète depuis la V2.4 (moteur unique + recettes Markdown) vers un compilateur à composants.
 
