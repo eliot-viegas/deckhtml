@@ -87,7 +87,7 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer
     <div class="card" style="margin-top:18px">
       <div class="step" data-i18n="s2"></div>
       <div id="drop" tabindex="0" role="button" data-i18n="drop" data-i18n-aria="dropAria"></div>
-      <input type="file" id="file" accept=".html,.htm,.txt,text/html,text/plain" hidden>
+      <input type="file" id="file" accept=".html,.htm,.txt,.md,text/html,text/plain" hidden>
       <textarea id="paste" data-i18n-ph="pastePh"></textarea>
       <div class="row"><button class="primary" id="go" data-i18n="check"></button><button class="ghost" id="clear" data-i18n="clear"></button></div>
     </div>
@@ -289,13 +289,39 @@ function run(text) {
 }
 function fit() { if (frame) frame.style.transform = `scale(${$('pv').clientWidth / 1600})`; }
 addEventListener('resize', fit);
-const read = f => f.text().then(t => { $('paste').value = ''; run(t); });
+const fail = (key, v) => { notesState = []; state = { kind: 'error', err: T(key, v) }; render(); };
+// a file from the Downloads list, the Finder or the file picker: HTML or text is read, anything else is explained
+async function read(f) {
+  let text;
+  try { text = await f.text(); } catch (_) { fail('readError', { name: f.name }); return; }
+  const head = text.slice(0, 2048);
+  if (/^(bplist|%PDF|PK\u0003\u0004)/.test(text) || (head.match(/\u0000/g) || []).length > 2 || /\.(webarchive|pdf|zip|docx?|pptx?|key|pages|png|jpe?g)$/i.test(f.name)) {
+    fail('dropUnsupported', { name: f.name }); return;
+  }
+  $('paste').value = ''; run(text);
+}
+const pickFile = list => { const fs = [...(list || [])]; return fs.find(f => /\.(html?|txt|md)$/i.test(f.name) || /^text\//.test(f.type)) || fs[0]; };
+function handleDrop(dt) {
+  const f = pickFile(dt.files) || pickFile([...(dt.items || [])].filter(i => i.kind === 'file').map(i => i.getAsFile()).filter(Boolean));
+  if (f) { read(f); return; }
+  const html = dt.getData('text/html'), txt = dt.getData('text/plain'), uri = dt.getData('text/uri-list');
+  if (/<section/i.test(html || '') || /<section/i.test(txt || '')) { $('paste').value = ''; run(/<section/i.test(txt) ? txt : html); return; }
+  if (uri || /^(file|https?):\/\//i.test((txt || '').trim())) { fail('dropLink'); return; }
+}
 $('drop').onclick = () => $('file').click();
 $('drop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') $('file').click(); };
-$('file').onchange = e => e.target.files[0] && read(e.target.files[0]);
-['dragenter', 'dragover'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('on'); }));
-['dragleave', 'drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('on'); }));
-$('drop').addEventListener('drop', e => e.dataTransfer.files[0] && read(e.dataTransfer.files[0]));
+$('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) read(f); };  // the same file can be chosen again
+// a file dropped anywhere on the page is taken by the Studio (Safari would otherwise open it instead of the Studio)
+const hasFiles = e => [...(e.dataTransfer?.types || [])].some(t => t === 'Files' || t === 'text/uri-list');
+let dragDepth = 0;
+addEventListener('dragenter', e => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth++; $('drop').classList.add('on'); });
+addEventListener('dragover', e => { if (!hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+addEventListener('dragleave', e => { if (!hasFiles(e)) return; dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) $('drop').classList.remove('on'); });
+addEventListener('drop', e => {
+  dragDepth = 0; $('drop').classList.remove('on');
+  if (!hasFiles(e)) return;            // plain text dropped into a field keeps its normal behaviour
+  e.preventDefault(); handleDrop(e.dataTransfer);
+});
 $('go').onclick = () => run($('paste').value);
 $('clear').onclick = () => { $('paste').value = ''; };
 $('prev').onclick = () => show(current - 1);

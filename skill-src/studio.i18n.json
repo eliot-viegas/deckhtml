@@ -118,7 +118,10 @@
   "exporting": "Export… {i}/{n}",
   "pngUnsupported": "Ce navigateur n'a pas réussi à dessiner les diapositives (Safari bloque parfois ce rendu) : ouvrez le Studio dans Chrome, Edge ou Firefox pour exporter en PowerPoint ; pour le PDF, l'impression a été ouverte à la place.",
   "pptxNote": "Fichier PowerPoint créé : une image par diapositive et les notes de l'orateur ; le texte n'y est pas modifiable (modifiez-le ici avant d'exporter).",
-  "pdfHelp": "Impression ouverte : choisissez « Enregistrer au format PDF » (orientation paysage, marges « Aucune », arrière-plans activés). Pour un PDF direct, utilisez Chrome, Edge ou Firefox."
+  "pdfHelp": "Impression ouverte : choisissez « Enregistrer au format PDF » (orientation paysage, marges « Aucune », arrière-plans activés). Pour un PDF direct, utilisez Chrome, Edge ou Firefox.",
+  "dropLink": "Safari a envoyé un lien et non le fichier : cliquez dans la zone pour choisir le fichier, ou glissez-le depuis le Finder (dossier Téléchargements).",
+  "dropUnsupported": "« {name} » n'est pas une présentation HTML ni du texte (archive Web, PDF, zip…). Prenez le fichier .html donné par l'IA, ou collez sa réponse.",
+  "readError": "Impossible de lire « {name} » : réessayez en cliquant dans la zone pour le choisir."
  },
  "en": {
   "name": "English",
@@ -239,7 +242,10 @@
   "exporting": "Exporting… {i}/{n}",
   "pngUnsupported": "This browser could not draw the slides (Safari sometimes blocks this): open the Studio in Chrome, Edge or Firefox to export to PowerPoint; for the PDF, printing was opened instead.",
   "pptxNote": "PowerPoint file created: one image per slide plus the speaker notes; its text cannot be edited there (edit it here before exporting).",
-  "pdfHelp": "Print dialog opened: choose “Save as PDF” (landscape, margins “None”, backgrounds on). For a direct PDF, use Chrome, Edge or Firefox."
+  "pdfHelp": "Print dialog opened: choose “Save as PDF” (landscape, margins “None”, backgrounds on). For a direct PDF, use Chrome, Edge or Firefox.",
+  "dropLink": "Safari sent a link instead of the file: click the zone to choose the file, or drag it from the Finder (Downloads folder).",
+  "dropUnsupported": "“{name}” is not an HTML presentation or text (web archive, PDF, zip…). Use the .html file the AI gave you, or paste its answer.",
+  "readError": "Could not read “{name}”: try again by clicking the zone to choose it."
  },
  "es": {
   "name": "Español",
@@ -360,7 +366,10 @@
   "exporting": "Exportando… {i}/{n}",
   "pngUnsupported": "Este navegador no pudo dibujar las diapositivas (Safari a veces lo bloquea): abre el Studio en Chrome, Edge o Firefox para exportar a PowerPoint; para el PDF se ha abierto la impresión.",
   "pptxNote": "Archivo PowerPoint creado: una imagen por diapositiva y las notas del orador; su texto no se puede editar allí (edítalo aquí antes de exportar).",
-  "pdfHelp": "Impresión abierta: elige «Guardar como PDF» (horizontal, márgenes «Ninguno», fondos activados). Para un PDF directo, usa Chrome, Edge o Firefox."
+  "pdfHelp": "Impresión abierta: elige «Guardar como PDF» (horizontal, márgenes «Ninguno», fondos activados). Para un PDF directo, usa Chrome, Edge o Firefox.",
+  "dropLink": "Safari envió un enlace y no el archivo: haz clic en la zona para elegir el archivo, o arrástralo desde el Finder (carpeta Descargas).",
+  "dropUnsupported": "«{name}» no es una presentación HTML ni texto (archivo web, PDF, zip…). Usa el archivo .html que dio la IA o pega su respuesta.",
+  "readError": "No se pudo leer «{name}»: inténtalo de nuevo haciendo clic en la zona para elegirlo."
  },
  "de": {
   "name": "Deutsch",
@@ -481,7 +490,10 @@
   "exporting": "Export… {i}/{n}",
   "pngUnsupported": "Dieser Browser konnte die Folien nicht zeichnen (Safari blockiert das manchmal): öffne das Studio in Chrome, Edge oder Firefox für den PowerPoint-Export; für das PDF wurde stattdessen der Druck geöffnet.",
   "pptxNote": "PowerPoint-Datei erstellt: ein Bild pro Folie und die Sprechernotizen; der Text ist dort nicht bearbeitbar (vor dem Export hier bearbeiten).",
-  "pdfHelp": "Druckdialog geöffnet: „Als PDF speichern“ wählen (Querformat, Ränder „Keine“, Hintergründe an). Für ein direktes PDF Chrome, Edge oder Firefox verwenden."
+  "pdfHelp": "Druckdialog geöffnet: „Als PDF speichern“ wählen (Querformat, Ränder „Keine“, Hintergründe an). Für ein direktes PDF Chrome, Edge oder Firefox verwenden.",
+  "dropLink": "Safari hat einen Link statt der Datei gesendet: klicke in das Feld, um die Datei zu wählen, oder ziehe sie aus dem Finder (Ordner Downloads).",
+  "dropUnsupported": "„{name}“ ist weder eine HTML-Präsentation noch Text (Webarchiv, PDF, ZIP…). Nimm die .html-Datei der KI oder füge ihre Antwort ein.",
+  "readError": "„{name}“ konnte nicht gelesen werden: erneut versuchen, indem du in das Feld klickst und die Datei wählst."
  },
  "it": {
   "name": "Italiano",
@@ -602,7 +614,10 @@
   "exporting": "Esportazione… {i}/{n}",
   "pngUnsupported": "Questo browser non è riuscito a disegnare le diapositive (Safari a volte lo blocca): apri lo Studio in Chrome, Edge o Firefox per esportare in PowerPoint; per il PDF è stata aperta la stampa.",
   "pptxNote": "File PowerPoint creato: un'immagine per diapositiva e le note del relatore; il testo non è modificabile lì (modificalo qui prima di esportare).",
-  "pdfHelp": "Stampa aperta: scegli «Salva come PDF» (orizzontale, margini «Nessuno», sfondi attivi). Per un PDF diretto usa Chrome, Edge o Firefox."
+  "pdfHelp": "Stampa aperta: scegli «Salva come PDF» (orizzontale, margini «Nessuno», sfondi attivi). Per un PDF diretto usa Chrome, Edge o Firefox.",
+  "dropLink": "Safari ha inviato un link e non il file: fai clic nella zona per scegliere il file, oppure trascinalo dal Finder (cartella Download).",
+  "dropUnsupported": "«{name}» non è una presentazione HTML né testo (archivio web, PDF, zip…). Usa il file .html fornito dall'IA, oppure incolla la sua risposta.",
+  "readError": "Impossibile leggere «{name}»: riprova facendo clic nella zona per sceglierlo."
  },
  "pt": {
   "name": "Português",
@@ -723,6 +738,9 @@
   "exporting": "A exportar… {i}/{n}",
   "pngUnsupported": "Este navegador não conseguiu desenhar os diapositivos (o Safari por vezes bloqueia): abra o Studio no Chrome, Edge ou Firefox para exportar para PowerPoint; para o PDF, foi aberta a impressão.",
   "pptxNote": "Ficheiro PowerPoint criado: uma imagem por diapositivo e as notas do orador; o texto não é editável lá (edite-o aqui antes de exportar).",
-  "pdfHelp": "Impressão aberta: escolha «Guardar como PDF» (horizontal, margens «Nenhuma», fundos ativados). Para um PDF direto, use o Chrome, Edge ou Firefox."
+  "pdfHelp": "Impressão aberta: escolha «Guardar como PDF» (horizontal, margens «Nenhuma», fundos ativados). Para um PDF direto, use o Chrome, Edge ou Firefox.",
+  "dropLink": "O Safari enviou uma ligação e não o ficheiro: clique na zona para escolher o ficheiro, ou arraste-o a partir do Finder (pasta Transferências).",
+  "dropUnsupported": "«{name}» não é uma apresentação HTML nem texto (arquivo web, PDF, zip…). Use o ficheiro .html dado pela IA, ou cole a resposta.",
+  "readError": "Não foi possível ler «{name}»: tente de novo clicando na zona para o escolher."
  }
 }

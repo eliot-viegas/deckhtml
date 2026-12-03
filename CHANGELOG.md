@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.5 — 2026-12-03
+### Corrigé (glisser-déposer, signalé dans Safari)
+- Un fichier déposé à côté de la zone n'ouvre plus la présentation à la place du Studio : il est pris partout sur la page.
+- Lien envoyé au lieu du fichier (liste des téléchargements de Safari), archive Web, PDF ou zip : message clair au lieu de rien.
+- Plusieurs fichiers déposés : le .html est choisi ; le même fichier peut être choisi deux fois de suite ; erreurs de lecture signalées.
+
 ## 3.4.4 — 2026-12-03
 ### Corrigé
 - Contrôle « diapositive réellement dessinée » de l'export PDF / PowerPoint : une page unie était prise pour une page dessinée

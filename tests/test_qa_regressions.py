@@ -293,6 +293,26 @@ class TestAiTrials(unittest.TestCase):
         self.assertEqual(errs, [])
         self.assertIn('data-transition="zoom"', html)
 
+    def test_drag_and_drop_from_downloads(self):
+        # Safari: a file dropped next to the zone used to replace the Studio; links and web archives gave no message
+        drop = """([sel, name, content, uri]) => { const dt = new DataTransfer();
+          if (name) dt.items.add(new File([content], name)); if (uri) dt.setData('text/uri-list', uri);
+          const el = document.querySelector(sel), o = { bubbles: true, cancelable: true, dataTransfer: dt };
+          el.dispatchEvent(new DragEvent('dragenter', o)); el.dispatchEvent(new DragEvent('dragover', o));
+          const ev = new DragEvent('drop', o); el.dispatchEvent(ev); return ev.defaultPrevented; }"""
+        deck_html = (TRIALS / "2026-12-03-gemini-studio-3.2" / "gemini-grimp-v2-apres-correction.html").read_text(encoding="utf-8")
+        pg, errs = self.studio()
+        url = pg.url
+        self.assertTrue(pg.evaluate(drop, ["#pv", "presentation.html", deck_html, None]))   # outside the zone: taken, not opened
+        pg.wait_for_function("!DeckStudio.busy && DeckStudio.results.length === 8", timeout=30000)
+        self.assertEqual(pg.url, url)
+        pg.evaluate(drop, ["#drop", "page.webarchive", "bplist00", None])
+        self.assertIn("page.webarchive", pg.inner_text("#summary"))
+        pg.evaluate(drop, ["#drop", None, None, "file:///Users/x/Downloads/presentation.html"])
+        self.assertIn("Safari", pg.inner_text("#summary"))
+        pg.close()
+        self.assertEqual(errs, [])
+
     def test_english_deck_gets_english_controls(self):
         pg, _ = self.studio()
         studio_run(pg, (TRIALS / "2026-12-03-chatgpt-gratuit-SIMULATION" / "chatgpt-gratuit-test3.html").read_text(encoding="utf-8"))
