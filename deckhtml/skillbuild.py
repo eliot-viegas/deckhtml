@@ -147,7 +147,8 @@ def json_schema() -> dict:
                 "colors": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]},
                 "style": {"enum": ["consulting", "academic", "technical", "product", "finance", "editorial"]},
                 "mode": {"enum": ["light", "dark"]}, "font": {"enum": ["sans", "serif"]}}},
-            "options": {"type": "object", "properties": {"referencesSlide": {"type": "boolean"}, "tracker": {"type": "boolean"}}},
+            "options": {"type": "object", "properties": {"referencesSlide": {"type": "boolean"}, "tracker": {"type": "boolean"},
+                                                         "transition": {"enum": ["fade", "slide", "zoom", "rise", "none"]}}},
             "sources": {"type": "array", "items": {"type": "object", "required": ["id", "label"], "properties": {
                 "id": {"type": "string"}, "label": text, "kind": {"enum": sorted(SOURCE_KINDS)},
                 "url": {"type": "string", "pattern": "^https?://"}, "year": {"type": ["integer", "string"]},
@@ -162,7 +163,8 @@ def json_schema() -> dict:
                 "columns": {"oneOf": [{"type": "string", "pattern": "^\\d+(\\.\\d+)?(/\\d+(\\.\\d+)?)+$"}, {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0}}]},
                 "rows": {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0}}, "arrange": {"enum": ["row", "column"]},
                 "blocks": {"type": "array", "items": {"$ref": "#/$defs/block"}}, "visual": {"$ref": "#/$defs/block"},
-                "authors": {"type": "array", "items": text}, "authorsLabel": text, "footnote": text, "context": text}},
+                "authors": {"type": "array", "items": text}, "authorsLabel": text, "footnote": text, "context": text,
+                "transition": {"enum": ["fade", "slide", "zoom", "rise", "none"]}}},
             "block": {"type": "object", "required": ["component"], "properties": {
                 "component": {"enum": sorted(REGISTRY) + ["group"]}, "variant": {"type": "string"}, "data": {"type": "object"},
                 "card": {"enum": sorted(CARD_STYLES)}, "title": text, "meta": text, "direction": {"enum": ["row", "column"]},

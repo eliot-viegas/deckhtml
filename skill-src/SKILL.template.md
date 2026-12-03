@@ -63,13 +63,14 @@ a default count. If a count is imposed, respect it and say which density trade-o
   ```html
   <title>Presentation title</title>
   <style>:root{--bg:#…;--surface:#…; … all the theme variables of section 8 …}</style>
-  <body lang="en" class="g-finance">
+  <body lang="en" class="g-finance" data-transition="slide">
   <section class="slide active" id="s1" data-layout="cover" aria-label="…">… <aside class="speaker-notes">…</aside></section>
   <section class="slide l-content" id="s2" data-layout="content" aria-label="…">… <aside class="speaker-notes">…</aside></section>
   ```
   Copy **all** the variables of the first `:root{…}` of section 8 (fonts included) with your own colours. Answer in this
   order: one or two sentences, the code block, then the next steps (summary item 7).
-  `lang` (fr, en, de, es…) sets the controls' language; `class` sets the style grammar (section 4). It can still be
+  `lang` (fr, en, de, es…) sets the controls' language; `class` sets the style grammar (section 4); `data-transition`
+  (optional) the slide transitions (section 4, Motion). It can still be
   truncated by a very low output limit: then continue in the next message from the exact point. Never silently truncate.
 - **Full file** (Mode B): copy the shell and runtime of section 8 verbatim, set `lang` and replace only the marked parts.
 - Without a browser you cannot run the visual review of §2.6 and §7: deliver anyway, write “rendu non vérifié /
@@ -159,13 +160,19 @@ bars grow from zero to their computed value; lines and connectors draw in causal
 on the exact formatted value; dots change state (population). Restart on revisit. With reduced motion and in print,
 show the final state immediately. Never block reading with animation.
 
+**Slide transitions** (between slides): the default is a soft cross-fade. When the user asks for transitions (« avec
+transitions », “with transitions”), set `data-transition` on `<body>`: `slide` (horizontal push — most decks), `zoom`
+(pitch, product), `rise` (academic, editorial) or `none`; override one slide with `<section class="slide" data-transition="zoom">`
+(section dividers, closing). Mode A: `"options": {"transition": "slide"}` and a slide's `"transition"`. The engine plays
+them only with motion on (never with reduced motion or in print) and they never delay reading.
+
 ## 5. DeckSpec (Mode A) — structure
 ```json
 {{SPEC_EXAMPLE}}
 ```
 Slide fields: `id` (unique), `layout` (`cover` | `closing` | `section` | `statement` | `content` | `references`),
 `title` (use `**words**` for the accent), `notes` (required), `section` (feeds the tracker), `kicker`, `subtitle`,
-`tone` (`light`|`dark`|`accent`), `sourceIds`, `dataStatus` (`observed`, `reported`, `estimated`, `forecast`,
+`tone` (`light`|`dark`|`accent`), `transition` (`fade`|`slide`|`zoom`|`rise`|`none`), `sourceIds`, `dataStatus` (`observed`, `reported`, `estimated`, `forecast`,
 `illustrative`, `conceptual`, `unknown`), `footnote`, `context`.
 Content slides: `blocks` laid out side by side (`columns`: weights such as `[3,2]` or `"60/40"`) or stacked
 (`"arrange": "column"`, `rows`). A block is `{component, variant, data, card, title, meta}`; `card` ∈ `none`,

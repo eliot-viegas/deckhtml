@@ -36,6 +36,7 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer
 .preview .empty{position:absolute;inset:0;display:grid;place-items:center;color:#9aa0aa;font-size:15px;text-align:center;padding:20px}
 .help{font-size:14px;color:var(--muted);line-height:1.5}.help code{background:#eef0f3;padding:1px 5px;border-radius:5px}
 .ask label{display:block;font-size:13px;font-weight:650;margin:10px 0 4px}.ask input,.ask select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:15px system-ui,sans-serif;background:#fff}
+.ask .chk{display:flex!important;align-items:center;gap:8px;font-weight:500!important;margin:12px 0 2px!important;cursor:pointer}.ask .chk input{width:18px;height:18px;margin:0}
 .ask .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ask ol{margin:10px 0 0;padding-left:20px;line-height:1.55;font-size:14px}
 #prompt{min-height:96px;font:14px/1.45 system-ui,sans-serif}
@@ -69,6 +70,7 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer
       <input type="file" id="logo-file" accept="image/*" hidden>
       <div id="swatches" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"></div>
       <label for="q-more" data-i18n="more"></label><input id="q-more" data-i18n-ph="morePh">
+      <label class="chk"><input type="checkbox" id="q-trans"> <span data-i18n="transitions"></span></label>
       <ol>
         <li><button class="ghost" id="dl-skill" type="button" data-i18n="dlSkill"></button> <span data-i18n="li1"></span> <a href="#" id="dl-skill-txt">SKILL.txt</a>.</li>
         <li><span data-i18n="li2a"></span> <a href="#" id="dl-py">deckhtml.py</a> <span data-i18n="li2b"></span></li>
@@ -160,6 +162,7 @@ function assemble(text) {
   const lang = (declared || guess).slice(0, 2).toLowerCase() === 'fr' ? 'fr' : 'en';
   const title = (doc.title || slides[0].querySelector('h1,h2')?.textContent || 'Présentation').trim().slice(0, 140);
   const style = (doc.body.className.match(/g-[a-z]+/) || ['g-consulting'])[0].slice(2);
+  const transition = (doc.body.getAttribute('data-transition') || doc.documentElement.getAttribute('data-transition') || '').toLowerCase();
   // network and script hygiene
   let removed = slides.reduce((n, s) => n + s.querySelectorAll('script,iframe,object,embed').length, 0);
   slides.forEach(s => s.querySelectorAll('script,iframe,object,embed').forEach(e => e.remove()));
@@ -191,7 +194,8 @@ function assemble(text) {
   const fill = {'%%DH_TITLE%%': esc(title), '%%DH_STYLE%%': style,
     '%%DH_CSS%%': DEFAULT_THEME + '\n' + css.replace(/<\/style/gi, ''),
     '%%DH_SLIDES%%': slides.map(s => s.outerHTML).join('\n')};
-  const html = Object.entries(fill).reduce((h, [k, v]) => h.split(k).join(v), shell);
+  let html = Object.entries(fill).reduce((h, [k, v]) => h.split(k).join(v), shell);
+  if (/^(fade|slide|zoom|rise|none)$/.test(transition)) html = html.replace('<body class="g-', `<body data-transition="${transition}" class="g-`);
   return {html, notes, count: slides.length, title};
 }
 
@@ -295,13 +299,16 @@ const PROMPTS = {
 const ANY = { fr: 'au choix', en: 'your choice', es: 'a tu elección', de: 'nach Wahl', it: 'a scelta', pt: 'à escolha' };
 const EXACT = { fr: 'codes exacts à utiliser tels quels', en: 'exact codes, use as given', es: 'códigos exactos, úsalos tal cual',
   de: 'exakte Codes, unverändert verwenden', it: 'codici esatti, da usare così', pt: 'códigos exatos, usar tal como estão' };
+const TRANS = { fr: ' Ajoute des transitions animées entre les diapositives (data-transition, §4).', en: ' Add animated transitions between slides (data-transition, §4).',
+  es: ' Añade transiciones animadas entre diapositivas (data-transition, §4).', de: ' Füge animierte Übergänge zwischen den Folien hinzu (data-transition, §4).',
+  it: ' Aggiungi transizioni animate tra le diapositive (data-transition, §4).', pt: ' Adiciona transições animadas entre diapositivos (data-transition, §4).' };
 const prompt = () => {
   const v = id => $(id).value.trim().replace(/[.\s]+$/, '');
   const dl = PROMPTS[$('q-lang').value] ? $('q-lang').value : 'en';
   let c = v('q-colors') || ANY[dl];
   // exact codes must not be "interpreted" by the AI
   if (/#[0-9a-f]{6}/i.test(c)) c += ` (${EXACT[dl]})`;
-  $('prompt').value = PROMPTS[dl](v('q-topic') || '…', c, v('q-more')).replace(/…\./g, '…');
+  $('prompt').value = PROMPTS[dl](v('q-topic') || '…', c, v('q-more')).replace(/…\./g, '…') + ($('q-trans').checked ? TRANS[dl] : '');
 };
 // colours read from a logo, locally: dominant saturated colours + the deepest one, near-whites and greys ignored
 function logoColors(img) {
@@ -367,7 +374,7 @@ $('q-pick').addEventListener('change', () => {
   $('q-colors').value = cur && !Object.values(ANY).includes(cur) ? cur + ', ' + h : h;
   showSwatches(); prompt();
 });
-['q-topic', 'q-colors', 'q-more', 'q-lang'].forEach(id => $(id).addEventListener('input', prompt));
+['q-topic', 'q-colors', 'q-more', 'q-lang', 'q-trans'].forEach(id => { $(id).addEventListener('input', prompt); $(id).addEventListener('change', prompt); });
 prompt();
 const save = (name, type, text = SKILL) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click(); };
 $('dl-py').onclick = e => { e.preventDefault(); save('deckhtml.py', 'text/x-python', COMPILER); };

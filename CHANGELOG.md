@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.3.0 — 2026-12-03
+### Ajouté
+- **Transitions entre diapositives** : `<body data-transition="slide|zoom|rise|fade|none">` (DeckSpec : `options.transition`),
+  surcharge par diapositive (`data-transition` / `transition`). Glissement latéral avec la diapositive sortante qui part dans le
+  bon sens, zoom, montée ; jouées seulement avec le mouvement activé (jamais en mouvement réduit ni à l'impression) ; aucune
+  animation au chargement ; le contrôle géométrique attend la fin de la transition.
+- Studio : case « Avec transitions animées entre les diapositives » (6 langues) qui l'ajoute au message pour l'IA ; la
+  transition choisie par l'IA est conservée quand le Studio répare le fichier.
+
 ## 3.2.1 — 2026-12-03
 ### Ajouté
 - Studio en 6 langues (français, anglais, espagnol, allemand, italien, portugais) : sélecteur en haut à droite, langue du

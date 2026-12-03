@@ -493,5 +493,8 @@
       },
       "notes": "Back to the opening phone, after the ride. Invite questions."
     }
-  ]
+  ],
+  "options": {
+    "transition": "zoom"
+  }
 }

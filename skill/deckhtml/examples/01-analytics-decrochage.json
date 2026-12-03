@@ -720,5 +720,8 @@
       },
       "notes": "Même population qu'en ouverture : les 51 points verts illustrent l'hypothèse de maintien, ce n'est pas un résultat mesuré. Inviter le jury aux questions sur le choix du rappel et sur la protection des données des étudiants."
     }
-  ]
+  ],
+  "options": {
+    "transition": "slide"
+  }
 }

@@ -99,7 +99,8 @@
   },
   "dec": ",",
   "local": "rien n'est envoyé",
-  "removeColor": "Retirer la couleur {c}"
+  "removeColor": "Retirer la couleur {c}",
+  "transitions": "Avec transitions animées entre les diapositives"
  },
  "en": {
   "name": "English",
@@ -201,7 +202,8 @@
   },
   "dec": ".",
   "local": "nothing is uploaded",
-  "removeColor": "Remove colour {c}"
+  "removeColor": "Remove colour {c}",
+  "transitions": "With animated transitions between slides"
  },
  "es": {
   "name": "Español",
@@ -303,7 +305,8 @@
   },
   "dec": ",",
   "local": "no se envía nada",
-  "removeColor": "Quitar el color {c}"
+  "removeColor": "Quitar el color {c}",
+  "transitions": "Con transiciones animadas entre diapositivas"
  },
  "de": {
   "name": "Deutsch",
@@ -405,7 +408,8 @@
   },
   "dec": ",",
   "local": "nichts wird hochgeladen",
-  "removeColor": "Farbe {c} entfernen"
+  "removeColor": "Farbe {c} entfernen",
+  "transitions": "Mit animierten Übergängen zwischen den Folien"
  },
  "it": {
   "name": "Italiano",
@@ -507,7 +511,8 @@
   },
   "dec": ",",
   "local": "nulla viene inviato",
-  "removeColor": "Rimuovi il colore {c}"
+  "removeColor": "Rimuovi il colore {c}",
+  "transitions": "Con transizioni animate tra le diapositive"
  },
  "pt": {
   "name": "Português",
@@ -609,6 +614,7 @@
   },
   "dec": ",",
   "local": "nada é enviado",
-  "removeColor": "Remover a cor {c}"
+  "removeColor": "Remover a cor {c}",
+  "transitions": "Com transições animadas entre diapositivos"
  }
 }

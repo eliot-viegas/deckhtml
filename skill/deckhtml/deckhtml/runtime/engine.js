@@ -111,6 +111,7 @@
       const on = i === n;
       if (on && changed && s.classList.contains('active')) { s.classList.remove('active'); void s.offsetWidth; }
       s.classList.toggle('active', on);
+      s.classList.toggle('past', i < n);
       s.setAttribute('aria-hidden', String(!on));
       s.inert = !on;
       if (!on) s.querySelectorAll('[data-to]').forEach(el => { el.textContent = el.dataset.final ?? el.textContent; });
@@ -218,7 +219,14 @@
   stage.addEventListener('touchcancel', () => { touch = null; });
   addEventListener('beforeprint', () => slides.forEach(s => finishSlide(s)));
 
+  root.classList.add('no-tr');  // initial placement of slides must not animate
   localise();
+  // slide transitions: per slide data-transition, else the deck's <body data-transition>, else a cross-fade
+  const TR = ['fade', 'slide', 'zoom', 'rise', 'none'];
+  slides.forEach(s => {
+    const t = s.dataset.transition || document.body.dataset.transition || 'fade';
+    if (t !== 'fade' && TR.includes(t)) s.classList.add('tr-' + t);
+  });
   root.classList.remove('motion');
   slides.forEach(densify);
   root.classList.toggle('motion', motionOn());
@@ -228,10 +236,12 @@
   index = -1;
   show(Math.max(0, start - 1));
   if (params.get('clean') === '1') ui(true);
+  void stage.offsetWidth;
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('no-tr')));
   wake();
   window.DeckHTML = {
     version: root.dataset.deckhtml || '3',
-    show, fit, finish: () => finishSlide(),
+    show, fit, finish: () => { finishSlide(); slides.forEach(s => s.getAnimations?.().forEach(a => { try { a.finish(); } catch (_) {} })); },
     restart: () => show(index, { force: true }),
     get index() { return index; }, get count() { return slides.length; },
   };

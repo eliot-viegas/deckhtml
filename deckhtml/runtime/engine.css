@@ -280,7 +280,7 @@ body.idle .controls,body.idle .progress{opacity:0}
   @page{size:1600px 900px;margin:0}
   html,body{width:1600px;height:auto;overflow:visible;background:#fff}
   .stage{position:static;width:1600px;height:auto;transform:none!important;overflow:visible;background:none}
-  .slide{position:relative!important;visibility:visible!important;opacity:1!important;pointer-events:auto;break-after:page;page-break-after:always;transition:none!important}
+  .slide{position:relative!important;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto;break-after:page;page-break-after:always;transition:none!important}
   .slide:last-child{break-after:auto;page-break-after:auto}
   *,*::before,*::after{animation:none!important;transition:none!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
   .controls,.recover,.progress,.overlay,.toast,.no-js{display:none!important}
@@ -316,3 +316,16 @@ body.idle .controls,body.idle .progress{opacity:0}
 /* insight: hand-written variants often wrap value/label in one div; keep the rhythm without inline styles */
 .insight .v+.l{margin-top:14px}
 .insight .l+.t,.insight .v+.t{margin-top:8px}
+/* slide transitions: <body data-transition="fade|slide|zoom|rise|none">, per slide <section data-transition>.
+   Only with motion on (never with reduced motion, ?motion=0 or in print). engine.js sets tr-* and past. */
+html.motion .slide.tr-slide{opacity:1;transform:translateX(100%);transition:transform .7s cubic-bezier(.65,0,.25,1),visibility 0s linear .7s}
+html.motion .slide.tr-slide.past{transform:translateX(-100%)}
+html.motion .slide.tr-slide.active{transform:none;transition:transform .7s cubic-bezier(.65,0,.25,1)}
+html.motion .slide.tr-zoom{transform:scale(1.07);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s linear .6s}
+html.motion .slide.tr-zoom.past{transform:scale(.94)}
+html.motion .slide.tr-zoom.active{transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+html.motion .slide.tr-rise{transform:translateY(60px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s linear .6s}
+html.motion .slide.tr-rise.past{transform:translateY(-60px)}
+html.motion .slide.tr-rise.active{transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+html.motion .slide.tr-none,html.motion .slide.tr-none.active{transition:none}
+html.no-tr .slide{transition:none!important}

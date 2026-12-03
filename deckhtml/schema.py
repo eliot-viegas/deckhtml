@@ -24,7 +24,8 @@ SOURCE_KINDS = {"dataset", "report", "article", "book", "web", "file", "intervie
 BLOCK_KEYS = {"component", "variant", "data", "title", "meta", "card", "weight", "id", "direction", "items", "weights"}
 SLIDE_KEYS = {"id", "layout", "title", "notes", "section", "kicker", "subtitle", "lead", "tone", "variant", "sourceIds",
               "dataStatus", "columns", "rows", "arrange", "blocks", "visual", "authors", "authorsLabel", "footnote", "context",
-              "meta", "cta", "glow", "titleSize", "number"}
+              "meta", "cta", "glow", "titleSize", "number", "transition"}
+TRANSITIONS = {"fade", "slide", "zoom", "rise", "none"}
 ID_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]{0,40}$")
 
 
@@ -206,6 +207,9 @@ def validate(spec: Any) -> list[Issue]:
         if (lay == "content" and len(t) > 90) or (lay == "statement" and len(t) > 140):
             iss.append(Issue("warning", "density", f"Titre de {len(t)} caractères (> 90) : risque de 3 lignes", f"{p}.title", sid,
                              "Titre-message de 40–75 caractères."))
+        tr = sl.get("transition")
+        if tr is not None and tr not in TRANSITIONS:
+            iss.append(Issue("error", "value", f"transition inconnue {tr!r} (attendu : {', '.join(sorted(TRANSITIONS))})", f"{p}.transition", sid))
         ds = sl.get("dataStatus")
         if ds is not None and ds not in DATA_STATUS:
             iss.append(Issue("error", "value", f"dataStatus inconnu {ds!r}", f"{p}.dataStatus", sid))

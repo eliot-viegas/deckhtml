@@ -1002,5 +1002,8 @@
       },
       "notes": "Back to the phone from the opening: same order, now delivered, with all nine events recorded. Open for questions."
     }
-  ]
+  ],
+  "options": {
+    "transition": "slide"
+  }
 }

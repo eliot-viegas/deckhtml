@@ -309,6 +309,11 @@ class TestSchemaFile(unittest.TestCase):
         self.assertGreaterEqual(len(list(v.iter_errors(bad))), 3)
 
 
+SPEC_FOR_TRANSITIONS = {"schemaVersion": "1.0", "meta": {"title": "T", "language": "fr"}, "options": {"transition": "slide"},
+                         "slides": [{"id": "a", "layout": "cover", "title": "A", "notes": "n"},
+                                    {"id": "b", "layout": "closing", "title": "B", "notes": "n", "transition": "zoom"}]}
+
+
 class TestCompiler(unittest.TestCase):
     def test_examples_compile_deterministically_and_cleanly(self):
         specs = sorted((ROOT / "examples" / "specs").glob("*.json"))
@@ -353,6 +358,15 @@ class TestCompiler(unittest.TestCase):
         with self.assertRaises(SpecError) as cm:
             compile_spec(deck([s]), base_dir=ROOT / "examples" / "specs")
         self.assertTrue(any(i.type == "security" for i in cm.exception.issues))
+
+    def test_slide_transitions_option(self):
+        spec = json.loads(json.dumps(SPEC_FOR_TRANSITIONS))
+        html, _ = compile_spec(spec)
+        self.assertIn('<body data-transition="slide" class="g-', html)
+        self.assertIn('data-transition="zoom"', html)
+        spec["slides"][0]["transition"] = "spin"
+        with self.assertRaises(SpecError):
+            compile_spec(spec)
 
     def test_studio_translations_are_complete(self):
         tr = json.loads((ROOT / "skill-src" / "studio.i18n.json").read_text(encoding="utf-8"))

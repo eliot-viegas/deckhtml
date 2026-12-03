@@ -282,6 +282,16 @@ class TestAiTrials(unittest.TestCase):
         pg.close()
         self.assertEqual(errs, [])
 
+    def test_transitions_checkbox_and_kept_on_repair(self):
+        pg, errs = self.studio()
+        pg.check("#q-trans")
+        self.assertIn("transitions animées", pg.input_value("#prompt"))
+        studio_run(pg, '<body class="g-product" data-transition="zoom"><section class="slide"><h2>A</h2><aside class="speaker-notes">n</aside></section></body>')
+        html = pg.evaluate("DeckStudio.html")
+        pg.close()
+        self.assertEqual(errs, [])
+        self.assertIn('data-transition="zoom"', html)
+
     def test_english_deck_gets_english_controls(self):
         pg, _ = self.studio()
         studio_run(pg, (TRIALS / "2026-12-03-chatgpt-gratuit-SIMULATION" / "chatgpt-gratuit-test3.html").read_text(encoding="utf-8"))
@@ -358,6 +368,38 @@ class TestDensify(unittest.TestCase):
         self.assertIn("fill", classes[0])
         self.assertNotIn("fill", classes[1])
         self.assertEqual(r["bad"], [])
+
+
+@unittest.skipUnless(HAVE_PW, "Playwright not installed: transition test BLOCKED")
+class TestTransitions(unittest.TestCase):
+    def test_push_transition_motion_reduced_motion_and_print(self):
+        spec = json.loads(json.dumps(BASE))
+        spec["options"] = {"transition": "slide"}
+        html, _ = compile_spec(spec)
+        tf = "[...document.querySelectorAll('.slide')].map(s=>getComputedStyle(s).transform)"
+        with sync_playwright() as pw:
+            b = pw.chromium.launch()
+            pg = b.new_page(viewport={"width": 1600, "height": 900})
+            pg.set_content(html)
+            pg.wait_for_function("!!window.DeckHTML")
+            pg.wait_for_timeout(100)
+            self.assertEqual(pg.evaluate(tf)[1], "matrix(1, 0, 0, 1, 1600, 0)")  # next slide waits off-canvas, no load-time animation
+            pg.keyboard.press("ArrowRight")
+            pg.wait_for_timeout(200)
+            mid = pg.evaluate(tf)
+            pg.evaluate("DeckHTML.finish()")
+            end = pg.evaluate(tf)
+            pg.emulate_media(media="print")
+            printed = pg.evaluate(tf)
+            pg2 = b.new_page(viewport={"width": 1600, "height": 900}, reduced_motion="reduce")
+            pg2.set_content(html)
+            pg2.wait_for_function("!!window.DeckHTML")
+            reduced = pg2.evaluate(tf)
+            b.close()
+        self.assertNotEqual(mid[0], "none")                       # leaving slide is moving
+        self.assertEqual(end, ["matrix(1, 0, 0, 1, -1600, 0)", "none"])
+        self.assertEqual(printed, ["none", "none"])
+        self.assertEqual(reduced, ["none", "none"])
 
 
 @unittest.skipUnless(HAVE_PW, "Playwright not installed: edge-case test BLOCKED")

@@ -131,6 +131,9 @@ def compile_spec(spec: dict, *, base_dir: Path | None = None, strict_warnings: b
             html = html.replace('class="slide', 'class="slide active', 1)
         rendered.append(html)
     out = render_shell(lang, plain(meta["title"]), theme.style, theme.css_vars() + _letterbox(theme), "\n".join(rendered))
+    tr = (norm.get("options") or {}).get("transition")
+    if tr in ("fade", "slide", "zoom", "rise", "none"):
+        out = out.replace('<body class="g-', f'<body data-transition="{tr}" class="g-', 1)
     leftovers = sorted(set(re.findall(r"%%[A-Z_]{3,20}%%", out)))
     if leftovers:
         raise SpecError([Issue("error", "build", f"Marqueurs de build non remplacés : {leftovers}", "$")])

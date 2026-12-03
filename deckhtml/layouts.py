@@ -342,6 +342,8 @@ def render_slide(sl: dict, deck: DeckCtx, n: int) -> str:
     cls = "slide" + (f" tone-{tone}" if tone in ("dark", "accent") else "") + f" l-{lay}"
     label = plain(sl.get("title") or tr(deck.lang)["refs_title"])
     section = f' data-section="{esc(sl["section"])}"' if sl.get("section") else ""
+    if sl.get("transition"):
+        section += f' data-transition="{esc(sl["transition"])}"'
     notes = esc(sl.get("notes", "")).replace("\n", "&#10;")
     return (f'<section class="{cls}" id="{esc(sl["id"])}" aria-label="{esc(label)}" data-layout="{lay}"{section}>'
             f'{inner}<aside class="speaker-notes">{notes}</aside></section>')

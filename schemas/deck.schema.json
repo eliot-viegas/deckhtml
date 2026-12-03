@@ -112,6 +112,15 @@
         },
         "tracker": {
           "type": "boolean"
+        },
+        "transition": {
+          "enum": [
+            "fade",
+            "slide",
+            "zoom",
+            "rise",
+            "none"
+          ]
         }
       }
     },
@@ -333,6 +342,15 @@
           "not": {
             "pattern": "<\\s*[A-Za-z/!?]"
           }
+        },
+        "transition": {
+          "enum": [
+            "fade",
+            "slide",
+            "zoom",
+            "rise",
+            "none"
+          ]
         }
       }
     },
