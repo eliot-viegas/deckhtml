@@ -269,6 +269,19 @@ class TestAiTrials(unittest.TestCase):
         pg.close()
         self.assertEqual(langs, ["fr", "en", "es", "de", "it", "pt"])
 
+    def test_colours_can_be_removed(self):
+        pg, errs = self.studio()
+        pg.fill("#q-colors", "#111111, #222222 et #333333")
+        self.assertEqual(pg.locator("#swatches button").count(), 3)
+        pg.click('#swatches button[data-hex="#222222"]')
+        self.assertEqual(pg.input_value("#q-colors"), "#111111 et #333333")
+        pg.click('#swatches button[data-hex="#111111"]')
+        pg.click('#swatches button[data-hex="#333333"]')
+        self.assertEqual(pg.input_value("#q-colors"), "")
+        self.assertIn("Couleurs : au choix", pg.input_value("#prompt"))
+        pg.close()
+        self.assertEqual(errs, [])
+
     def test_english_deck_gets_english_controls(self):
         pg, _ = self.studio()
         studio_run(pg, (TRIALS / "2026-12-03-chatgpt-gratuit-SIMULATION" / "chatgpt-gratuit-test3.html").read_text(encoding="utf-8"))

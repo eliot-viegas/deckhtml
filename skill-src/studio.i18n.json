@@ -98,7 +98,8 @@
    "layout": "recompose la diapositive : visuel plus grand, bande de KPI, tableau, ou mise en page statement, sans ajouter de remplissage ni inventer de données"
   },
   "dec": ",",
-  "local": "rien n'est envoyé"
+  "local": "rien n'est envoyé",
+  "removeColor": "Retirer la couleur {c}"
  },
  "en": {
   "name": "English",
@@ -199,7 +200,8 @@
    "layout": "recompose the slide: bigger visual, KPI strip, table or statement layout, without filler or invented data"
   },
   "dec": ".",
-  "local": "nothing is uploaded"
+  "local": "nothing is uploaded",
+  "removeColor": "Remove colour {c}"
  },
  "es": {
   "name": "Español",
@@ -300,7 +302,8 @@
    "layout": "recompón la diapositiva: visual más grande, franja de KPI, tabla o diseño statement, sin relleno ni datos inventados"
   },
   "dec": ",",
-  "local": "no se envía nada"
+  "local": "no se envía nada",
+  "removeColor": "Quitar el color {c}"
  },
  "de": {
   "name": "Deutsch",
@@ -401,7 +404,8 @@
    "layout": "baue die Folie neu auf: größeres Bild, KPI-Leiste, Tabelle oder Statement-Layout, ohne Füllmaterial oder erfundene Daten"
   },
   "dec": ",",
-  "local": "nichts wird hochgeladen"
+  "local": "nichts wird hochgeladen",
+  "removeColor": "Farbe {c} entfernen"
  },
  "it": {
   "name": "Italiano",
@@ -502,7 +506,8 @@
    "layout": "ricomponi la diapositiva: visual più grande, fascia di KPI, tabella o layout statement, senza riempitivi né dati inventati"
   },
   "dec": ",",
-  "local": "nulla viene inviato"
+  "local": "nulla viene inviato",
+  "removeColor": "Rimuovi il colore {c}"
  },
  "pt": {
   "name": "Português",
@@ -603,6 +608,7 @@
    "layout": "recompõe o diapositivo: visual maior, faixa de KPI, tabela ou layout statement, sem enchimento nem dados inventados"
   },
   "dec": ",",
-  "local": "nada é enviado"
+  "local": "nada é enviado",
+  "removeColor": "Remover a cor {c}"
  }
 }

@@ -332,9 +332,21 @@ function logoColors(img) {
   if (deep && out.every(o => Math.abs(o.r - deep.r) + Math.abs(o.g - deep.g) + Math.abs(o.b - deep.b) > 60)) out.push(deep);
   return out.map(hex);
 }
-function showSwatches(list) {
-  $('swatches').innerHTML = list.map(h => `<span title="${h}" style="display:inline-flex;align-items:center;gap:6px;font:13px ui-monospace,monospace"><i style="width:18px;height:18px;border-radius:5px;background:${h};border:1px solid #0002"></i>${h}</span>`).join('');
+// swatches mirror the hex codes typed in the Colours field; each one can be removed with its ×
+function showSwatches() {
+  const list = [...new Set(($('q-colors').value.match(/#[0-9a-f]{6}/gi) || []).map(x => x.toUpperCase()))];
+  $('swatches').innerHTML = list.map(h => `<span style="display:inline-flex;align-items:center;gap:6px;font:13px ui-monospace,monospace;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 6px;background:#fff">`
+    + `<i style="width:18px;height:18px;border-radius:50%;background:${h};border:1px solid #0002"></i>${h}`
+    + `<button type="button" data-hex="${h}" aria-label="${esc(T('removeColor', { c: h }))}" title="${esc(T('removeColor', { c: h }))}" style="border:0;background:none;cursor:pointer;padding:0 6px;font:16px/1 system-ui;color:var(--muted)">×</button></span>`).join('');
 }
+$('swatches').addEventListener('click', e => {
+  const b = e.target.closest('button[data-hex]'); if (!b) return;
+  const re = new RegExp('\\s*' + b.dataset.hex + '(\\s*\\([^)]*\\))?', 'i');
+  $('q-colors').value = $('q-colors').value.replace(re, '').replace(/^[\s,]+|[\s,]+$/g, '').replace(/,\s*,/g, ',').replace(/\s*,\s*/g, ', ')
+    .replace(/,\s+(et|and|y|und|e|ou|or|o|oder)\s+/gi, ' $1 ').replace(/^(et|and|y|und|e|ou|or|o|oder)\s+|\s+(et|and|y|und|e|ou|or|o|oder)$/i, '').trim();
+  showSwatches(); prompt(); $('q-colors').focus();
+});
+$('q-colors').addEventListener('input', showSwatches);
 $('logo-pick').onclick = e => { e.preventDefault(); $('logo-file').click(); };
 $('logo-file').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
@@ -343,7 +355,7 @@ $('logo-file').onchange = e => {
     try {
       const list = logoColors(img);
       if (!list.length) { $('swatches').textContent = T('noColor'); return; }
-      $('q-colors').value = list.join(', '); showSwatches(list); prompt();
+      $('q-colors').value = list.join(', '); showSwatches(); prompt();
     } catch (err) { $('swatches').textContent = T('badImage') + ' ' + err.message; }
     URL.revokeObjectURL(url);
   };
@@ -353,7 +365,7 @@ $('logo-file').onchange = e => {
 $('q-pick').addEventListener('change', () => {
   const h = $('q-pick').value.toUpperCase(), cur = $('q-colors').value.trim();
   $('q-colors').value = cur && !Object.values(ANY).includes(cur) ? cur + ', ' + h : h;
-  showSwatches(($('q-colors').value.match(/#[0-9a-f]{6}/gi) || []).map(x => x.toUpperCase())); prompt();
+  showSwatches(); prompt();
 });
 ['q-topic', 'q-colors', 'q-more', 'q-lang'].forEach(id => $(id).addEventListener('input', prompt));
 prompt();
@@ -382,7 +394,7 @@ function applyLang(l) {
   $('ui-lang').value = UI;
   if (!deckLangTouched) $('q-lang').value = UI;
   try { localStorage.setItem('deckhtml-ui', UI); } catch (_) {}
-  prompt(); render();
+  prompt(); render(); showSwatches();
 }
 for (const [code, d] of Object.entries(I18N)) {
   $('ui-lang').add(new Option(d.name, code));
