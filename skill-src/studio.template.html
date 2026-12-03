@@ -55,7 +55,7 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer
   <div class="hr">
     <label class="ui-lang"><span class="sr" data-i18n="uiLang"></span><span aria-hidden="true">🌐</span>
       <select id="ui-lang" data-i18n-aria="uiLang"></select></label>
-    <span class="v">DeckHTML %%VERSION%% · <span data-i18n="offline"></span></span>
+    <span class="v">DeckHTML %%VERSION%% · <span id="where"></span></span>
   </div>
 </header>
 <main>
@@ -378,6 +378,7 @@ function applyLang(l) {
   document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = T(e.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(e => { e.placeholder = T(e.dataset.i18nPh); });
   document.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', T(e.dataset.i18nAria)); });
+  $('where').textContent = T(location.protocol === 'file:' ? 'offline' : 'local');
   $('ui-lang').value = UI;
   if (!deckLangTouched) $('q-lang').value = UI;
   try { localStorage.setItem('deckhtml-ui', UI); } catch (_) {}

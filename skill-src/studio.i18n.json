@@ -97,7 +97,8 @@
    "small": "agrandis ce texte (16 px minimum hors mentions)",
    "layout": "recompose la diapositive : visuel plus grand, bande de KPI, tableau, ou mise en page statement, sans ajouter de remplissage ni inventer de données"
   },
-  "dec": ","
+  "dec": ",",
+  "local": "rien n'est envoyé"
  },
  "en": {
   "name": "English",
@@ -197,7 +198,8 @@
    "small": "enlarge this text (16 px minimum except notes)",
    "layout": "recompose the slide: bigger visual, KPI strip, table or statement layout, without filler or invented data"
   },
-  "dec": "."
+  "dec": ".",
+  "local": "nothing is uploaded"
  },
  "es": {
   "name": "Español",
@@ -297,7 +299,8 @@
    "small": "aumenta este texto (16 px como mínimo, salvo menciones)",
    "layout": "recompón la diapositiva: visual más grande, franja de KPI, tabla o diseño statement, sin relleno ni datos inventados"
   },
-  "dec": ","
+  "dec": ",",
+  "local": "no se envía nada"
  },
  "de": {
   "name": "Deutsch",
@@ -397,7 +400,8 @@
    "small": "vergrößere diesen Text (mindestens 16 px außer Hinweisen)",
    "layout": "baue die Folie neu auf: größeres Bild, KPI-Leiste, Tabelle oder Statement-Layout, ohne Füllmaterial oder erfundene Daten"
   },
-  "dec": ","
+  "dec": ",",
+  "local": "nichts wird hochgeladen"
  },
  "it": {
   "name": "Italiano",
@@ -497,7 +501,8 @@
    "small": "ingrandisci questo testo (minimo 16 px, note escluse)",
    "layout": "ricomponi la diapositiva: visual più grande, fascia di KPI, tabella o layout statement, senza riempitivi né dati inventati"
   },
-  "dec": ","
+  "dec": ",",
+  "local": "nulla viene inviato"
  },
  "pt": {
   "name": "Português",
@@ -597,6 +602,7 @@
    "small": "aumenta este texto (16 px no mínimo, exceto notas)",
    "layout": "recompõe o diapositivo: visual maior, faixa de KPI, tabela ou layout statement, sem enchimento nem dados inventados"
   },
-  "dec": ","
+  "dec": ",",
+  "local": "nada é enviado"
  }
 }
