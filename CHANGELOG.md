@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.4.6 — 2026-12-03
+### Corrigé (glisser-déposer : « la zone devient rouge, je relâche, et rien »)
+- L'état s'affiche juste sous la zone : « Lecture de … », puis « chargé » ou l'erreur exacte (avant, l'erreur n'apparaissait que
+  plus bas, dans la carte Résultat, hors de vue).
+- Si Safari ne transmet aucun fichier lisible (fichier « promis » depuis la liste des téléchargements), le Studio l'explique et
+  propose de cliquer dans la zone ou de glisser depuis le Finder, au lieu de ne rien faire.
+- Deuxième méthode de lecture du fichier (FileReader) si la première est refusée.
+
 ## 3.4.5 — 2026-12-03
 ### Corrigé (glisser-déposer, signalé dans Safari)
 - Un fichier déposé à côté de la zone n'ouvre plus la présentation à la place du Studio : il est pris partout sur la page.

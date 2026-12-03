@@ -15,6 +15,7 @@ main{display:grid;grid-template-columns:minmax(320px,440px) 1fr;gap:28px;padding
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
 .step{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
 #drop{border:2px dashed #c9ccd3;border-radius:12px;padding:26px;text-align:center;color:var(--muted);cursor:pointer;transition:.2s}
+#drop-status.err{color:var(--bad);font-weight:600}
 #drop.on{border-color:var(--accent);background:#fff5f6;color:var(--ink)}
 textarea{width:100%;min-height:150px;margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
 button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;font-weight:650}
@@ -87,6 +88,7 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer
     <div class="card" style="margin-top:18px">
       <div class="step" data-i18n="s2"></div>
       <div id="drop" tabindex="0" role="button" data-i18n="drop" data-i18n-aria="dropAria"></div>
+      <p id="drop-status" class="help" aria-live="polite" style="margin:8px 0 0;min-height:1.2em"></p>
       <input type="file" id="file" accept=".html,.htm,.txt,.md,text/html,text/plain" hidden>
       <textarea id="paste" data-i18n-ph="pastePh"></textarea>
       <div class="row"><button class="primary" id="go" data-i18n="check"></button><button class="ghost" id="clear" data-i18n="clear"></button></div>
@@ -289,16 +291,25 @@ function run(text) {
 }
 function fit() { if (frame) frame.style.transform = `scale(${$('pv').clientWidth / 1600})`; }
 addEventListener('resize', fit);
-const fail = (key, v) => { notesState = []; state = { kind: 'error', err: T(key, v) }; render(); };
+// what happened to a dropped or chosen file is said right under the drop zone, not only in the result card below
+const dropStatus = (msg, err) => { const el = $('drop-status'); el.textContent = msg || ''; el.classList.toggle('err', !!err); };
+const fail = (key, v) => { notesState = []; state = { kind: 'error', err: T(key, v) }; render(); dropStatus(T(key, v), true); };
+const textOf = f => (f.text ? f.text() : new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ko(r.error); r.readAsText(f); }));
 // a file from the Downloads list, the Finder or the file picker: HTML or text is read, anything else is explained
 async function read(f) {
   let text;
-  try { text = await f.text(); } catch (_) { fail('readError', { name: f.name }); return; }
+  dropStatus(T('reading', { name: f.name }));
+  try { text = await textOf(f); } catch (_) {
+    // Safari can refuse one reader and accept the other
+    try { text = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ko(r.error); r.readAsText(f); }); }
+    catch (__) { fail('readError', { name: f.name }); return; }
+  }
   const head = text.slice(0, 2048);
   if (/^(bplist|%PDF|PK\u0003\u0004)/.test(text) || (head.match(/\u0000/g) || []).length > 2 || /\.(webarchive|pdf|zip|docx?|pptx?|key|pages|png|jpe?g)$/i.test(f.name)) {
     fail('dropUnsupported', { name: f.name }); return;
   }
   $('paste').value = ''; run(text);
+  if (state.kind === 'error') dropStatus(state.err, true); else dropStatus(T('loaded', { name: f.name }));
 }
 const pickFile = list => { const fs = [...(list || [])]; return fs.find(f => /\.(html?|txt|md)$/i.test(f.name) || /^text\//.test(f.type)) || fs[0]; };
 function handleDrop(dt) {
@@ -307,6 +318,7 @@ function handleDrop(dt) {
   const html = dt.getData('text/html'), txt = dt.getData('text/plain'), uri = dt.getData('text/uri-list');
   if (/<section/i.test(html || '') || /<section/i.test(txt || '')) { $('paste').value = ''; run(/<section/i.test(txt) ? txt : html); return; }
   if (uri || /^(file|https?):\/\//i.test((txt || '').trim())) { fail('dropLink'); return; }
+  fail('dropNothing', { types: [...(dt.types || [])].join(', ') || '—' });
 }
 $('drop').onclick = () => $('file').click();
 $('drop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') $('file').click(); };
@@ -322,7 +334,7 @@ addEventListener('drop', e => {
   if (!hasFiles(e)) return;            // plain text dropped into a field keeps its normal behaviour
   e.preventDefault(); handleDrop(e.dataTransfer);
 });
-$('go').onclick = () => run($('paste').value);
+$('go').onclick = () => { dropStatus(''); run($('paste').value); };
 $('clear').onclick = () => { $('paste').value = ''; };
 $('prev').onclick = () => show(current - 1);
 $('next').onclick = () => show(current + 1);

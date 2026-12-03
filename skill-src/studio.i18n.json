@@ -121,7 +121,10 @@
   "pdfHelp": "Impression ouverte : choisissez « Enregistrer au format PDF » (orientation paysage, marges « Aucune », arrière-plans activés). Pour un PDF direct, utilisez Chrome, Edge ou Firefox.",
   "dropLink": "Safari a envoyé un lien et non le fichier : cliquez dans la zone pour choisir le fichier, ou glissez-le depuis le Finder (dossier Téléchargements).",
   "dropUnsupported": "« {name} » n'est pas une présentation HTML ni du texte (archive Web, PDF, zip…). Prenez le fichier .html donné par l'IA, ou collez sa réponse.",
-  "readError": "Impossible de lire « {name} » : réessayez en cliquant dans la zone pour le choisir."
+  "readError": "Impossible de lire « {name} » : réessayez en cliquant dans la zone pour le choisir.",
+  "reading": "Lecture de « {name} »…",
+  "loaded": "« {name} » chargé : résultat ci-dessous.",
+  "dropNothing": "Le navigateur n'a transmis aucun fichier lisible ({types}). Cliquez dans la zone pour choisir le fichier, ou glissez-le depuis le Finder."
  },
  "en": {
   "name": "English",
@@ -245,7 +248,10 @@
   "pdfHelp": "Print dialog opened: choose “Save as PDF” (landscape, margins “None”, backgrounds on). For a direct PDF, use Chrome, Edge or Firefox.",
   "dropLink": "Safari sent a link instead of the file: click the zone to choose the file, or drag it from the Finder (Downloads folder).",
   "dropUnsupported": "“{name}” is not an HTML presentation or text (web archive, PDF, zip…). Use the .html file the AI gave you, or paste its answer.",
-  "readError": "Could not read “{name}”: try again by clicking the zone to choose it."
+  "readError": "Could not read “{name}”: try again by clicking the zone to choose it.",
+  "reading": "Reading “{name}”…",
+  "loaded": "“{name}” loaded: result below.",
+  "dropNothing": "The browser passed no readable file ({types}). Click the zone to choose the file, or drag it from the Finder."
  },
  "es": {
   "name": "Español",
@@ -369,7 +375,10 @@
   "pdfHelp": "Impresión abierta: elige «Guardar como PDF» (horizontal, márgenes «Ninguno», fondos activados). Para un PDF directo, usa Chrome, Edge o Firefox.",
   "dropLink": "Safari envió un enlace y no el archivo: haz clic en la zona para elegir el archivo, o arrástralo desde el Finder (carpeta Descargas).",
   "dropUnsupported": "«{name}» no es una presentación HTML ni texto (archivo web, PDF, zip…). Usa el archivo .html que dio la IA o pega su respuesta.",
-  "readError": "No se pudo leer «{name}»: inténtalo de nuevo haciendo clic en la zona para elegirlo."
+  "readError": "No se pudo leer «{name}»: inténtalo de nuevo haciendo clic en la zona para elegirlo.",
+  "reading": "Leyendo «{name}»…",
+  "loaded": "«{name}» cargado: resultado abajo.",
+  "dropNothing": "El navegador no transmitió ningún archivo legible ({types}). Haz clic en la zona para elegir el archivo, o arrástralo desde el Finder."
  },
  "de": {
   "name": "Deutsch",
@@ -493,7 +502,10 @@
   "pdfHelp": "Druckdialog geöffnet: „Als PDF speichern“ wählen (Querformat, Ränder „Keine“, Hintergründe an). Für ein direktes PDF Chrome, Edge oder Firefox verwenden.",
   "dropLink": "Safari hat einen Link statt der Datei gesendet: klicke in das Feld, um die Datei zu wählen, oder ziehe sie aus dem Finder (Ordner Downloads).",
   "dropUnsupported": "„{name}“ ist weder eine HTML-Präsentation noch Text (Webarchiv, PDF, ZIP…). Nimm die .html-Datei der KI oder füge ihre Antwort ein.",
-  "readError": "„{name}“ konnte nicht gelesen werden: erneut versuchen, indem du in das Feld klickst und die Datei wählst."
+  "readError": "„{name}“ konnte nicht gelesen werden: erneut versuchen, indem du in das Feld klickst und die Datei wählst.",
+  "reading": "„{name}“ wird gelesen…",
+  "loaded": "„{name}“ geladen: Ergebnis unten.",
+  "dropNothing": "Der Browser hat keine lesbare Datei übergeben ({types}). Klicke in das Feld, um die Datei zu wählen, oder ziehe sie aus dem Finder."
  },
  "it": {
   "name": "Italiano",
@@ -617,7 +629,10 @@
   "pdfHelp": "Stampa aperta: scegli «Salva come PDF» (orizzontale, margini «Nessuno», sfondi attivi). Per un PDF diretto usa Chrome, Edge o Firefox.",
   "dropLink": "Safari ha inviato un link e non il file: fai clic nella zona per scegliere il file, oppure trascinalo dal Finder (cartella Download).",
   "dropUnsupported": "«{name}» non è una presentazione HTML né testo (archivio web, PDF, zip…). Usa il file .html fornito dall'IA, oppure incolla la sua risposta.",
-  "readError": "Impossibile leggere «{name}»: riprova facendo clic nella zona per sceglierlo."
+  "readError": "Impossibile leggere «{name}»: riprova facendo clic nella zona per sceglierlo.",
+  "reading": "Lettura di «{name}»…",
+  "loaded": "«{name}» caricato: risultato qui sotto.",
+  "dropNothing": "Il browser non ha passato alcun file leggibile ({types}). Fai clic nella zona per scegliere il file, oppure trascinalo dal Finder."
  },
  "pt": {
   "name": "Português",
@@ -741,6 +756,9 @@
   "pdfHelp": "Impressão aberta: escolha «Guardar como PDF» (horizontal, margens «Nenhuma», fundos ativados). Para um PDF direto, use o Chrome, Edge ou Firefox.",
   "dropLink": "O Safari enviou uma ligação e não o ficheiro: clique na zona para escolher o ficheiro, ou arraste-o a partir do Finder (pasta Transferências).",
   "dropUnsupported": "«{name}» não é uma apresentação HTML nem texto (arquivo web, PDF, zip…). Use o ficheiro .html dado pela IA, ou cole a resposta.",
-  "readError": "Não foi possível ler «{name}»: tente de novo clicando na zona para o escolher."
+  "readError": "Não foi possível ler «{name}»: tente de novo clicando na zona para o escolher.",
+  "reading": "A ler «{name}»…",
+  "loaded": "«{name}» carregado: resultado abaixo.",
+  "dropNothing": "O navegador não transmitiu nenhum ficheiro legível ({types}). Clique na zona para escolher o ficheiro, ou arraste-o a partir do Finder."
  }
 }

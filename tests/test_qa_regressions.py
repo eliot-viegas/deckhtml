@@ -306,8 +306,13 @@ class TestAiTrials(unittest.TestCase):
         self.assertTrue(pg.evaluate(drop, ["#pv", "presentation.html", deck_html, None]))   # outside the zone: taken, not opened
         pg.wait_for_function("!DeckStudio.busy && DeckStudio.results.length === 8", timeout=30000)
         self.assertEqual(pg.url, url)
+        self.assertIn("chargé", pg.inner_text("#drop-status"))            # feedback right under the zone
         pg.evaluate(drop, ["#drop", "page.webarchive", "bplist00", None])
         self.assertIn("page.webarchive", pg.inner_text("#summary"))
+        self.assertIn("page.webarchive", pg.inner_text("#drop-status"))
+        pg.evaluate(drop, ["#drop", "vide.html", "<p>rien</p>", None])
+        pg.wait_for_timeout(100)
+        self.assertIn("Aucune diapositive", pg.inner_text("#drop-status"))   # a file without slides is no longer silent near the zone
         pg.evaluate(drop, ["#drop", None, None, "file:///Users/x/Downloads/presentation.html"])
         self.assertIn("Safari", pg.inner_text("#summary"))
         pg.close()
