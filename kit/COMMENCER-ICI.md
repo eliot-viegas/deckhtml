@@ -7,7 +7,7 @@ ordinateur (Windows, Mac, Linux, Chromebook) sans logiciel ni connexion.
 ## Le plus simple
 Ouvrez **`deckhtml-studio.html`** (double-clic) : il prépare le message pour votre IA, vous donne `SKILL.md` à joindre,
 puis vérifie, répare et télécharge la présentation. Ce seul fichier suffit pour partager DeckHTML.
-Il existe aussi en ligne, sans rien installer : https://devlexus-cmd.github.io/deckhtml/
+Il existe aussi en ligne, sans rien installer : https://eliot-viegas.github.io/deckhtml/
 
 ## En 3 étapes
 1. **Joignez `SKILL.md`** à votre IA (bouton trombone / « Ajouter un fichier »).

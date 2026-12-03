@@ -6,7 +6,7 @@ Professional, animated presentations from a **topic** and **colours**, with the 
 ## The simplest way
 Open **`deckhtml-studio.html`** (double-click): it writes the message for your AI, gives you `SKILL.md` to attach,
 then checks, repairs and downloads the presentation. This one file is enough to share DeckHTML.
-Also online, nothing to install: https://devlexus-cmd.github.io/deckhtml/?lang=en
+Also online, nothing to install: https://eliot-viegas.github.io/deckhtml/?lang=en
 
 ## 3 steps
 1. **Attach `SKILL.md`** to your AI. If it can run Python (ChatGPT, Claude, Gemini with code execution), also attach
