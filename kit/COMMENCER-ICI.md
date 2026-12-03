@@ -29,6 +29,12 @@ Facultatif dans le message : public, durée, langue, nombre de diapositives, doc
 Couleurs d'une marque, d'une école ou d'un club : donnez leurs codes (#…), sinon l'IA les devine ; le Studio sait les relever
 sur un logo (étape 1, « relevez-les sur son logo »).
 
+## Après la réponse de l'IA, dans le Studio
+- **Réparer automatiquement** : agrandit les libellés trop petits et renforce les contrastes.
+- **Modifier le texte** : corrigez une faute ou un chiffre directement dans l'aperçu ; ↑ ↓ ✕ dans la liste pour réordonner
+  ou supprimer une diapositive.
+- **Exporter** : PDF, images PNG ou PowerPoint (une image par diapositive + notes ; PNG et PowerPoint dans Chrome, Edge ou Firefox).
+
 ## Pendant la présentation
 `→` / `espace` suivante · `←` précédente · `N` notes de l'orateur · `O` sommaire · `F` plein écran · `H` masquer les commandes.
 PDF : Imprimer → Enregistrer en PDF, marges « Aucune », « Graphiques d'arrière-plan » cochés.

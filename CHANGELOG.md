@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.4.0 — 2026-12-03
+### Ajouté (Studio)
+- **Palette vérifiée** : les couleurs saisies, choisies ou relevées sur un logo sont transformées par le Studio en thème complet
+  (fond, texte, accent lisible, surfaces sombres…) avec les mêmes calculs de contraste que le compilateur (portage JavaScript
+  testé à l'identique sur 30 palettes) ; le thème est joint au message pour l'IA, avec un aperçu « Aa ».
+- **Réparer automatiquement** : libellés de schéma agrandis jusqu'à 16 px et contrastes renforcés, diapositive par diapositive ;
+  un libellé qui déborderait est seulement remonté au-dessus de 14 px ou laissé tel quel : la réparation n'ajoute jamais de défaut.
+- **Retouche** : modifier les textes directement dans l'aperçu (libellés de schéma par une petite fenêtre), monter, descendre
+  ou supprimer une diapositive ; le fichier est reconstruit et revérifié.
+- **Exports** : PDF (impression du navigateur), images PNG (2400×1350, archive .zip) et PowerPoint (.pptx : une image par
+  diapositive + notes de l'orateur ; texte non modifiable dans PowerPoint). PNG et PowerPoint : Chrome, Edge, Firefox ;
+  Safari bloque l'export d'images (message explicatif, l'export PDF reste disponible).
+
 ## 3.3.0 — 2026-12-03
 ### Ajouté
 - **Transitions entre diapositives** : `<body data-transition="slide|zoom|rise|fade|none">` (DeckSpec : `options.transition`),

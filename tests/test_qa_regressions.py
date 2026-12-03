@@ -370,6 +370,90 @@ class TestDensify(unittest.TestCase):
         self.assertEqual(r["bad"], [])
 
 
+THEME_CASES = ["bleu nuit et blanc", "#E10A1E, noir, #F7F7F5", "vert sapin et jaune moutarde", "bleu canard et corail", "olive / crème",
+               "orange et anthracite", "bordeaux", "noir et blanc", "deep teal and coral", "bleu foncé, vert clair", "rose poudre et gris",
+               "gold navy", "lavande et prune et crème", "rgb(10,120,200) et blanc", "", "marine/or", "#123", "sable, terracotta, vert sauge"]
+
+
+@unittest.skipUnless(HAVE_PW, "Playwright not installed: Studio tools test BLOCKED")
+class TestStudioTools(unittest.TestCase):
+    """Palette port, automatic repairs, editing, slide order and exports of deckhtml-studio.html."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pw = sync_playwright().start()
+        cls.browser = cls.pw.chromium.launch()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.pw.stop()
+
+    def studio(self):
+        pg = self.browser.new_page(viewport={"width": 1400, "height": 1000}, accept_downloads=True)
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto((ROOT / "deckhtml-studio.html").resolve().as_uri() + "?lang=fr")
+        return pg, errs
+
+    def ready(self, pg):
+        pg.wait_for_function("!DeckStudio.busy && DeckStudio.results.length > 0", timeout=30000)
+
+    def test_palette_port_matches_the_compiler(self):
+        from deckhtml.theme import build_theme
+        pg, errs = self.studio()
+        styles = ["consulting", "academic", "finance", "editorial", "product", "technical"]
+        for k, c in enumerate(THEME_CASES):
+            spec = {"colors": c, "style": styles[k % 6]}
+            self.assertEqual(pg.evaluate("s => DeckTheme.build(s).css", spec), build_theme(spec).css_vars(), spec)
+        spec = {"colors": "bleu nuit et or", "mode": "dark"}
+        self.assertEqual(pg.evaluate("s => DeckTheme.build(s).css", spec), build_theme(spec).css_vars())
+        pg.fill("#q-colors", "bleu canard et corail")
+        self.assertIn("--accentText:", pg.input_value("#prompt"))
+        pg.fill("#q-colors", "bleu schtroumpf")
+        self.assertNotIn(":root{", pg.input_value("#prompt"))  # unrecognised colour: left to the AI, no partial theme
+        pg.close()
+        self.assertEqual(errs, [])
+
+    def test_autofix_edit_order_and_exports(self):
+        import zipfile, io
+        pg, errs = self.studio()
+        pg.evaluate("t => DeckStudio.run(t)", (TRIALS / "2026-12-03-mistral-le-chat-gratuit" / "mistral-test1.html").read_text(encoding="utf-8"))
+        self.ready(pg)
+        small = lambda: pg.evaluate("DeckStudio.results.reduce((n, r) => n + [...r.bad, ...r.warn].filter(w => /SVG text below|Small SVG/.test(w)).length, 0)")
+        bad = lambda: pg.evaluate("DeckStudio.results.flatMap(r => r.bad)")
+        before_small, before_bad = small(), bad()
+        pg.click("#autofix"); pg.wait_for_timeout(200); self.ready(pg)
+        self.assertLess(small(), before_small)
+        self.assertTrue(set(bad()) <= set(before_bad), bad())          # never adds a defect
+        pg.click("#edit")
+        h1 = pg.frame_locator("iframe").locator("#stage > .slide.active h1").first
+        h1.click(); pg.keyboard.press("End"); pg.keyboard.type(" TEST")
+        pg.click("#edit"); pg.wait_for_timeout(200); self.ready(pg)
+        self.assertIn("TEST", pg.evaluate("DeckStudio.deck.slides[0]"))
+        second = pg.evaluate("DeckStudio.deck.slides[1]")
+        pg.click("#slides li:nth-child(2) button[data-act=up]"); pg.wait_for_timeout(200); self.ready(pg)
+        self.assertEqual(pg.evaluate("DeckStudio.deck.slides[0]"), second)
+        self.assertRegex(pg.evaluate("DeckStudio.html"), r'<section class="[^"]*\bactive\b')
+        with pg.expect_download(timeout=90000) as d:
+            pg.click("#x-pptx")
+        data = Path(d.value.path()).read_bytes()
+        z = zipfile.ZipFile(io.BytesIO(data))
+        names = z.namelist()
+        self.assertIn("[Content_Types].xml", names)
+        self.assertEqual(sum(1 for n in names if n.startswith("ppt/slides/slide")), 10)
+        self.assertEqual(sum(1 for n in names if n.startswith("ppt/media/image")), 10)
+        self.assertIn("HBSC", z.read("ppt/notesSlides/notesSlide1.xml").decode("utf-8") + z.read("ppt/notesSlides/notesSlide2.xml").decode("utf-8"))
+        self.assertTrue(z.read("ppt/media/image1.png").startswith(b"\x89PNG"))
+        try:
+            from pptx import Presentation
+            self.assertEqual(len(Presentation(io.BytesIO(data)).slides), 10)
+        except ImportError:  # python-pptx is optional (dev only)
+            pass
+        pg.close()
+        self.assertEqual(errs, [])
+
+
 @unittest.skipUnless(HAVE_PW, "Playwright not installed: transition test BLOCKED")
 class TestTransitions(unittest.TestCase):
     def test_push_transition_motion_reduced_motion_and_print(self):

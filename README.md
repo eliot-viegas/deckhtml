@@ -1,4 +1,4 @@
-# DeckHTML 3.3
+# DeckHTML 3.4
 
 ![Exemples de présentations générées](docs/showcase.jpg)
 
@@ -10,7 +10,7 @@ and colours, with any AI.*
 **Le plus simple : [ouvrir DeckHTML Studio](https://eliot-viegas.github.io/deckhtml/)** — en ligne, sans compte ; rien n'est envoyé,
 tout reste dans votre navigateur (langue : menu 🌐 ou `?lang=en`, `es`, `de`, `it`, `pt`). Hors ligne : le kit ci-dessous.
 
-**[⬇ Télécharger le kit (DeckHTML-kit-3.3.0.zip)](https://github.com/eliot-viegas/deckhtml/releases/latest)**,
+**[⬇ Télécharger le kit (DeckHTML-kit-3.4.0.zip)](https://github.com/eliot-viegas/deckhtml/releases/latest)**,
 décompressez-le et ouvrez `deckhtml-studio.html` : ce seul fichier prépare le message pour l'IA, fournit `SKILL.md`
 et vérifie la réponse (guide : `COMMENCER-ICI.md`, EN : `START-HERE.md`). Sans compte ni installation :
 1. Joignez `SKILL.md` à votre IA (+ `deckhtml.py` si elle exécute du Python).
@@ -22,7 +22,7 @@ et vérifie la réponse (guide : `COMMENCER-ICI.md`, EN : `START-HERE.md`). Sans
 |---|---|
 | `SKILL.md` | Instructions complètes pour l'IA (règles, design, moteur, recettes, contrats des composants) |
 | `deckhtml.py` | Compilateur en un seul fichier (Python 3.9+, sans installation) pour les IA qui exécutent du code |
-| `deckhtml-studio.html` | Point d'entrée : prépare le message, contient `SKILL.md` et `deckhtml.py`, vérifie, répare et rédige le message de correction, sans connexion |
+| `deckhtml-studio.html` | Point d'entrée : prépare le message et la palette vérifiée, contient `SKILL.md` et `deckhtml.py`, vérifie, répare automatiquement, permet de retoucher le texte et l'ordre des diapositives, exporte en PDF, PNG et PowerPoint, sans connexion |
 | `deckhtml-skill.zip` | Skill installable (Claude.ai, Claude Code et agents compatibles) |
 | `integrations/` | Instructions courtes pour GPT personnalisé, Gem, Projet Claude |
 | `TESTER-AVEC-UNE-IA.md` | Protocole pour tester une IA et remonter les résultats |

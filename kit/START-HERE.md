@@ -21,6 +21,9 @@ Also online, nothing to install: https://eliot-viegas.github.io/deckhtml/?lang=e
    presentation.html” (download). The Studio adds the engine, checks every slide and lists what to review (✕ defect,
    ! composition). To fix: “Copier le message de correction” (copy the correction message), paste it to the AI, check again.
 
+After the AI's answer, in the Studio: **Repair automatically** (small labels, contrast), **Edit text** in the preview,
+↑ ↓ ✕ to reorder or delete slides, **Export** to PDF, PNG images or PowerPoint (PNG/PowerPoint in Chrome, Edge or Firefox).
+
 Keys: `→`/space next · `←` previous · `N` speaker notes · `O` overview · `F` fullscreen · `H` hide controls.
 PDF: Print → Save as PDF, margins “None”, background graphics on.
 

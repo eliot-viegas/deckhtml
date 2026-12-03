@@ -44,6 +44,9 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer
 .ui-lang{display:inline-flex;align-items:center;gap:6px;font-size:14px}.ui-lang select{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:14px system-ui,sans-serif;background:#fff;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.pick{display:inline!important;font-weight:400!important;text-decoration:underline;cursor:pointer;margin:0!important}
 @media(max-width:700px){header{align-items:start}.hr{align-items:flex-start}}
+.card .row{gap:8px}.card .row button{padding:9px 13px;font-size:14px}
+.exp{align-items:center}.exp span{font-size:14px;color:var(--muted)}
+.slides .tools{float:right;display:inline-flex;gap:2px}.slides .tools button{border:0;background:#eef0f3;border-radius:6px;padding:2px 7px;font-size:12px;cursor:pointer}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--muted)}
 </style>
 </head>
@@ -69,6 +72,7 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer
       <p class="help" style="margin:8px 0 0"><span data-i18n="brandA"></span> <a href="#" id="logo-pick" data-i18n="brandLink"></a> <span data-i18n="brandB"></span> <label for="q-pick" class="pick" data-i18n="brandPick"></label><input type="color" id="q-pick" value="#4b43f0" style="width:28px;height:22px;padding:0;border:0;vertical-align:middle;margin-left:6px"></p>
       <input type="file" id="logo-file" accept="image/*" hidden>
       <div id="swatches" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"></div>
+      <div id="theme-preview" hidden style="margin-top:10px"><p class="help" style="margin:0 0 6px" data-i18n="palette"></p><div id="theme-chips" style="display:flex;gap:4px;flex-wrap:wrap"></div><p class="help" id="theme-unknown" style="margin:6px 0 0"></p></div>
       <label for="q-more" data-i18n="more"></label><input id="q-more" data-i18n-ph="morePh">
       <label class="chk"><input type="checkbox" id="q-trans"> <span data-i18n="transitions"></span></label>
       <ol>
@@ -92,7 +96,10 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer
       <p id="summary"></p>
       <ul id="notes"></ul>
       <ul class="slides" id="slides"></ul>
-      <div class="row"><button class="primary" id="dl" disabled data-i18n="dl"></button><button class="ghost" id="open" disabled data-i18n="open"></button><button class="ghost" id="copyfix" disabled data-i18n="copyFix"></button></div>
+      <div class="row"><button class="primary" id="dl" disabled data-i18n="dl"></button><button class="ghost" id="open" disabled data-i18n="open"></button></div>
+      <div class="row"><button class="ghost" id="autofix" disabled data-i18n="autofix"></button><button class="ghost" id="edit" disabled data-i18n="edit"></button><button class="ghost" id="edit-cancel" hidden data-i18n="cancel"></button><button class="ghost" id="copyfix" disabled data-i18n="copyFix"></button></div>
+      <p class="help" id="edit-help" hidden data-i18n="editHelp" style="margin-top:8px"></p>
+      <div class="row exp"><span data-i18n="exportLbl"></span><button class="ghost" id="x-pdf" disabled>PDF</button><button class="ghost" id="x-png" disabled data-i18n="png"></button><button class="ghost" id="x-pptx" disabled data-i18n="pptx"></button></div>
       <p class="help" style="margin-top:14px"><b style="color:var(--bad)">✕</b> <span data-i18n="legendBad"></span> · <b style="color:var(--warn)">!</b> <span data-i18n="legendWarn"></span> <span data-i18n="legendFix"></span></p>
       <textarea id="fixmsg" hidden readonly data-i18n-aria="fixAria"></textarea>
     </div>
@@ -103,6 +110,9 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer
   </section>
 </main>
 <script>
+%%THEMEJS%%
+</script>
+<script>
 (() => {
 'use strict';
 const SHELLS = %%SHELLS%%;
@@ -111,7 +121,7 @@ const DEFAULT_THEME = %%DEFAULT_THEME%%;
 const SKILL = %%SKILL%%;
 const COMPILER = %%COMPILER%%;
 const $ = id => document.getElementById(id);
-let built = null, frame = null, current = 0, results = [], fixText = '';
+let built = null, frame = null, current = 0, results = [], fixText = '', deck = null, pendingIndex = 0, editing = false;
 const I18N = %%I18N%%;
 let UI = 'en', deckLangTouched = false, state = { kind: 'waiting', err: '' }, notesState = [], busy = false;
 const T = (k, v = {}) => String(I18N[UI][k] ?? I18N.en[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
@@ -192,11 +202,10 @@ function assemble(text) {
   if (dup.length) notes.push(['bad', 'dupIds', { ids: dup.slice(0, 5).join(', ') }]);
   const shell = SHELLS[lang].replace(/<html lang="[^"]*"/, `<html lang="${esc((declared || lang).slice(0, 12))}"`);
   const fill = {'%%DH_TITLE%%': esc(title), '%%DH_STYLE%%': style,
-    '%%DH_CSS%%': DEFAULT_THEME + '\n' + css.replace(/<\/style/gi, ''),
-    '%%DH_SLIDES%%': slides.map(s => s.outerHTML).join('\n')};
-  let html = Object.entries(fill).reduce((h, [k, v]) => h.split(k).join(v), shell);
-  if (/^(fade|slide|zoom|rise|none)$/.test(transition)) html = html.replace('<body class="g-', `<body data-transition="${transition}" class="g-`);
-  return {html, notes, count: slides.length, title};
+    '%%DH_CSS%%': DEFAULT_THEME + '\n' + css.replace(/<\/style/gi, '')};
+  let tpl = Object.entries(fill).reduce((h, [k, v]) => h.split(k).join(v), shell);
+  if (/^(fade|slide|zoom|rise|none)$/.test(transition)) tpl = tpl.replace('<body class="g-', `<body data-transition="${transition}" class="g-`);
+  return {tpl, slides: slides.map(s => s.outerHTML), notes, title};
 }
 
 function show(i) {
@@ -217,7 +226,8 @@ function check() {
   for (let i = 0; i < n; i++) { w.DeckHTML.show(i); w.DeckHTML.finish(); const r = probe({}); results.push(r); }
   state = { kind: 'done' }; busy = false;
   render();
-  show(0);
+  show(pendingIndex);
+  refreshTools();
 }
 
 // results and notes are kept as data and rendered in the current Studio language
@@ -236,7 +246,8 @@ function render() {
   results.forEach((r, i) => {
     const li = document.createElement('li'); li.className = (r.bad.length ? 'ko' : (soft[i].length ? 'wa' : 'ok')) + (i === current ? ' sel' : '');
     const lines = [...r.bad.slice(0, 4).map(x => `<span class="x">${esc(loc(x))}</span>`), ...soft[i].slice(0, 3).map(x => `<span class="w">${esc(loc(x))}</span>`)];
-    li.innerHTML = `<b>${r.bad.length ? '✕' : soft[i].length ? '!' : '✓'} ${i + 1}</b>${esc(slides[i].getAttribute('aria-label') || '')}` +
+    li.innerHTML = `<span class="tools"><button type="button" data-act="up" data-i="${i}" title="${esc(T('up'))}" aria-label="${esc(T('up'))}">↑</button><button type="button" data-act="down" data-i="${i}" title="${esc(T('down'))}" aria-label="${esc(T('down'))}">↓</button><button type="button" data-act="del" data-i="${i}" title="${esc(T('delSlide'))}" aria-label="${esc(T('delSlide'))}">✕</button></span>`
+      + `<b>${r.bad.length ? '✕' : soft[i].length ? '!' : '✓'} ${i + 1}</b>${esc(slides[i].getAttribute('aria-label') || '')}` +
       (lines.length ? `<small>${lines.join('<br>')}${r.bad.length + soft[i].length > lines.length ? '<br>…' : ''}</small>` : '');
     li.onclick = () => show(i); ul.appendChild(li);
   });
@@ -252,20 +263,29 @@ function render() {
   $('pos').textContent = T('pos', { i: current + 1, n });
 }
 
-function run(text) {
-  let a;
-  try { a = assemble(text); } catch (e) { notesState = []; state = { kind: 'error', err: e.message }; render(); return; }
-  built = a.html;
+// the deck is kept as a shell template + one HTML string per slide: tools edit the slides, then the file is rebuilt
+const setActive = (html, on) => html.replace(/^(<section\b[^>]*?\bclass=")([^"]*)"/i, (_, a, c) =>
+  a + (c.split(/\s+/).filter(x => x && x !== 'active').concat(on ? ['active'] : []).join(' ')) + '"');
+const compose = () => deck.tpl.split('%%DH_SLIDES%%').join(deck.slides.map((s, i) => setActive(s, i === 0)).join('\n'));
+function rebuild(index = 0) {
+  pendingIndex = Math.max(0, Math.min(deck.slides.length - 1, index));
+  built = compose();
   results = []; fixText = ''; $('copyfix').disabled = true; $('fixmsg').hidden = true;
-  notesState = a.notes; state = { kind: 'checking' }; busy = true; render();
+  state = { kind: 'checking' }; busy = true; editing = false; render(); refreshTools();
   $('dl').disabled = $('open').disabled = false;
   $('empty').hidden = true;
   frame?.remove();
   frame = document.createElement('iframe');
-  frame.title = 'Aperçu'; frame.setAttribute('width', '1600'); frame.setAttribute('height', '900');
+  frame.title = 'Preview'; frame.setAttribute('width', '1600'); frame.setAttribute('height', '900');
   $('pv').appendChild(frame); fit();
   frame.onload = () => { try { check(); } catch (e) { busy = false; state = { kind: 'error', err: T('checkError', { e: e.message }) }; render(); } };
   frame.srcdoc = built;
+}
+function run(text) {
+  let a;
+  try { a = assemble(text); } catch (e) { notesState = []; state = { kind: 'error', err: e.message }; render(); return; }
+  deck = a; notesState = a.notes;
+  rebuild(0);
 }
 function fit() { if (frame) frame.style.transform = `scale(${$('pv').clientWidth / 1600})`; }
 addEventListener('resize', fit);
@@ -302,13 +322,37 @@ const EXACT = { fr: 'codes exacts à utiliser tels quels', en: 'exact codes, use
 const TRANS = { fr: ' Ajoute des transitions animées entre les diapositives (data-transition, §4).', en: ' Add animated transitions between slides (data-transition, §4).',
   es: ' Añade transiciones animadas entre diapositivas (data-transition, §4).', de: ' Füge animierte Übergänge zwischen den Folien hinzu (data-transition, §4).',
   it: ' Aggiungi transizioni animate tra le diapositive (data-transition, §4).', pt: ' Adiciona transições animadas entre diapositivos (data-transition, §4).' };
+const THEME_LINE = { fr: ' Thème de couleurs vérifié par DeckHTML Studio, à recopier tel quel dans le premier :root (garde les autres variables du §8) : ',
+  en: ' Colour theme checked by DeckHTML Studio, copy it as is into the first :root (keep the other variables of §8): ',
+  es: ' Tema de colores verificado por DeckHTML Studio, cópialo tal cual en el primer :root (conserva las demás variables del §8): ',
+  de: ' Von DeckHTML Studio geprüftes Farbthema, unverändert in das erste :root übernehmen (übrige Variablen aus §8 behalten): ',
+  it: ' Tema di colori verificato da DeckHTML Studio, copialo così com\'è nel primo :root (mantieni le altre variabili del §8): ',
+  pt: ' Tema de cores verificado pelo DeckHTML Studio, copia-o tal como está para o primeiro :root (mantém as outras variáveis do §8): ' };
+let studioTheme = null;
+// colours typed, picked or read from a logo -> the full, contrast-checked theme the compiler would build
+function computeTheme() {
+  const raw = $('q-colors').value.trim();
+  studioTheme = null;
+  if (!raw || Object.values(ANY).includes(raw)) { $('theme-preview').hidden = true; return; }
+  const th = DeckTheme.build({ colors: raw });
+  if (!th.source.length) { $('theme-preview').hidden = true; return; }
+  studioTheme = th;
+  const r = th.roles, show = [['bg', r.bg], ['text', r.text], ['accent', r.accent], ['accentText', r.accentText], ['surface2', r.surface2], ['inverse', r.inverse], ['accentDark', r.accentDark]];
+  $('theme-chips').innerHTML = show.map(([k, v]) => `<span title="--${k}: ${v}" style="width:34px;height:22px;border-radius:6px;background:${v};border:1px solid #0002"></span>`).join('')
+    + `<span style="margin-left:8px;padding:2px 10px;border-radius:6px;background:${r.bg};color:${r.text};font:600 13px system-ui">Aa <span style="color:${r.accentText}">Aa</span></span>`
+    + `<span style="padding:2px 10px;border-radius:6px;background:${r.inverse};color:${r.inverseText};font:600 13px system-ui">Aa <span style="color:${r.accentDark}">Aa</span></span>`;
+  $('theme-unknown').textContent = th.unknown.length ? T('unknownCol', { w: th.unknown.join(', ') }) : '';
+  $('theme-preview').hidden = false;
+}
 const prompt = () => {
+  computeTheme();
   const v = id => $(id).value.trim().replace(/[.\s]+$/, '');
   const dl = PROMPTS[$('q-lang').value] ? $('q-lang').value : 'en';
   let c = v('q-colors') || ANY[dl];
   // exact codes must not be "interpreted" by the AI
   if (/#[0-9a-f]{6}/i.test(c)) c += ` (${EXACT[dl]})`;
-  $('prompt').value = PROMPTS[dl](v('q-topic') || '…', c, v('q-more')).replace(/…\./g, '…') + ($('q-trans').checked ? TRANS[dl] : '');
+  $('prompt').value = PROMPTS[dl](v('q-topic') || '…', c, v('q-more')).replace(/…\./g, '…') + ($('q-trans').checked ? TRANS[dl] : '')
+    + (studioTheme && !studioTheme.unknown.length ? THEME_LINE[dl] + studioTheme.colours : '');
 };
 // colours read from a logo, locally: dominant saturated colours + the deepest one, near-whites and greys ignored
 function logoColors(img) {
@@ -401,7 +445,7 @@ function applyLang(l) {
   $('ui-lang').value = UI;
   if (!deckLangTouched) $('q-lang').value = UI;
   try { localStorage.setItem('deckhtml-ui', UI); } catch (_) {}
-  prompt(); render(); showSwatches();
+  prompt(); render(); showSwatches(); if (typeof refreshTools === 'function') refreshTools();
 }
 for (const [code, d] of Object.entries(I18N)) {
   $('ui-lang').add(new Option(d.name, code));
@@ -411,7 +455,8 @@ $('ui-lang').onchange = () => applyLang($('ui-lang').value);
 $('q-lang').addEventListener('change', () => { deckLangTouched = true; });
 applyLang(pickLang());
 
-window.DeckStudio = {applyLang, get lang() { return UI; }, get busy() { return busy; }, logoColors, assemble, run, get results() { return results; }, get html() { return built; }, get fixText() { return fixText; }};
+%%TOOLS%%
+window.DeckStudio = {autoFix, startEdit, stopEdit, moveSlide, renderSlides, buildPptx, zip, get deck() { return deck; }, get editing() { return editing; }, applyLang, get lang() { return UI; }, get busy() { return busy; }, logoColors, assemble, run, get results() { return results; }, get html() { return built; }, get fixText() { return fixText; }};
 })();
 </script>
 </body>
