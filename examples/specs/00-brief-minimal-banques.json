@@ -1,0 +1,576 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "title": "La transformation numérique des banques européennes",
+    "language": "fr",
+    "subtitle": "Brief minimal : « Sujet : la transformation numérique des banques européennes. Couleurs : bleu nuit et blanc. »",
+    "context": "Banques européennes · exposé"
+  },
+  "theme": {
+    "colors": "bleu nuit et blanc",
+    "style": "consulting"
+  },
+  "options": {
+    "referencesSlide": true
+  },
+  "sources": [
+    {
+      "id": "dsp2",
+      "kind": "law",
+      "label": "Directive (UE) 2015/2366 sur les services de paiement (DSP2)",
+      "year": 2015
+    },
+    {
+      "id": "inst",
+      "kind": "law",
+      "label": "Règlement (UE) 2024/886 sur les virements instantanés en euros",
+      "year": 2024
+    },
+    {
+      "id": "dora",
+      "kind": "law",
+      "label": "Règlement (UE) 2022/2554 sur la résilience opérationnelle numérique (DORA)",
+      "year": 2022
+    }
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "layout": "cover",
+      "kicker": "Exposé · stratégie et systèmes d'information",
+      "title": "Les banques européennes passent de l'**agence** à l'**API**",
+      "lead": "Pourquoi la transformation numérique se joue désormais derrière l'application, dans le système bancaire lui-même.",
+      "visual": {
+        "component": "device",
+        "variant": "phone",
+        "card": "none",
+        "data": {
+          "caption": "Maquette illustrative d'une banque fictive",
+          "screen": {
+            "title": "Mes comptes",
+            "meta": "Banque exemple",
+            "items": [
+              {
+                "type": "card",
+                "kicker": "Compte courant",
+                "title": "Virement à Léa",
+                "badge": "Instantané"
+              },
+              {
+                "type": "row",
+                "label": "Délai d'arrivée",
+                "value": "≈ 10 s",
+                "tone": "accent"
+              },
+              {
+                "type": "chips",
+                "items": [
+                  "Paiement",
+                  "Épargne",
+                  "Agrégation"
+                ],
+                "active": [
+                  0
+                ]
+              },
+              {
+                "type": "field",
+                "label": "Autres banques connectées",
+                "value": "via API (open banking)"
+              },
+              {
+                "type": "button",
+                "label": "Confirmer le virement"
+              }
+            ]
+          }
+        }
+      },
+      "notes": "Le téléphone montre un usage aujourd'hui banal : un virement instantané et l'agrégation de comptes d'autres banques. Message de l'exposé : ce qui est visible est simple, ce qui est derrière est le vrai chantier. Aucun chiffre de marché n'est avancé faute de source fournie.",
+      "meta": ""
+    },
+    {
+      "id": "these",
+      "layout": "statement",
+      "section": "Enjeu",
+      "kicker": "Thèse",
+      "title": "La question n'est plus d'avoir une application, mais de **refondre le système qui est derrière**",
+      "subtitle": "Les usages, la réglementation et la concurrence obligent les banques à ouvrir, accélérer et sécuriser des systèmes conçus pour l'agence.",
+      "notes": "Annoncer la thèse avant les preuves, comme dans une recommandation de conseil."
+    },
+    {
+      "id": "forces",
+      "layout": "content",
+      "section": "Enjeu",
+      "title": "Trois forces poussent dans **la même direction**",
+      "blocks": [
+        {
+          "component": "flow",
+          "variant": "system",
+          "data": {
+            "nodes": [
+              {
+                "id": "cl",
+                "label": "Clients",
+                "sub": "le mobile devient le guichet",
+                "kind": "external",
+                "col": 0,
+                "row": 0
+              },
+              {
+                "id": "rg",
+                "label": "Réglementation",
+                "sub": "DSP2 · instantané · DORA",
+                "kind": "external",
+                "col": 0,
+                "row": 1
+              },
+              {
+                "id": "cc",
+                "label": "Concurrence",
+                "sub": "néobanques · fintechs",
+                "kind": "external",
+                "col": 0,
+                "row": 2
+              },
+              {
+                "id": "sys",
+                "label": "Un système bancaire",
+                "sub": "ouvert · temps réel · résilient",
+                "kind": "core",
+                "col": 1,
+                "row": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "cl",
+                "to": "sys",
+                "emphasis": true
+              },
+              {
+                "from": "rg",
+                "to": "sys",
+                "emphasis": true
+              },
+              {
+                "from": "cc",
+                "to": "sys",
+                "emphasis": true
+              }
+            ]
+          }
+        },
+        {
+          "component": "points",
+          "data": {
+            "items": [
+              {
+                "title": "Clients : disponibilité permanente",
+                "text": "Les opérations courantes se font à toute heure, sans rendez-vous ni déplacement."
+              },
+              {
+                "title": "Réglementation : ouvrir et résister",
+                "text": "Accès des tiers aux comptes, virements instantanés en euros, résilience numérique."
+              },
+              {
+                "title": "Concurrence : coopérer autant que rivaliser",
+                "text": "Des acteurs sans héritage technique se branchent aux banques par API."
+              }
+            ]
+          }
+        }
+      ],
+      "sourceIds": [
+        "dsp2",
+        "inst",
+        "dora"
+      ],
+      "notes": "Trois forces qualitatives. Les textes réglementaires sont cités en source ; aucune part de marché n'est avancée.",
+      "columns": [
+        1.15,
+        1
+      ],
+      "dataStatus": "conceptual"
+    },
+    {
+      "id": "frise",
+      "layout": "content",
+      "section": "Cadre",
+      "title": "Le droit européen a **imposé le rythme**",
+      "sourceIds": [
+        "dsp2",
+        "inst",
+        "dora"
+      ],
+      "columns": [
+        1.7,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "timeline",
+          "variant": "vertical",
+          "data": {
+            "events": [
+              {
+                "date": "2015",
+                "title": "Adoption de la DSP2",
+                "text": "Les tiers agréés peuvent accéder aux comptes avec l'accord du client"
+              },
+              {
+                "date": "2018",
+                "title": "DSP2 applicable",
+                "text": "L'open banking devient une obligation"
+              },
+              {
+                "date": "2024",
+                "title": "Règlement virements instantanés",
+                "text": "Le paiement en quelques secondes se généralise en euros",
+                "emphasis": true
+              },
+              {
+                "date": "2025",
+                "title": "DORA applicable",
+                "text": "La résilience numérique devient une exigence contrôlée"
+              }
+            ]
+          }
+        },
+        {
+          "component": "insight",
+          "card": "dark",
+          "data": {
+            "items": [
+              {
+                "label": "Ce que ces textes ont en commun",
+                "text": "Ils transforment des choix techniques (ouverture, temps réel, continuité) en obligations : la transformation n'est plus optionnelle."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Dates des textes : DSP2 adoptée en 2015, applicable en janvier 2018 ; règlement sur les virements instantanés de 2024 ; DORA adopté en 2022, applicable en janvier 2025."
+    },
+    {
+      "id": "architecture",
+      "layout": "content",
+      "section": "Systèmes",
+      "title": "Une **couche d'API** relie le cœur historique aux nouveaux usages",
+      "dataStatus": "conceptual",
+      "blocks": [
+        {
+          "component": "flow",
+          "variant": "system",
+          "data": {
+            "groups": [
+              {
+                "id": "bank",
+                "label": "Dans la banque"
+              },
+              {
+                "id": "out",
+                "label": "Écosystème"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "c",
+                "label": "Client",
+                "kind": "actor",
+                "col": 0,
+                "row": 1
+              },
+              {
+                "id": "app",
+                "label": "Canaux numériques",
+                "sub": "application · web",
+                "col": 1,
+                "row": 1,
+                "group": "bank"
+              },
+              {
+                "id": "api",
+                "label": "Couche d'API",
+                "sub": "sécurité · consentements",
+                "kind": "core",
+                "col": 2,
+                "row": 1,
+                "group": "bank"
+              },
+              {
+                "id": "core",
+                "label": "Cœur bancaire",
+                "sub": "comptes · historique",
+                "kind": "store",
+                "col": 3,
+                "row": 1,
+                "group": "bank"
+              },
+              {
+                "id": "risk",
+                "label": "Conformité et fraude",
+                "col": 2,
+                "row": 0,
+                "group": "bank"
+              },
+              {
+                "id": "data",
+                "label": "Données",
+                "sub": "analyse · pilotage",
+                "col": 2,
+                "row": 2,
+                "group": "bank"
+              },
+              {
+                "id": "tpp",
+                "label": "Fintechs et tiers",
+                "sub": "agrégation · paiement",
+                "kind": "external",
+                "col": 4,
+                "row": 0,
+                "group": "out"
+              },
+              {
+                "id": "pay",
+                "label": "Systèmes de paiement",
+                "sub": "virement instantané",
+                "kind": "external",
+                "col": 4,
+                "row": 2,
+                "group": "out"
+              }
+            ],
+            "edges": [
+              {
+                "from": "c",
+                "to": "app",
+                "emphasis": true
+              },
+              {
+                "from": "app",
+                "to": "api",
+                "emphasis": true
+              },
+              {
+                "from": "api",
+                "to": "core",
+                "emphasis": true
+              },
+              {
+                "from": "api",
+                "to": "risk"
+              },
+              {
+                "from": "api",
+                "to": "data",
+                "style": "dashed"
+              },
+              {
+                "from": "api",
+                "to": "tpp",
+                "label": "accès consenti",
+                "style": "dashed"
+              },
+              {
+                "from": "api",
+                "to": "pay",
+                "style": "dashed"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Schéma conceptuel générique, pas l'architecture d'une banque réelle. L'idée clé : on ne remplace pas le cœur du jour au lendemain ; on l'encapsule derrière une couche d'API qui sert à la fois les canaux de la banque et les tiers autorisés."
+    },
+    {
+      "id": "options",
+      "layout": "content",
+      "section": "Options",
+      "title": "Quatre stratégies, entre **vitesse** et **profondeur** du changement",
+      "dataStatus": "conceptual",
+      "columns": [
+        1.45,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "matrix2x2",
+          "card": "card",
+          "data": {
+            "x": {
+              "label": "Profondeur du changement",
+              "low": "surface",
+              "high": "cœur"
+            },
+            "y": {
+              "label": "Vitesse de mise en œuvre",
+              "low": "lente",
+              "high": "rapide"
+            },
+            "highlight": "tl",
+            "quadrants": [
+              {
+                "title": "Surcouche d'API",
+                "text": "Rapide, mais l'héritage demeure"
+              },
+              {
+                "title": "Partenariats fintech",
+                "text": "Rapide si l'ouverture existe"
+              },
+              {
+                "title": "Nouveaux canaux seuls",
+                "text": "Visible, peu transformant"
+              },
+              {
+                "title": "Refonte du cœur",
+                "text": "Profonde, longue et risquée"
+              }
+            ]
+          }
+        },
+        {
+          "component": "points",
+          "data": {
+            "items": [
+              {
+                "title": "Pas de stratégie unique",
+                "text": "Les banques combinent souvent une surcouche rapide et une refonte progressive du cœur."
+              },
+              {
+                "title": "Le risque est opérationnel",
+                "text": "Migrer un cœur bancaire touche des millions de comptes : la continuité prime."
+              },
+              {
+                "title": "Lecture qualitative",
+                "text": "Positionnement pédagogique, à confronter aux cas étudiés."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Positionnement qualitatif construit pour l'exposé ; il ne mesure rien. Ouvrir sur des études de cas si des sources sont fournies."
+    },
+    {
+      "id": "agence",
+      "layout": "statement",
+      "title": "L'agence ne disparaît pas : elle devient le lieu des **moments importants**",
+      "dataStatus": "conceptual",
+      "blocks": [
+        {
+          "component": "cards",
+          "variant": "dark-last",
+          "data": {
+            "items": [
+              {
+                "eyebrow": "Hier",
+                "title": "Le lieu de toutes les opérations",
+                "list": [
+                  "Dépôts, retraits, virements",
+                  "Ouverture de compte sur place",
+                  "Conseil limité aux horaires"
+                ]
+              },
+              {
+                "eyebrow": "Aujourd'hui",
+                "title": "Le lieu des moments importants",
+                "list": [
+                  "Opérations courantes sur mobile",
+                  "Ouverture de compte à distance",
+                  "Conseil sur rendez-vous, parfois en visio"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Comparaison qualitative. Éviter toute affirmation chiffrée sur les fermetures d'agences sans source.",
+      "kicker": "Le rôle de l’agence",
+      "section": "Options"
+    },
+    {
+      "id": "reco",
+      "layout": "content",
+      "section": "Conclusion",
+      "title": "Trois conditions pour **réussir** la transformation",
+      "dataStatus": "conceptual",
+      "blocks": [
+        {
+          "component": "recommendations",
+          "variant": "cards",
+          "data": {
+            "items": [
+              {
+                "action": "Ouvrir proprement",
+                "why": "Une couche d'API documentée, sécurisée et fondée sur le consentement du client.",
+                "metric": "Disponibilité des API",
+                "timing": "Fondation"
+              },
+              {
+                "action": "Accélérer sans casser",
+                "why": "Temps réel pour les paiements, migration progressive du cœur.",
+                "metric": "Incidents lors des migrations",
+                "timing": "Transformation"
+              },
+              {
+                "action": "Résister par conception",
+                "why": "Tests de résilience, gestion des prestataires informatiques, plans de continuité.",
+                "metric": "Durée de reprise après incident",
+                "timing": "En continu"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Chaque condition reprend une force de la slide 3 et un texte de la slide 4. Les indicateurs proposés sont des pistes de suivi, pas des résultats."
+    },
+    {
+      "id": "fin",
+      "layout": "closing",
+      "kicker": "Merci",
+      "title": "Questions **?**",
+      "lead": "Ce qui se voit est simple ; ce qui est derrière est le vrai chantier.",
+      "visual": {
+        "component": "device",
+        "variant": "phone",
+        "card": "none",
+        "data": {
+          "caption": "Maquette illustrative d'une banque fictive",
+          "screen": {
+            "title": "Virement envoyé",
+            "meta": "Banque exemple",
+            "items": [
+              {
+                "type": "card",
+                "kicker": "À Léa",
+                "title": "Reçu",
+                "badge": "✓"
+              },
+              {
+                "type": "row",
+                "label": "Parcours",
+                "value": "App → API → cœur",
+                "tone": "accent"
+              },
+              {
+                "type": "row",
+                "label": "Contrôles",
+                "value": "consentement · fraude"
+              },
+              {
+                "type": "meter",
+                "label": "Opération terminée",
+                "value": 100
+              },
+              {
+                "type": "button",
+                "label": "Retour à l'accueil"
+              }
+            ]
+          }
+        }
+      },
+      "notes": "Retour au téléphone de l'ouverture : même virement, désormais reçu, avec le chemin invisible qu'il a parcouru."
+    }
+  ]
+}

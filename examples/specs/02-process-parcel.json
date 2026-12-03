@@ -1,0 +1,1006 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "title": "Behind a €39 order",
+    "language": "en",
+    "subtitle": "Business process & database design · fictional online retailer",
+    "authors": [
+      "Team 2"
+    ],
+    "context": "Order #48213 · fictional case"
+  },
+  "theme": {
+    "style": "technical",
+    "colors": "deep teal and amber"
+  },
+  "sources": [
+    {
+      "id": "case",
+      "kind": "illustrative",
+      "label": "Fictional teaching case built for this presentation"
+    }
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "layout": "cover",
+      "kicker": "Process analysis · data model",
+      "title": "Behind a **€39** order: how one tap becomes **9** tracking events",
+      "lead": "Following a single parcel through six systems, two partners and one database.",
+      "authorsLabel": "Team 2",
+      "authors": [
+        "R. Okafor",
+        "M. Leroy",
+        "J. Park"
+      ],
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "case"
+      ],
+      "visual": {
+        "component": "device",
+        "variant": "phone",
+        "card": "none",
+        "data": {
+          "caption": "Illustrative mock-up of a fictional shop",
+          "screen": {
+            "title": "Checkout",
+            "meta": "1 item",
+            "items": [
+              {
+                "type": "card",
+                "kicker": "Desk lamp · oak",
+                "title": "Lumo S",
+                "badge": "€39.00"
+              },
+              {
+                "type": "field",
+                "label": "Deliver to",
+                "value": "12 Harbour Street"
+              },
+              {
+                "type": "chips",
+                "items": [
+                  "Standard",
+                  "Express",
+                  "Locker"
+                ],
+                "active": [
+                  0
+                ]
+              },
+              {
+                "type": "row",
+                "label": "Estimated delivery",
+                "value": "2 days"
+              },
+              {
+                "type": "button",
+                "label": "Pay €39.00"
+              }
+            ]
+          }
+        }
+      },
+      "notes": "Everything in this deck is a fictional teaching case: the shop, the order and the timings. We follow one €39 order — a desk lamp — from the tap on 'Pay' to the doorstep."
+    },
+    {
+      "id": "scope",
+      "layout": "content",
+      "section": "Scope",
+      "title": "One order touches **five systems** and two outside partners",
+      "dataStatus": "conceptual",
+      "sourceIds": [
+        "case"
+      ],
+      "arrange": "column",
+      "rows": [
+        1,
+        1.2
+      ],
+      "blocks": [
+        {
+          "component": "kpis",
+          "data": {
+            "items": [
+              {
+                "value": 9,
+                "label": "tracking events from **payment to doorstep**",
+                "tone": "accent"
+              },
+              {
+                "value": 5,
+                "label": "internal systems involved"
+              },
+              {
+                "value": 2,
+                "label": "external partners: payment and carrier"
+              },
+              {
+                "value": 8,
+                "label": "database tables in third normal form"
+              }
+            ]
+          }
+        },
+        {
+          "component": "cards",
+          "variant": "flat",
+          "data": {
+            "items": [
+              {
+                "eyebrow": "1 · Process",
+                "title": "Map who does what",
+                "text": "Swimlane of the customer, shop, warehouse and carrier, with the decisions that can stop the order."
+              },
+              {
+                "eyebrow": "2 · Data",
+                "title": "List what each step records",
+                "text": "Every event written, by which system, and why the business needs it."
+              },
+              {
+                "eyebrow": "3 · Design",
+                "title": "Model it once, query it everywhere",
+                "text": "An ERD that serves operations, customer service and analytics."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "These counts describe the design of the fictional case, not measurements. The talk has three parts: the process, the data it produces, and the database that stores it."
+    },
+    {
+      "id": "architecture",
+      "layout": "content",
+      "section": "Systems",
+      "title": "The order runs through **five internal systems** and two partners",
+      "dataStatus": "conceptual",
+      "sourceIds": [
+        "case"
+      ],
+      "blocks": [
+        {
+          "component": "flow",
+          "variant": "system",
+          "data": {
+            "groups": [
+              {
+                "id": "shop",
+                "label": "Inside the retailer"
+              },
+              {
+                "id": "ext",
+                "label": "External partners"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "c",
+                "label": "Customer",
+                "kind": "actor",
+                "col": 0,
+                "row": 1
+              },
+              {
+                "id": "web",
+                "label": "Web & app shop",
+                "sub": "customer-facing",
+                "kind": "core",
+                "col": 1,
+                "row": 1,
+                "group": "shop"
+              },
+              {
+                "id": "oms",
+                "label": "Order service",
+                "sub": "status · stock reservation",
+                "col": 2,
+                "row": 0,
+                "group": "shop"
+              },
+              {
+                "id": "wms",
+                "label": "Warehouse system",
+                "sub": "pick · pack · label",
+                "col": 2,
+                "row": 2,
+                "group": "shop"
+              },
+              {
+                "id": "notify",
+                "label": "Notifications",
+                "sub": "email · push",
+                "col": 3,
+                "row": 0,
+                "group": "shop"
+              },
+              {
+                "id": "dwh",
+                "label": "Data warehouse",
+                "kind": "store",
+                "col": 3,
+                "row": 2,
+                "group": "shop"
+              },
+              {
+                "id": "pay",
+                "label": "Payment provider",
+                "sub": "card authorisation",
+                "kind": "external",
+                "col": 4,
+                "row": 0,
+                "group": "ext"
+              },
+              {
+                "id": "carrier",
+                "label": "Carrier API",
+                "sub": "scans · delivery",
+                "kind": "external",
+                "col": 4,
+                "row": 2,
+                "group": "ext"
+              }
+            ],
+            "edges": [
+              {
+                "from": "c",
+                "to": "web",
+                "label": "places order",
+                "emphasis": true
+              },
+              {
+                "from": "web",
+                "to": "oms",
+                "emphasis": true
+              },
+              {
+                "from": "oms",
+                "to": "wms",
+                "label": "reserve"
+              },
+              {
+                "from": "oms",
+                "to": "notify"
+              },
+              {
+                "from": "pay",
+                "to": "notify",
+                "style": "dashed",
+                "label": "receipt"
+              },
+              {
+                "from": "wms",
+                "to": "dwh",
+                "label": "events"
+              },
+              {
+                "from": "carrier",
+                "to": "dwh",
+                "style": "dashed",
+                "label": "scans"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Red path: the customer only ever sees the shop. Behind it, the order service reserves stock and asks the warehouse to prepare the parcel. Dashed lines are asynchronous exchanges. External partners sit outside the retailer boundary on purpose: we do not control their systems."
+    },
+    {
+      "id": "process",
+      "layout": "content",
+      "section": "Process",
+      "title": "Placing the order: **three decisions** control the parcel",
+      "dataStatus": "conceptual",
+      "sourceIds": [
+        "case"
+      ],
+      "blocks": [
+        {
+          "component": "flow",
+          "variant": "swimlane",
+          "data": {
+            "groups": [
+              {
+                "id": "cu",
+                "label": "Customer"
+              },
+              {
+                "id": "sh",
+                "label": "Shop & payment"
+              },
+              {
+                "id": "wh",
+                "label": "Warehouse"
+              },
+              {
+                "id": "ca",
+                "label": "Carrier"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "s",
+                "label": "Taps Pay",
+                "kind": "start",
+                "col": 0,
+                "group": "cu"
+              },
+              {
+                "id": "auth",
+                "label": "Authorise card",
+                "col": 1,
+                "group": "sh",
+                "badge": 1
+              },
+              {
+                "id": "ok",
+                "label": "Paid?",
+                "kind": "decision",
+                "col": 2,
+                "group": "sh"
+              },
+              {
+                "id": "stock",
+                "label": "Reserve stock",
+                "col": 3,
+                "group": "wh",
+                "badge": 3
+              },
+              {
+                "id": "instock",
+                "label": "In stock?",
+                "kind": "decision",
+                "col": 4,
+                "group": "wh"
+              },
+              {
+                "id": "pack",
+                "label": "Pick, pack, label",
+                "col": 5,
+                "group": "wh",
+                "badge": 4
+              },
+              {
+                "id": "scan",
+                "label": "Scan & deliver",
+                "col": 6,
+                "group": "ca",
+                "badge": 6
+              },
+              {
+                "id": "home",
+                "label": "At home?",
+                "kind": "decision",
+                "col": 7,
+                "group": "ca"
+              },
+              {
+                "id": "e",
+                "label": "Delivered",
+                "kind": "end",
+                "col": 8,
+                "group": "cu"
+              }
+            ],
+            "edges": [
+              {
+                "from": "s",
+                "to": "auth"
+              },
+              {
+                "from": "auth",
+                "to": "ok"
+              },
+              {
+                "from": "ok",
+                "to": "stock",
+                "label": "yes"
+              },
+              {
+                "from": "stock",
+                "to": "instock"
+              },
+              {
+                "from": "instock",
+                "to": "pack",
+                "label": "yes"
+              },
+              {
+                "from": "pack",
+                "to": "scan"
+              },
+              {
+                "from": "scan",
+                "to": "home"
+              },
+              {
+                "from": "home",
+                "to": "e",
+                "label": "yes",
+                "emphasis": true
+              }
+            ]
+          }
+        }
+      ],
+      "footnote": "Amber diamonds = decisions · numbered badges = rows of the event table",
+      "notes": "A simplified swimlane, not formal BPMN. Each lane is a role. The three diamonds are the points where the order can stop: payment refused, item out of stock, nobody at home. The 'no' branches are covered in the notes of the next slides to keep the diagram readable. 'No' branches: a refused payment cancels the order, an out-of-stock item triggers a refund, a failed delivery goes to a locker."
+    },
+    {
+      "id": "events",
+      "layout": "content",
+      "section": "Data",
+      "title": "From payment to doorstep, the order writes **9 events**",
+      "dataStatus": "conceptual",
+      "sourceIds": [
+        "case"
+      ],
+      "blocks": [
+        {
+          "component": "table",
+          "variant": "compact",
+          "data": {
+            "numbered": true,
+            "columns": [
+              {
+                "label": "Event",
+                "style": "strong"
+              },
+              {
+                "label": "Written by"
+              },
+              {
+                "label": "Data captured"
+              },
+              {
+                "label": "Why it is needed",
+                "style": "muted"
+              }
+            ],
+            "rows": [
+              [
+                "Payment authorised",
+                "Payment provider",
+                "amount, card token, auth code",
+                "Capture money, fight fraud"
+              ],
+              [
+                "Order confirmed",
+                "Order service",
+                "order id, lines, address",
+                "Customer receipt, picking"
+              ],
+              [
+                "Stock reserved",
+                "Warehouse system",
+                "SKU, bin, quantity",
+                "Avoid selling twice"
+              ],
+              [
+                "Parcel packed",
+                "Warehouse system",
+                "weight, size, packer id",
+                "Carrier pricing, quality"
+              ],
+              [
+                "Label created",
+                "Carrier API",
+                "tracking number, service",
+                "Hand-over and tracking"
+              ],
+              [
+                "Picked up",
+                "Carrier API",
+                "scan time, depot",
+                "Start the delivery promise"
+              ],
+              [
+                "Out for delivery",
+                "Carrier API",
+                "route, driver slot",
+                "Notify the customer"
+              ],
+              [
+                "Delivered",
+                "Carrier API",
+                "time, proof, location",
+                "Close the order"
+              ],
+              [
+                "Feedback sent",
+                "Notifications",
+                "rating, comment",
+                "Service quality"
+              ]
+            ]
+          }
+        }
+      ],
+      "notes": "Nine rows, nine events. The 'Written by' column matters for the database: the carrier writes four events we do not control, so we store them as received and never overwrite them."
+    },
+    {
+      "id": "timeline",
+      "layout": "content",
+      "section": "Data",
+      "title": "Two days, **one tracking number**: the parcel's journey",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "case"
+      ],
+      "arrange": "column",
+      "rows": [
+        1.5,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "timeline",
+          "variant": "horizontal",
+          "data": {
+            "events": [
+              {
+                "date": "Day 0 · 14:02",
+                "title": "Payment authorised",
+                "text": "Money is held, not yet captured"
+              },
+              {
+                "date": "Day 0 · 16:40",
+                "title": "Parcel packed",
+                "text": "Weight sets the shipping price"
+              },
+              {
+                "date": "Day 0 · 18:15",
+                "title": "Label created",
+                "text": "The tracking number is born",
+                "emphasis": true
+              },
+              {
+                "date": "Day 1 · 07:30",
+                "title": "Picked up",
+                "text": "First carrier scan"
+              },
+              {
+                "date": "Day 2 · 11:05",
+                "title": "Delivered",
+                "text": "Proof of delivery stored",
+                "emphasis": true
+              }
+            ]
+          }
+        },
+        {
+          "component": "kpis",
+          "variant": "compact",
+          "data": {
+            "items": [
+              {
+                "value": 9,
+                "label": "events written in **2 days**"
+              },
+              {
+                "value": 2,
+                "label": "identifiers: order id + tracking number"
+              },
+              {
+                "value": 4,
+                "label": "events written by the carrier, not by us",
+                "tone": "accent"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Timings are invented for the case. The key moment is the label: from then on, two identifiers coexist — our order id and the carrier's tracking number — and the data model must link them."
+    },
+    {
+      "id": "erd",
+      "layout": "content",
+      "section": "Database",
+      "title": "**8 tables** in third normal form hold the whole journey",
+      "dataStatus": "conceptual",
+      "sourceIds": [
+        "case"
+      ],
+      "blocks": [
+        {
+          "component": "erd",
+          "variant": "overview",
+          "card": "card",
+          "data": {
+            "cols": 4,
+            "entities": [
+              {
+                "name": "Customer",
+                "col": 0,
+                "row": 0,
+                "fields": [
+                  {
+                    "name": "customer_id",
+                    "key": "pk"
+                  },
+                  {
+                    "name": "email"
+                  },
+                  {
+                    "name": "created_at"
+                  }
+                ]
+              },
+              {
+                "name": "Order",
+                "col": 1,
+                "row": 0,
+                "emphasis": true,
+                "fields": [
+                  {
+                    "name": "order_id",
+                    "key": "pk"
+                  },
+                  {
+                    "name": "customer_id",
+                    "key": "fk"
+                  },
+                  {
+                    "name": "status"
+                  },
+                  {
+                    "name": "placed_at"
+                  }
+                ]
+              },
+              {
+                "name": "OrderLine",
+                "col": 2,
+                "row": 0,
+                "fields": [
+                  {
+                    "name": "order_id",
+                    "key": "pk,fk"
+                  },
+                  {
+                    "name": "sku",
+                    "key": "pk,fk"
+                  },
+                  {
+                    "name": "quantity"
+                  },
+                  {
+                    "name": "unit_price"
+                  }
+                ]
+              },
+              {
+                "name": "Product",
+                "col": 3,
+                "row": 0,
+                "fields": [
+                  {
+                    "name": "sku",
+                    "key": "pk"
+                  },
+                  {
+                    "name": "name"
+                  },
+                  {
+                    "name": "weight_g"
+                  }
+                ]
+              },
+              {
+                "name": "Payment",
+                "col": 0,
+                "row": 1,
+                "fields": [
+                  {
+                    "name": "payment_id",
+                    "key": "pk"
+                  },
+                  {
+                    "name": "order_id",
+                    "key": "fk"
+                  },
+                  {
+                    "name": "amount"
+                  },
+                  {
+                    "name": "auth_code"
+                  }
+                ]
+              },
+              {
+                "name": "Shipment",
+                "col": 1,
+                "row": 1,
+                "emphasis": true,
+                "fields": [
+                  {
+                    "name": "shipment_id",
+                    "key": "pk"
+                  },
+                  {
+                    "name": "order_id",
+                    "key": "fk"
+                  },
+                  {
+                    "name": "carrier_id",
+                    "key": "fk"
+                  },
+                  {
+                    "name": "tracking_no"
+                  }
+                ]
+              },
+              {
+                "name": "TrackingEvent",
+                "col": 2,
+                "row": 1,
+                "fields": [
+                  {
+                    "name": "event_id",
+                    "key": "pk"
+                  },
+                  {
+                    "name": "shipment_id",
+                    "key": "fk"
+                  },
+                  {
+                    "name": "type"
+                  },
+                  {
+                    "name": "scanned_at"
+                  }
+                ]
+              },
+              {
+                "name": "Carrier",
+                "col": 3,
+                "row": 1,
+                "fields": [
+                  {
+                    "name": "carrier_id",
+                    "key": "pk"
+                  },
+                  {
+                    "name": "name"
+                  },
+                  {
+                    "name": "api_version"
+                  }
+                ]
+              }
+            ],
+            "relations": [
+              {
+                "from": "Order.customer_id",
+                "to": "Customer.customer_id",
+                "cardinality": "0..N:1"
+              },
+              {
+                "from": "OrderLine.order_id",
+                "to": "Order.order_id",
+                "cardinality": "1..N:1"
+              },
+              {
+                "from": "OrderLine.sku",
+                "to": "Product.sku",
+                "cardinality": "0..N:1"
+              },
+              {
+                "from": "Payment.order_id",
+                "to": "Order.order_id",
+                "cardinality": "0..N:1"
+              },
+              {
+                "from": "Shipment.order_id",
+                "to": "Order.order_id",
+                "cardinality": "0..N:1"
+              },
+              {
+                "from": "TrackingEvent.shipment_id",
+                "to": "Shipment.shipment_id",
+                "cardinality": "0..N:1"
+              },
+              {
+                "from": "Shipment.carrier_id",
+                "to": "Carrier.carrier_id",
+                "cardinality": "0..N:1"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "OrderLine resolves the many-to-many between Order and Product. Shipment links our order to the carrier's tracking number. TrackingEvent is append-only: one row per scan, never updated."
+    },
+    {
+      "id": "risks",
+      "layout": "content",
+      "section": "Fixes",
+      "title": "Where the journey breaks: **address and stock** first",
+      "dataStatus": "conceptual",
+      "sourceIds": [
+        "case"
+      ],
+      "columns": [
+        1.45,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "matrix2x2",
+          "card": "card",
+          "data": {
+            "x": {
+              "label": "How often it could happen",
+              "low": "rare",
+              "high": "frequent"
+            },
+            "y": {
+              "label": "Cost when it happens",
+              "low": "low",
+              "high": "high"
+            },
+            "highlight": "tr",
+            "quadrants": [
+              {
+                "title": "Watch",
+                "text": "Rare but expensive"
+              },
+              {
+                "title": "Fix first",
+                "text": "Frequent and expensive"
+              },
+              {
+                "title": "Accept",
+                "text": "Rare and cheap"
+              },
+              {
+                "title": "Automate",
+                "text": "Frequent but cheap"
+              }
+            ],
+            "items": [
+              {
+                "label": "Wrong address",
+                "quadrant": "tr",
+                "emphasis": true
+              },
+              {
+                "label": "Stock mismatch",
+                "quadrant": "tr",
+                "emphasis": true
+              },
+              {
+                "label": "Payment refused",
+                "quadrant": "br"
+              },
+              {
+                "label": "Carrier API timeout",
+                "quadrant": "tl"
+              }
+            ]
+          }
+        },
+        {
+          "component": "points",
+          "data": {
+            "items": [
+              {
+                "title": "Wrong address",
+                "text": "Delivery fails at the last step, after every cost is paid."
+              },
+              {
+                "title": "Stock mismatch",
+                "text": "Confirmed, then cancelled: the worst customer moment."
+              },
+              {
+                "title": "Payment refused",
+                "text": "Frequent but cheap: a clear retry flow is enough."
+              },
+              {
+                "title": "Carrier API timeout",
+                "text": "Rare, but blinds customer service: keep the last scan."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "This positioning is a qualitative judgement from the case, not measured frequencies. It tells us where to spend the first design effort."
+    },
+    {
+      "id": "fixes",
+      "layout": "content",
+      "section": "Fixes",
+      "title": "Three fixes make the next parcel **faster and safer**",
+      "dataStatus": "conceptual",
+      "sourceIds": [
+        "case"
+      ],
+      "blocks": [
+        {
+          "component": "recommendations",
+          "variant": "cards",
+          "data": {
+            "items": [
+              {
+                "action": "Validate the address at checkout",
+                "why": "Suggest a verified address before payment, not after the failed delivery.",
+                "metric": "Failed first deliveries",
+                "timing": "Sprint 1"
+              },
+              {
+                "action": "Reserve stock before payment",
+                "why": "Hold the item for 10 minutes while the card is authorised.",
+                "metric": "Orders cancelled for stock",
+                "timing": "Sprint 2"
+              },
+              {
+                "action": "Store carrier events as received",
+                "why": "Append-only table so a timeout never erases history.",
+                "metric": "Tickets without tracking data",
+                "timing": "Sprint 3"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Each fix maps to a decision diamond or a table of the model. The metrics are what we would monitor; no impact figure is claimed because the case has no data."
+    },
+    {
+      "id": "end",
+      "layout": "closing",
+      "kicker": "Thank you",
+      "title": "Questions **?**",
+      "authors": [
+        "R. Okafor",
+        "M. Leroy",
+        "J. Park"
+      ],
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "case"
+      ],
+      "visual": {
+        "component": "device",
+        "variant": "phone",
+        "card": "none",
+        "data": {
+          "caption": "Illustrative mock-up of a fictional shop",
+          "screen": {
+            "title": "My orders",
+            "meta": "Delivered",
+            "items": [
+              {
+                "type": "card",
+                "kicker": "Order #48213",
+                "title": "Lumo S",
+                "badge": "€39.00"
+              },
+              {
+                "type": "row",
+                "label": "Status",
+                "value": "Delivered",
+                "tone": "positive"
+              },
+              {
+                "type": "row",
+                "label": "Tracking events",
+                "value": "9 / 9"
+              },
+              {
+                "type": "meter",
+                "label": "Journey complete",
+                "value": 100
+              },
+              {
+                "type": "button",
+                "label": "Rate your delivery",
+                "tone": "positive"
+              }
+            ]
+          }
+        }
+      },
+      "notes": "Back to the phone from the opening: same order, now delivered, with all nine events recorded. Open for questions."
+    }
+  ]
+}

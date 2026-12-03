@@ -1,0 +1,603 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "title": "Télétravail et coopération informelle",
+    "language": "fr",
+    "subtitle": "Soutenance de projet de mémoire · Master Management des organisations",
+    "authors": [
+      "Candidate : C. Bernard",
+      "Direction : Pr. N. Haddad"
+    ],
+    "context": "Projet de recherche · aucune donnée collectée"
+  },
+  "theme": {
+    "style": "academic",
+    "colors": "ivoire et bordeaux"
+  },
+  "sources": [
+    {
+      "id": "plan",
+      "kind": "user",
+      "label": "Plan de recherche de la candidate (protocole proposé, non réalisé)"
+    }
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "layout": "cover",
+      "variant": "split",
+      "columns": [
+        1.25,
+        0.75
+      ],
+      "kicker": "Soutenance de projet de mémoire",
+      "title": "Le télétravail **affaiblit-il** la coopération informelle ?",
+      "lead": "Protocole d'une étude mixte dans trois équipes d'une même organisation.",
+      "authorsLabel": "Candidate · direction",
+      "authors": [
+        "C. Bernard",
+        "Pr. N. Haddad"
+      ],
+      "dataStatus": "conceptual",
+      "visual": {
+        "component": "concept",
+        "variant": "hub",
+        "card": "card",
+        "data": {
+          "center": "Coopération informelle",
+          "items": [
+            {
+              "title": "Entraide"
+            },
+            {
+              "title": "Information"
+            },
+            {
+              "title": "Socialisation"
+            },
+            {
+              "title": "Coordination tacite"
+            }
+          ]
+        }
+      },
+      "notes": "Il s'agit d'un projet : le protocole est présenté, aucune donnée n'a été collectée. Le schéma annonce les quatre dimensions de la coopération informelle que l'étude cherchera à observer."
+    },
+    {
+      "id": "question",
+      "layout": "statement",
+      "section": "Problème",
+      "kicker": "Question de recherche",
+      "title": "Quand une équipe passe à deux jours de bureau par semaine, **qui aide encore qui**, et par quels canaux ?",
+      "subtitle": "L'objet n'est pas la productivité individuelle mais les échanges non prescrits : demander un conseil, signaler un problème, transmettre une information utile.",
+      "dataStatus": "conceptual",
+      "notes": "Formuler la question avec précision : on ne mesure pas la performance, on observe des échanges informels. Le passage à deux jours de bureau est le contexte de l'organisation étudiée."
+    },
+    {
+      "id": "cadre",
+      "layout": "content",
+      "section": "Cadre",
+      "title": "Quatre dimensions **observables** de la coopération informelle",
+      "dataStatus": "conceptual",
+      "columns": [
+        1.1,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "concept",
+          "variant": "cycle",
+          "data": {
+            "center": "Coopération informelle",
+            "items": [
+              {
+                "title": "Entraide",
+                "text": "demander et offrir de l'aide"
+              },
+              {
+                "title": "Information",
+                "text": "transmettre ce qui n'est pas prescrit"
+              },
+              {
+                "title": "Socialisation",
+                "text": "liens hors tâches"
+              },
+              {
+                "title": "Coordination tacite",
+                "text": "s'ajuster sans réunion"
+              }
+            ]
+          }
+        },
+        {
+          "component": "points",
+          "data": {
+            "items": [
+              {
+                "title": "Une définition opératoire",
+                "text": "Chaque dimension correspond à des comportements que l'on peut déclarer, observer ou tracer."
+              },
+              {
+                "title": "Des canaux distincts",
+                "text": "Face à face, messagerie, visioconférence : la même entraide ne laisse pas les mêmes traces."
+              },
+              {
+                "title": "Un point de vigilance",
+                "text": "La revue de littérature reste à finaliser : les sources seront ajoutées au mémoire."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Ces quatre dimensions organisent tout le protocole. La revue de littérature sera complétée dans le mémoire ; aucune référence n'est citée ici pour éviter toute attribution approximative."
+    },
+    {
+      "id": "hypotheses",
+      "layout": "content",
+      "section": "Cadre",
+      "title": "Trois hypothèses, **testables** séparément",
+      "dataStatus": "conceptual",
+      "blocks": [
+        {
+          "component": "flow",
+          "variant": "system",
+          "data": {
+            "nodes": [
+              {
+                "id": "t",
+                "label": "Jours de télétravail",
+                "kind": "actor",
+                "col": 0,
+                "row": 1
+              },
+              {
+                "id": "h1",
+                "label": "H1 · moins d'entraide",
+                "col": 1,
+                "row": 0
+              },
+              {
+                "id": "h2",
+                "label": "H2 · plus d'écrit",
+                "col": 1,
+                "row": 1
+              },
+              {
+                "id": "h3",
+                "label": "H3 · nouveaux exclus",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "id": "c",
+                "label": "Coopération informelle",
+                "kind": "core",
+                "col": 2,
+                "row": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "t",
+                "to": "h1"
+              },
+              {
+                "from": "t",
+                "to": "h2"
+              },
+              {
+                "from": "t",
+                "to": "h3"
+              },
+              {
+                "from": "h1",
+                "to": "c",
+                "style": "dashed"
+              },
+              {
+                "from": "h2",
+                "to": "c",
+                "style": "dashed"
+              },
+              {
+                "from": "h3",
+                "to": "c",
+                "style": "dashed"
+              }
+            ]
+          }
+        },
+        {
+          "component": "cards",
+          "variant": "top",
+          "data": {
+            "items": [
+              {
+                "eyebrow": "H1 · fréquence",
+                "title": "L'entraide déclarée est plus faible les jours de télétravail",
+                "text": "Comparaison intra-individuelle des jours sur site et à distance.",
+                "footer": {
+                  "label": "Mesure",
+                  "text": "Journal de bord, 2 semaines"
+                }
+              },
+              {
+                "eyebrow": "H2 · canaux",
+                "title": "L'information passe davantage par l'écrit",
+                "text": "Les échanges basculent vers la messagerie, au détriment de l'oral spontané.",
+                "footer": {
+                  "label": "Mesure",
+                  "text": "Questionnaire + entretiens"
+                }
+              },
+              {
+                "eyebrow": "H3 · inégalités",
+                "title": "Les nouveaux arrivants perdent le plus",
+                "text": "Moins de réseau préexistant, donc moins d'aide sollicitée à distance.",
+                "footer": {
+                  "label": "Mesure",
+                  "text": "Ancienneté × entraide"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Chaque hypothèse a sa mesure. H3 est la plus intéressante théoriquement mais aussi la plus fragile : peu de nouveaux arrivants dans trois équipes, d'où l'importance des entretiens.",
+      "arrange": "column",
+      "rows": [
+        0.85,
+        1.15
+      ]
+    },
+    {
+      "id": "protocole",
+      "layout": "content",
+      "section": "Méthode",
+      "title": "Un protocole **séquentiel** : mesurer, puis comprendre",
+      "dataStatus": "conceptual",
+      "blocks": [
+        {
+          "component": "flow",
+          "variant": "process",
+          "data": {
+            "nodes": [
+              {
+                "id": "s",
+                "label": "Accord de l'organisation",
+                "kind": "start",
+                "col": 0,
+                "row": 0
+              },
+              {
+                "id": "q",
+                "label": "Questionnaire",
+                "sub": "3 équipes",
+                "col": 1,
+                "row": 0
+              },
+              {
+                "id": "j",
+                "label": "Journal de bord",
+                "sub": "10 jours ouvrés",
+                "col": 2,
+                "row": 0
+              },
+              {
+                "id": "d",
+                "label": "Écarts nets ?",
+                "kind": "decision",
+                "col": 3,
+                "row": 0
+              },
+              {
+                "id": "e",
+                "label": "Entretiens ciblés",
+                "sub": "profils contrastés",
+                "col": 4,
+                "row": 0
+              },
+              {
+                "id": "c",
+                "label": "Codage thématique",
+                "sub": "double codage",
+                "col": 5,
+                "row": 0
+              },
+              {
+                "id": "f",
+                "label": "Rapport",
+                "kind": "end",
+                "col": 6,
+                "row": 0
+              }
+            ],
+            "edges": [
+              {
+                "from": "s",
+                "to": "q"
+              },
+              {
+                "from": "q",
+                "to": "j"
+              },
+              {
+                "from": "j",
+                "to": "d"
+              },
+              {
+                "from": "d",
+                "to": "e",
+                "label": "oui"
+              },
+              {
+                "from": "e",
+                "to": "c"
+              },
+              {
+                "from": "c",
+                "to": "f",
+                "emphasis": true
+              }
+            ]
+          }
+        },
+        {
+          "component": "cards",
+          "variant": "flat",
+          "data": {
+            "items": [
+              {
+                "eyebrow": "Phase 1 · mesurer",
+                "title": "Repérer des écarts",
+                "text": "Questionnaire et journal de bord comparent jours sur site et jours à distance pour chaque répondant."
+              },
+              {
+                "eyebrow": "Phase 2 · comprendre",
+                "title": "Expliquer les écarts",
+                "text": "Entretiens avec des profils contrastés : nouveaux arrivants, managers, salariés très ou peu à distance."
+              }
+            ]
+          }
+        }
+      ],
+      "footnote": "Si aucun écart net n'apparaît, les entretiens explorent pourquoi : le résultat nul reste informatif.",
+      "notes": "Design explicatif séquentiel : le quantitatif repère des écarts, le qualitatif les explique. La décision au centre est un point de pilotage, pas un test statistique : avec trois équipes, on décrit, on n'infère pas à une population.",
+      "arrange": "column",
+      "rows": [
+        1,
+        0.85
+      ]
+    },
+    {
+      "id": "variables",
+      "layout": "content",
+      "section": "Méthode",
+      "title": "Chaque dimension a **une mesure et un instrument**",
+      "dataStatus": "conceptual",
+      "blocks": [
+        {
+          "component": "table",
+          "variant": "comparative",
+          "data": {
+            "columns": [
+              {
+                "label": "Dimension",
+                "style": "strong"
+              },
+              {
+                "label": "Indicateur"
+              },
+              {
+                "label": "Instrument"
+              },
+              {
+                "label": "Type",
+                "style": "muted"
+              }
+            ],
+            "rows": [
+              [
+                "Entraide",
+                "Demandes d'aide données / reçues par jour",
+                "Journal de bord",
+                "Comptage"
+              ],
+              [
+                "Information",
+                "Canal utilisé pour l'information non prescrite",
+                "Questionnaire",
+                "Catégoriel"
+              ],
+              [
+                "Socialisation",
+                "Échanges hors tâche déclarés",
+                "Journal de bord",
+                "Comptage"
+              ],
+              [
+                "Coordination tacite",
+                "Ajustements sans réunion, récits",
+                "Entretiens",
+                "Qualitatif"
+              ]
+            ]
+          }
+        }
+      ],
+      "notes": "Le tableau sera repris en annexe du mémoire avec les items exacts du questionnaire."
+    },
+    {
+      "id": "echantillon",
+      "layout": "content",
+      "section": "Méthode",
+      "title": "Un échantillon **visé**, pas encore recruté",
+      "dataStatus": "forecast",
+      "sourceIds": [
+        "plan"
+      ],
+      "columns": [
+        1.4,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "kpis",
+          "data": {
+            "items": [
+              {
+                "value": 3,
+                "label": "équipes d'un même site",
+                "kind": "target"
+              },
+              {
+                "value": 45,
+                "label": "répondants visés au questionnaire",
+                "kind": "target"
+              },
+              {
+                "value": 12,
+                "label": "entretiens semi-directifs",
+                "kind": "target"
+              }
+            ]
+          }
+        },
+        {
+          "component": "insight",
+          "card": "flat",
+          "data": {
+            "items": [
+              {
+                "label": "Ce que cette taille permet",
+                "text": "Décrire et comparer des profils, pas généraliser à toutes les organisations hybrides. La saturation des thèmes guidera le nombre final d'entretiens."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Ce sont des objectifs de recrutement, affichés comme tels. Ils seront ajustés selon l'accord de l'organisation et la saturation des entretiens."
+    },
+    {
+      "id": "calendrier",
+      "layout": "content",
+      "section": "Calendrier",
+      "title": "Vingt semaines, du **terrain** au mémoire",
+      "dataStatus": "forecast",
+      "sourceIds": [
+        "plan"
+      ],
+      "blocks": [
+        {
+          "component": "gantt",
+          "data": {
+            "unit": "S",
+            "periods": 20,
+            "tasks": [
+              {
+                "label": "Accord et éthique",
+                "start": 0,
+                "end": 3,
+                "group": "Préparer"
+              },
+              {
+                "label": "Questionnaire",
+                "start": 3,
+                "end": 6,
+                "group": "Mesurer"
+              },
+              {
+                "label": "Journal de bord",
+                "start": 5,
+                "end": 8,
+                "group": "Mesurer"
+              },
+              {
+                "label": "Entretiens",
+                "start": 8,
+                "end": 12,
+                "group": "Comprendre",
+                "emphasis": true
+              },
+              {
+                "label": "Codage et analyse",
+                "start": 11,
+                "end": 16,
+                "group": "Analyser"
+              },
+              {
+                "label": "Rédaction",
+                "start": 14,
+                "end": 19,
+                "group": "Rédiger"
+              },
+              {
+                "label": "Dépôt",
+                "start": 19,
+                "milestone": true
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Les chevauchements sont volontaires : le codage commence pendant les derniers entretiens. Le jalon de dépôt est en semaine 20."
+    },
+    {
+      "id": "limites",
+      "layout": "content",
+      "section": "Discussion",
+      "title": "Ce que l'étude **ne pourra pas** dire",
+      "dataStatus": "conceptual",
+      "columns": [
+        1.2,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "points",
+          "data": {
+            "items": [
+              {
+                "title": "Pas de causalité",
+                "text": "Aucune assignation aléatoire du télétravail : on décrit des associations."
+              },
+              {
+                "title": "Un seul site",
+                "text": "La culture de l'organisation pèse sur les résultats ; la transposition sera discutée."
+              },
+              {
+                "title": "Du déclaratif",
+                "text": "Le journal de bord réduit l'oubli, sans supprimer la désirabilité sociale."
+              }
+            ]
+          }
+        },
+        {
+          "component": "cards",
+          "variant": "dark-first",
+          "columns": 1,
+          "data": {
+            "items": [
+              {
+                "eyebrow": "Contribution attendue",
+                "title": "Une grille d'observation réutilisable",
+                "text": "Quatre dimensions, leurs indicateurs et un protocole mixte transposable à d'autres équipes hybrides."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Annoncer les limites avant le jury. La contribution principale est méthodologique : une grille d'observation, plutôt qu'un résultat généralisable."
+    },
+    {
+      "id": "fin",
+      "layout": "closing",
+      "variant": "center",
+      "kicker": "Merci de votre attention",
+      "title": "Discussion **et questions**",
+      "lead": "Trois points sur lesquels vos conseils sont les bienvenus : la taille de l'échantillon, l'éthique du journal de bord et le choix du site.",
+      "dataStatus": "conceptual",
+      "notes": "Ouvrir la discussion sur les trois choix méthodologiques encore ouverts."
+    }
+  ]
+}

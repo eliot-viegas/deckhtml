@@ -1,0 +1,379 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "title": "Le droit à l'oubli numérique",
+    "language": "fr",
+    "subtitle": "Exposé de Master · droit du numérique",
+    "authors": [
+      "Groupe 4"
+    ],
+    "context": "Droit européen · exposé"
+  },
+  "theme": {
+    "style": "editorial",
+    "colors": "bleu ardoise et ocre"
+  },
+  "options": {
+    "referencesSlide": true
+  },
+  "sources": [
+    {
+      "id": "loi78",
+      "kind": "law",
+      "label": "Loi n° 78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés",
+      "year": 1978
+    },
+    {
+      "id": "dir95",
+      "kind": "law",
+      "label": "Directive 95/46/CE du 24 octobre 1995",
+      "year": 1995
+    },
+    {
+      "id": "cjue14",
+      "kind": "law",
+      "label": "CJUE, 13 mai 2014, Google Spain, C-131/12",
+      "year": 2014
+    },
+    {
+      "id": "rgpd",
+      "kind": "law",
+      "label": "Règlement (UE) 2016/679 (RGPD), article 17",
+      "year": 2016
+    },
+    {
+      "id": "cjue19",
+      "kind": "law",
+      "label": "CJUE, 24 septembre 2019, Google c. CNIL, C-507/17",
+      "year": 2019
+    }
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "layout": "cover",
+      "variant": "split",
+      "kicker": "Exposé · droit du numérique",
+      "title": "Peut-on **effacer** son passé d'Internet ?",
+      "lead": "Le droit à l'oubli entre vie privée, liberté d'information et mémoire collective.",
+      "authorsLabel": "Groupe 4",
+      "authors": [
+        "E. Petit",
+        "Y. Benali",
+        "C. Moreau"
+      ],
+      "notes": "Ouverture par la question : effacer ou déréférencer ? Toute la présentation montre que le droit européen a choisi un équilibre, pas un effacement total.",
+      "columns": [
+        1.1,
+        0.9
+      ],
+      "visual": {
+        "component": "device",
+        "variant": "browser",
+        "card": "none",
+        "data": {
+          "caption": "Illustration : moteur de recherche fictif",
+          "screen": {
+            "url": "recherche.example/?q=nom+prénom",
+            "title": "Résultats pour « Nom Prénom »",
+            "meta": "2 résultats",
+            "items": [
+              {
+                "type": "text",
+                "text": "— Résultat retiré pour cette recherche (droit à l'oubli) —"
+              },
+              {
+                "type": "card",
+                "kicker": "association.example · 2023",
+                "title": "Bénévole de l'année"
+              },
+              {
+                "type": "card",
+                "kicker": "reseau-pro.example",
+                "title": "Profil professionnel"
+              },
+              {
+                "type": "text",
+                "text": "Le lien disparaît de cette recherche ; l'article reste publié."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "tension",
+      "layout": "statement",
+      "section": "Enjeu",
+      "kicker": "La tension",
+      "title": "Une information **exacte** peut-elle devenir illégitime à afficher, avec le temps ?",
+      "subtitle": "Le droit à l'oubli ne porte pas sur le faux, mais sur l'ancien, le non pertinent ou l'excessif au regard de la finalité du traitement.",
+      "notes": "Insister : la difficulté juridique vient de ce que l'information peut être vraie. C'est sa diffusion persistante qui pose question."
+    },
+    {
+      "id": "frise",
+      "layout": "content",
+      "section": "Histoire",
+      "title": "Quarante ans pour passer de la **loi nationale** à la jurisprudence européenne",
+      "sourceIds": [
+        "loi78",
+        "dir95",
+        "cjue14",
+        "rgpd",
+        "cjue19"
+      ],
+      "blocks": [
+        {
+          "component": "timeline",
+          "variant": "horizontal",
+          "data": {
+            "events": [
+              {
+                "date": "1978",
+                "title": "Loi Informatique et Libertés",
+                "text": "Premiers droits des personnes sur leurs données"
+              },
+              {
+                "date": "1995",
+                "title": "Directive 95/46/CE",
+                "text": "Un cadre commun aux États membres"
+              },
+              {
+                "date": "2014",
+                "title": "Arrêt Google Spain",
+                "text": "Le moteur de recherche doit pouvoir déréférencer",
+                "emphasis": true
+              },
+              {
+                "date": "2016",
+                "title": "Adoption du RGPD",
+                "text": "Article 17 : droit à l'effacement"
+              },
+              {
+                "date": "2018",
+                "title": "RGPD applicable",
+                "text": "Le 25 mai, dans toute l'Union"
+              },
+              {
+                "date": "2019",
+                "title": "Google c. CNIL",
+                "text": "Déréférencement limité, en principe, aux versions européennes"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "2014 est le tournant : la Cour reconnaît qu'une personne peut demander au moteur de recherche de retirer certains résultats associés à son nom. 2019 précise la portée territoriale."
+    },
+    {
+      "id": "balance",
+      "layout": "content",
+      "section": "Critères",
+      "title": "Le déréférencement repose sur une **mise en balance**",
+      "sourceIds": [
+        "cjue14",
+        "rgpd"
+      ],
+      "columns": [
+        1.15,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "concept",
+          "variant": "hub",
+          "data": {
+            "center": "Mise en balance",
+            "items": [
+              {
+                "title": "Vie privée",
+                "text": "de la personne concernée"
+              },
+              {
+                "title": "Rôle public",
+                "text": "de la personne dans la vie publique"
+              },
+              {
+                "title": "Nature de l'information",
+                "text": "sensibilité, exactitude"
+              },
+              {
+                "title": "Temps écoulé",
+                "text": "pertinence actuelle"
+              },
+              {
+                "title": "Intérêt du public",
+                "text": "à accéder à l'information"
+              }
+            ]
+          }
+        },
+        {
+          "component": "points",
+          "data": {
+            "items": [
+              {
+                "title": "Pas d'automatisme",
+                "text": "Chaque demande est examinée au cas par cas par l'exploitant, sous le contrôle des autorités et des juges."
+              },
+              {
+                "title": "La personne publique protège moins",
+                "text": "Plus le rôle public est important, plus l'intérêt du public à l'information pèse."
+              },
+              {
+                "title": "Le temps compte",
+                "text": "Une information pertinente hier peut ne plus l'être aujourd'hui."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Les critères sont ceux dégagés par la Cour en 2014 et repris dans la pratique. Ils ne forment pas un barème : ils se pèsent les uns contre les autres."
+    },
+    {
+      "id": "matrice",
+      "layout": "content",
+      "section": "Critères",
+      "title": "Deux critères suffisent à **orienter** la plupart des cas",
+      "sourceIds": [
+        "cjue14"
+      ],
+      "columns": [
+        1.45,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "matrix2x2",
+          "card": "card",
+          "data": {
+            "x": {
+              "label": "Ancienneté de l'information",
+              "low": "récente",
+              "high": "ancienne"
+            },
+            "y": {
+              "label": "Rôle public de la personne",
+              "low": "faible",
+              "high": "fort"
+            },
+            "highlight": "br",
+            "quadrants": [
+              {
+                "title": "Information maintenue",
+                "text": "Intérêt du public prépondérant"
+              },
+              {
+                "title": "Débat ouvert",
+                "text": "Le temps joue, le rôle public résiste"
+              },
+              {
+                "title": "Examen au cas par cas",
+                "text": "Pertinence actuelle à démontrer"
+              },
+              {
+                "title": "Déréférencement probable",
+                "text": "Personne privée, faits anciens"
+              }
+            ]
+          }
+        },
+        {
+          "component": "insight",
+          "card": "flat",
+          "data": {
+            "items": [
+              {
+                "label": "Une lecture pédagogique, pas une règle",
+                "text": "Ces tendances simplifient la mise en balance : la nature de l'information (santé, condamnations) peut renverser chaque quadrant."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Grille pédagogique construite par le groupe à partir des critères de l'arrêt de 2014. Elle ne remplace pas l'analyse au cas par cas."
+    },
+    {
+      "id": "portee",
+      "layout": "statement",
+      "section": "Portée",
+      "title": "Déréférencer n'est pas **effacer** : la source reste, le lien disparaît de la recherche nominative",
+      "sourceIds": [
+        "cjue14",
+        "cjue19"
+      ],
+      "blocks": [
+        {
+          "component": "cards",
+          "variant": "top",
+          "data": {
+            "items": [
+              {
+                "eyebrow": "Ce que la mesure fait",
+                "title": "Retirer un lien des résultats",
+                "list": [
+                  "Sur une recherche portant sur le nom de la personne",
+                  "Dans les versions européennes du moteur, en principe",
+                  "Après mise en balance des intérêts"
+                ]
+              },
+              {
+                "eyebrow": "Ce qu'elle ne fait pas",
+                "title": "Supprimer la source",
+                "list": [
+                  "L'article reste publié sur le site d'origine",
+                  "Il reste accessible par d'autres recherches",
+                  "La mémoire de la presse est préservée"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "C'est le cœur de la réponse à la question d'ouverture : on ne réécrit pas l'histoire, on réduit l'exposition d'une information associée au nom d'une personne.",
+      "kicker": "Portée de la mesure"
+    },
+    {
+      "id": "debat",
+      "layout": "statement",
+      "section": "Débat",
+      "title": "Trois questions restent **ouvertes**",
+      "blocks": [
+        {
+          "component": "cards",
+          "data": {
+            "items": [
+              {
+                "number": "01",
+                "title": "Qui arbitre ?",
+                "text": "Une entreprise privée examine d'abord les demandes : est-ce son rôle de peser la liberté d'information ?"
+              },
+              {
+                "number": "02",
+                "title": "Quelles frontières ?",
+                "text": "Un déréférencement limité à l'Europe protège-t-il réellement à l'ère d'Internet mondial ?"
+              },
+              {
+                "number": "03",
+                "title": "Quelle mémoire ?",
+                "text": "Historiens et archivistes craignent un Internet qui oublie trop ; d'autres, un Internet qui n'oublie jamais."
+              }
+            ]
+          },
+          "variant": "top"
+        }
+      ],
+      "notes": "Ouvrir la discussion sans trancher : ce sont des questions de politique juridique, sur lesquelles le groupe présente des positions, pas des certitudes.",
+      "kicker": "Débat"
+    },
+    {
+      "id": "fin",
+      "layout": "closing",
+      "variant": "center",
+      "kicker": "Merci",
+      "title": "Oublier,\nou **ne plus retrouver** ?",
+      "lead": "Le droit européen a choisi de réduire l'accès, pas d'effacer la mémoire.",
+      "notes": "Conclusion : la question d'ouverture était mal posée ; le droit ne fait pas disparaître le passé, il en limite la trouvabilité. Questions."
+    }
+  ]
+}

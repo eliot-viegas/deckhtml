@@ -1,0 +1,724 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "title": "Repérer le décrochage en première année",
+    "language": "fr",
+    "subtitle": "Étude analytique · jeu de données synthétique · Master Data & Décision",
+    "authors": [
+      "Équipe 3"
+    ],
+    "audience": "Jury de Master",
+    "durationMinutes": 12,
+    "context": "1 200 étudiants · données synthétiques"
+  },
+  "theme": {
+    "style": "consulting",
+    "colors": "bleu nuit et corail"
+  },
+  "sources": [
+    {
+      "id": "synth",
+      "kind": "illustrative",
+      "label": "Jeu de données synthétique généré pour l'exercice (1 200 lignes, 14 variables)"
+    }
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "layout": "cover",
+      "kicker": "Étude de cas · analytique prédictive",
+      "title": "Qui va **décrocher** avant la fin de la L1 ?",
+      "lead": "Prédire le risque d'abandon pour cibler l'accompagnement, avec une régression logistique et un gradient boosting.",
+      "authorsLabel": "Équipe 3",
+      "authors": [
+        "A. Martin",
+        "S. Diallo",
+        "L. Nguyen"
+      ],
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "synth"
+      ],
+      "visual": {
+        "component": "waffle",
+        "variant": "scatter",
+        "card": "card",
+        "data": {
+          "total": 1200,
+          "dots": 240,
+          "unitLabel": "étudiants",
+          "categories": [
+            {
+              "label": "Décrochent",
+              "value": 216,
+              "color": "accent"
+            },
+            {
+              "label": "Poursuivent",
+              "value": 984
+            }
+          ],
+          "headline": {
+            "value": 18,
+            "unit": "%",
+            "label": "des 1 200 étudiants ont abandonné avant juin"
+          }
+        }
+      },
+      "notes": "On part d'une population : 1 200 étudiants de L1, dont 216 abandonnent avant juin, soit 18 %. Chaque point représente 5 étudiants. Les données sont synthétiques : elles servent à démontrer la méthode, pas à décrire une université réelle."
+    },
+    {
+      "id": "enjeu",
+      "layout": "content",
+      "section": "Enjeu",
+      "title": "Le décrochage est une **perte évitable** que l'on repère trop tard",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "synth"
+      ],
+      "arrange": "column",
+      "rows": [
+        1,
+        1.25
+      ],
+      "blocks": [
+        {
+          "component": "kpis",
+          "data": {
+            "items": [
+              {
+                "value": 18,
+                "unit": "%",
+                "label": "taux d'abandon en L1",
+                "tone": "accent"
+              },
+              {
+                "value": 1200,
+                "label": "étudiants, 14 variables chacun"
+              },
+              {
+                "display": "Oui / Non",
+                "label": "variable cible : abandon avant juin"
+              }
+            ]
+          }
+        },
+        {
+          "component": "cards",
+          "variant": "top",
+          "data": {
+            "items": [
+              {
+                "eyebrow": "La question",
+                "title": "Qui risque d'abandonner d'ici juin ?",
+                "text": "Aujourd'hui, le tutorat est proposé à tous en octobre, y compris à ceux qui n'en ont pas besoin."
+              },
+              {
+                "eyebrow": "La méthode",
+                "title": "Une classification supervisée",
+                "text": "L'issue est connue pour la cohorte passée : un modèle apprend le motif et attribue une probabilité à chaque étudiant."
+              },
+              {
+                "eyebrow": "La valeur",
+                "title": "Concentrer les tuteurs là où ils comptent",
+                "text": "Cibler les étudiants à risque dès novembre et mesurer l'effet sur la poursuite d'études."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Trois chiffres posent le problème : 18 % d'abandon, 1 200 étudiants observés, une cible binaire. Puis la logique de l'étude : la question, la méthode supervisée, et la valeur attendue. Insister : aucune donnée réelle d'établissement n'est utilisée."
+    },
+    {
+      "id": "donnees",
+      "layout": "content",
+      "section": "Données",
+      "title": "1 200 étudiants, **14 variables**, une seule cible",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "synth"
+      ],
+      "columns": [
+        3.2,
+        1.1
+      ],
+      "blocks": [
+        {
+          "component": "cards",
+          "variant": "plain",
+          "data": {
+            "items": [
+              {
+                "title": "Profil",
+                "count": "4 variables",
+                "list": [
+                  "Âge à l'inscription",
+                  "Boursier",
+                  "Distance au campus",
+                  "Série du bac"
+                ]
+              },
+              {
+                "title": "Parcours",
+                "count": "5 variables",
+                "list": [
+                  "Note au 1er partiel",
+                  "Absences au S1",
+                  "Heures de tutorat",
+                  "Retards de rendu",
+                  "Option choisie"
+                ]
+              },
+              {
+                "title": "Contexte",
+                "count": "5 variables",
+                "list": [
+                  "Emploi > 15 h/semaine",
+                  "Logement autonome",
+                  "Premier en études sup.",
+                  "Connexions à l'ENT",
+                  "Usage de la BU"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "component": "insight",
+          "card": "dark",
+          "data": {
+            "items": [
+              {
+                "display": "Abandon",
+                "label": "1 = l'étudiant quitte la L1 avant juin",
+                "text": "216 abandons (18 %) · 984 poursuites (82 %). Classes déséquilibrées : on suivra le rappel, pas seulement l'exactitude."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Trois familles de variables : profil, parcours, contexte. La cible est binaire. Le déséquilibre 18/82 a une conséquence directe sur le choix de la métrique : un modèle qui prédit « personne n'abandonne » aurait 82 % d'exactitude et serait inutile."
+    },
+    {
+      "id": "validation",
+      "layout": "content",
+      "section": "Modèles",
+      "title": "Deux modèles évalués sur les **mêmes 5 plis** stratifiés",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "synth"
+      ],
+      "columns": [
+        1.25,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "crossval",
+          "variant": "matrix",
+          "card": "card",
+          "title": "Validation croisée stratifiée à 5 plis",
+          "data": {
+            "k": 5,
+            "stratified": true,
+            "notes": [
+              "Chaque pli conserve 18 % d'abandons",
+              "Chaque étudiant est testé exactement une fois",
+              "Graine fixée : plis identiques pour les deux modèles"
+            ]
+          }
+        },
+        {
+          "component": "group",
+          "direction": "column",
+          "items": [
+            {
+              "component": "insight",
+              "card": "card",
+              "title": "Modèle A · régression logistique",
+              "data": {
+                "items": [
+                  {
+                    "label": "Pénalité lasso, λ choisi par validation interne",
+                    "text": "Coefficients lisibles : utile pour expliquer le score aux équipes pédagogiques."
+                  }
+                ]
+              }
+            },
+            {
+              "component": "insight",
+              "card": "card",
+              "title": "Modèle B · gradient boosting",
+              "data": {
+                "items": [
+                  {
+                    "label": "300 arbres de profondeur 3, taux d'apprentissage 0,05",
+                    "text": "Capte les interactions, au prix d'une explication plus indirecte."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Même découpage pour les deux modèles, sinon la comparaison serait biaisée. Cinq plis stratifiés : quatre pour apprendre, un pour tester, et le pli de test tourne. Les hyperparamètres affichés sont ceux de la simulation."
+    },
+    {
+      "id": "comparaison",
+      "layout": "content",
+      "section": "Modèles",
+      "title": "La régression logistique **repère plus de décrocheurs**",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "synth"
+      ],
+      "columns": [
+        1.7,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "compare",
+          "variant": "grouped",
+          "card": "card",
+          "data": {
+            "decimals": 1,
+            "metrics": [
+              {
+                "name": "Exactitude",
+                "unit": "%",
+                "better": "higher"
+              },
+              {
+                "name": "Rappel",
+                "unit": "%",
+                "better": "higher"
+              },
+              {
+                "name": "Précision",
+                "unit": "%",
+                "better": "higher"
+              },
+              {
+                "name": "F1",
+                "unit": "%",
+                "better": "higher"
+              }
+            ],
+            "models": [
+              {
+                "name": "Régression logistique",
+                "values": [
+                  88.3,
+                  78.7,
+                  64.2,
+                  70.7
+                ],
+                "selected": true
+              },
+              {
+                "name": "Gradient boosting",
+                "values": [
+                  89.3,
+                  73.1,
+                  69.0,
+                  71.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "component": "insight",
+          "card": "dark",
+          "data": {
+            "items": [
+              {
+                "value": 12,
+                "signed": true,
+                "label": "décrocheurs repérés en plus par le modèle A",
+                "text": "170 contre 158 sur 216 : c'est le rappel qui décide, car un décrocheur manqué ne reçoit aucune aide."
+              },
+              {
+                "value": 1,
+                "unit": " pt",
+                "label": "d'exactitude d'écart seulement",
+                "text": "88,3 % contre 89,3 % : le modèle B est un peu plus précis, mais manque plus de décrocheurs."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Valeurs calculées à partir des matrices de la slide suivante. Rappel A = 170/216 = 78,7 %, rappel B = 158/216 = 73,1 %. Le modèle B est meilleur en précision et en exactitude ; on assume de privilégier le rappel parce que le coût d'un abandon manqué est supérieur au coût d'un entretien de tutorat inutile."
+    },
+    {
+      "id": "matrices",
+      "layout": "content",
+      "section": "Évaluation",
+      "title": "Le modèle A repère **12 décrocheurs de plus** : nous le retenons",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "synth"
+      ],
+      "columns": [
+        2.1,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "confusion",
+          "variant": "side-by-side",
+          "card": "card",
+          "data": {
+            "labels": [
+              "Poursuit",
+              "Abandonne"
+            ],
+            "orientation": "rows-predicted",
+            "cellLabels": {
+              "tn": "Correct",
+              "fp": "Fausse alerte",
+              "fn": "Manqués",
+              "tp": "Repérés"
+            },
+            "metrics": [
+              "recall",
+              "precision",
+              "accuracy"
+            ],
+            "matrices": [
+              {
+                "name": "Régression logistique",
+                "selected": true,
+                "tn": 889,
+                "fp": 95,
+                "fn": 46,
+                "tp": 170
+              },
+              {
+                "name": "Gradient boosting",
+                "tn": 913,
+                "fp": 71,
+                "fn": 58,
+                "tp": 158
+              }
+            ]
+          }
+        },
+        {
+          "component": "points",
+          "data": {
+            "items": [
+              {
+                "title": "Mieux là où ça compte",
+                "text": "+5,6 points de rappel : 12 décrocheurs de plus reçoivent une aide."
+              },
+              {
+                "title": "Explicable",
+                "text": "Chaque coefficient se lit comme un facteur de risque."
+              },
+              {
+                "title": "Simple à déployer",
+                "text": "Une formule de score recalculée chaque mois."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Lecture des matrices : lignes = prédiction, colonnes = réalité. Le modèle A génère 24 fausses alertes de plus (95 contre 71) : c'est le prix accepté pour repérer 12 décrocheurs de plus. Référence naïve : prédire « personne n'abandonne » donnerait 82 % d'exactitude et 0 décrocheur repéré."
+    },
+    {
+      "id": "facteurs",
+      "layout": "content",
+      "section": "Résultats",
+      "title": "Le **comportement au premier semestre** pèse plus que le profil",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "synth"
+      ],
+      "columns": [
+        1.8,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "bars",
+          "variant": "diverging",
+          "card": "card",
+          "title": "Coefficients standardisés · régression logistique",
+          "meta": "+ = augmente le risque",
+          "data": {
+            "labels": [
+              "Absences au S1",
+              "Note au 1er partiel",
+              "Emploi > 15 h/semaine",
+              "Heures de tutorat",
+              "Retards de rendu",
+              "Boursier",
+              "Distance au campus"
+            ],
+            "values": [
+              1.9,
+              -1.6,
+              0.9,
+              -0.8,
+              0.7,
+              -0.3,
+              0.2
+            ],
+            "decimals": 1,
+            "highlight": [
+              0,
+              1
+            ],
+            "colorBySign": true
+          }
+        },
+        {
+          "component": "group",
+          "direction": "column",
+          "items": [
+            {
+              "component": "insight",
+              "card": "top",
+              "data": {
+                "items": [
+                  {
+                    "label": "Signal n°1 : les absences",
+                    "text": "Une absence de plus par semaine au S1 est le facteur le plus associé à l'abandon dans cette simulation."
+                  }
+                ]
+              }
+            },
+            {
+              "component": "insight",
+              "card": "top",
+              "data": {
+                "items": [
+                  {
+                    "label": "Protecteur : le partiel et le tutorat",
+                    "text": "Une bonne note au 1er partiel et des heures de tutorat réduisent le risque."
+                  }
+                ]
+              }
+            },
+            {
+              "component": "insight",
+              "card": "flat",
+              "data": {
+                "items": [
+                  {
+                    "label": "Association, pas causalité",
+                    "text": "Ces coefficients décrivent une corrélation dans des données simulées."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Les barres partent de zéro ; à droite, ce qui augmente le risque ; à gauche, ce qui le réduit. Préciser que ce sont des coefficients standardisés et qu'ils ne prouvent pas un effet causal."
+    },
+    {
+      "id": "periode",
+      "layout": "content",
+      "section": "Résultats",
+      "title": "Le risque se concentre en **novembre** et chez les étudiants salariés",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "synth"
+      ],
+      "columns": [
+        1.35,
+        1,
+        0.85
+      ],
+      "blocks": [
+        {
+          "component": "bars",
+          "variant": "vertical",
+          "card": "card",
+          "title": "Abandons par mois de départ",
+          "data": {
+            "labels": [
+              "Oct.",
+              "Nov.",
+              "Déc.",
+              "Janv.",
+              "Févr.",
+              "Mars-mai"
+            ],
+            "values": [
+              24,
+              61,
+              38,
+              44,
+              27,
+              22
+            ],
+            "highlight": 1
+          }
+        },
+        {
+          "component": "bars",
+          "variant": "horizontal",
+          "card": "card",
+          "title": "Taux d'abandon selon l'emploi",
+          "data": {
+            "labels": [
+              "Sans emploi",
+              "Emploi ≤ 15 h",
+              "Emploi > 15 h"
+            ],
+            "values": [
+              13.1,
+              20.2,
+              35.6
+            ],
+            "unit": "%",
+            "decimals": 1,
+            "highlight": 2
+          }
+        },
+        {
+          "component": "insight",
+          "card": "dark",
+          "data": {
+            "items": [
+              {
+                "value": 61,
+                "label": "abandons en novembre, le mois le plus critique",
+                "text": "28 % des 216 abandons : agir avant la Toussaint."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Somme des abandons par mois : 24 + 61 + 38 + 44 + 27 + 22 = 216 ; 61/216 = 28,2 %. Taux par emploi calculés sur les sous-populations simulées : 100/762 sans emploi (13,1 %), 52/258 avec un emploi ≤ 15 h (20,2 %), 64/180 avec un emploi > 15 h (35,6 %) ; 100 + 52 + 64 = 216."
+    },
+    {
+      "id": "actions",
+      "layout": "content",
+      "section": "Actions",
+      "title": "Quatre actions pour **réduire le décrochage** dès le premier semestre",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "synth"
+      ],
+      "arrange": "column",
+      "rows": [
+        1.6,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "recommendations",
+          "variant": "cards",
+          "data": {
+            "items": [
+              {
+                "action": "Alerte mensuelle",
+                "why": "Scorer chaque étudiant fin octobre puis chaque mois ; un tuteur contacte les 20 % les plus à risque.",
+                "metric": "Abandons parmi les étudiants signalés",
+                "owner": "Scolarité",
+                "timing": "Dès novembre"
+              },
+              {
+                "action": "Suivi des absences",
+                "why": "Déclencher un entretien après trois absences non justifiées au S1.",
+                "metric": "Délai entre alerte et entretien"
+              },
+              {
+                "action": "Aménager le tutorat",
+                "why": "Créneaux du soir pour les étudiants salariés plus de 15 h.",
+                "metric": "Heures de tutorat des salariés"
+              },
+              {
+                "action": "Bilan après le partiel",
+                "why": "Entretien systématique sous 10 au premier partiel.",
+                "metric": "Part des entretiens réalisés"
+              }
+            ]
+          }
+        },
+        {
+          "component": "funnel",
+          "variant": "steps",
+          "card": "dark",
+          "data": {
+            "stages": [
+              {
+                "label": "étudiants scorés chaque mois",
+                "value": 1200
+              },
+              {
+                "label": "signalés à risque par le modèle",
+                "value": 265
+              },
+              {
+                "label": "vrais décrocheurs repérés",
+                "value": 170,
+                "tone": "accent"
+              },
+              {
+                "label": "maintenus (hypothèse : 3 repérés sur 10)",
+                "value": 51,
+                "approx": true,
+                "tone": "positive"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "265 = 170 vrais positifs + 95 fausses alertes. Le dernier chiffre est une hypothèse de travail, pas un résultat : si 30 % des 170 décrocheurs repérés poursuivent grâce à l'accompagnement, environ 51 étudiants seraient maintenus. À valider par une expérimentation."
+    },
+    {
+      "id": "fin",
+      "layout": "closing",
+      "kicker": "Merci",
+      "title": "Questions **?**",
+      "authors": [
+        "A. Martin",
+        "S. Diallo",
+        "L. Nguyen"
+      ],
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "synth"
+      ],
+      "visual": {
+        "component": "waffle",
+        "variant": "scatter",
+        "card": "card",
+        "data": {
+          "total": 1200,
+          "dots": 240,
+          "unitLabel": "étudiants",
+          "categories": [
+            {
+              "label": "Décrochent encore",
+              "value": 165,
+              "color": "accent"
+            },
+            {
+              "label": "Maintenus (hypothèse)",
+              "value": 51,
+              "color": "positive"
+            },
+            {
+              "label": "Poursuivent",
+              "value": 984
+            }
+          ],
+          "headline": {
+            "value": 51,
+            "approx": true,
+            "tone": "positive",
+            "label": "étudiants maintenus si 3 accompagnés sur 10 poursuivent (hypothèse)"
+          }
+        }
+      },
+      "notes": "Même population qu'en ouverture : les 51 points verts illustrent l'hypothèse de maintien, ce n'est pas un résultat mesuré. Inviter le jury aux questions sur le choix du rappel et sur la protection des données des étudiants."
+    }
+  ]
+}

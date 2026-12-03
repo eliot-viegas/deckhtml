@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="%%LANG%%" data-deckhtml="%%VERSION%%" data-msg-full="%%MSG_FULL%%">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="DeckHTML %%VERSION%%">
+<title>%%TITLE%%</title>
+<style>
+%%THEME_CSS%%
+%%ENGINE_CSS%%
+</style>
+</head>
+<body class="g-%%STYLE%%">
+<main class="stage" id="stage" aria-label="%%TITLE%%">
+<!-- DECK_SLIDES -->
+%%SLIDES%%
+<!-- END_DECK_SLIDES -->
+</main>
+<noscript><div class="no-js">%%MSG_NOJS%%</div></noscript>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="controls" id="controls" aria-label="%%UI_CONTROLS%%"><button id="prev" title="%%UI_PREV%% (←)" aria-label="%%UI_PREV%%">←</button><span class="counter" id="counter" aria-live="polite"></span><button id="next" title="%%UI_NEXT%% (→)" aria-label="%%UI_NEXT%%">→</button><button id="overviewBtn" title="%%UI_OVERVIEW%% (O)" aria-label="%%UI_OVERVIEW%%">☷</button><button id="notesBtn" title="%%UI_NOTES%% (N)" aria-label="%%UI_NOTES%%">N<span class="wide-label">otes</span></button><button id="full" title="%%UI_FULL%% (F)" aria-label="%%UI_FULL%%">⛶</button><button id="hide" title="%%UI_HIDE%% (H)" aria-label="%%UI_HIDE%%">×</button></nav>
+<button id="recover" class="recover" hidden aria-label="%%UI_SHOW%%">☷</button>
+<div class="toast" id="status" role="status" hidden></div>
+<section class="overlay" id="notesPanel" role="dialog" aria-modal="true" aria-label="%%UI_NOTES%%" hidden><button class="close-ui" data-close>%%UI_CLOSE%% ×</button><h2 id="notesTitle">Notes</h2><p id="noteText"></p></section>
+<section class="overlay" id="overview" role="dialog" aria-modal="true" aria-label="%%UI_OVERVIEW%%" hidden><button class="close-ui" data-close>%%UI_CLOSE%% ×</button><h2>%%UI_OVERVIEW%%</h2><div class="overview-grid" id="overviewGrid"></div></section>
+<script>
+%%ENGINE_JS%%
+</script>
+</body>
+</html>

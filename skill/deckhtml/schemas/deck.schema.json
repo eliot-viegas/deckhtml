@@ -1,0 +1,1188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deckhtml.local/schemas/deck.schema.json",
+  "title": "DeckHTML DeckSpec",
+  "description": "Structure of a DeckHTML presentation. Semantic rules (cardinalities, references, evidence) are enforced by `python -m deckhtml check`.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "meta",
+    "slides"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\."
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "title",
+        "language"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "not": {
+            "pattern": "<\\s*[A-Za-z/!?]"
+          }
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+        },
+        "subtitle": {
+          "type": "string",
+          "not": {
+            "pattern": "<\\s*[A-Za-z/!?]"
+          }
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "not": {
+              "pattern": "<\\s*[A-Za-z/!?]"
+            }
+          }
+        },
+        "audience": {
+          "type": "string",
+          "not": {
+            "pattern": "<\\s*[A-Za-z/!?]"
+          }
+        },
+        "durationMinutes": {
+          "type": "number",
+          "minimum": 1
+        },
+        "context": {
+          "type": "string",
+          "not": {
+            "pattern": "<\\s*[A-Za-z/!?]"
+          }
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "properties": {
+        "colors": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "style": {
+          "enum": [
+            "consulting",
+            "academic",
+            "technical",
+            "product",
+            "finance",
+            "editorial"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "light",
+            "dark"
+          ]
+        },
+        "font": {
+          "enum": [
+            "sans",
+            "serif"
+          ]
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "properties": {
+        "referencesSlide": {
+          "type": "boolean"
+        },
+        "tracker": {
+          "type": "boolean"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "not": {
+              "pattern": "<\\s*[A-Za-z/!?]"
+            }
+          },
+          "kind": {
+            "enum": [
+              "article",
+              "book",
+              "dataset",
+              "file",
+              "illustrative",
+              "interview",
+              "law",
+              "other",
+              "report",
+              "user",
+              "web"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "year": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "publisher": {
+            "type": "string",
+            "not": {
+              "pattern": "<\\s*[A-Za-z/!?]"
+            }
+          },
+          "page": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/slide"
+      }
+    }
+  },
+  "$defs": {
+    "slide": {
+      "type": "object",
+      "required": [
+        "id",
+        "layout",
+        "notes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,40}$"
+        },
+        "layout": {
+          "enum": [
+            "closing",
+            "content",
+            "cover",
+            "references",
+            "section",
+            "statement"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "not": {
+            "pattern": "<\\s*[A-Za-z/!?]"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "type": "string",
+          "not": {
+            "pattern": "<\\s*[A-Za-z/!?]"
+          }
+        },
+        "kicker": {
+          "type": "string",
+          "not": {
+            "pattern": "<\\s*[A-Za-z/!?]"
+          }
+        },
+        "subtitle": {
+          "type": "string",
+          "not": {
+            "pattern": "<\\s*[A-Za-z/!?]"
+          }
+        },
+        "lead": {
+          "type": "string",
+          "not": {
+            "pattern": "<\\s*[A-Za-z/!?]"
+          }
+        },
+        "tone": {
+          "enum": [
+            "light",
+            "dark",
+            "accent"
+          ]
+        },
+        "variant": {
+          "enum": [
+            "split",
+            "hero",
+            "editorial",
+            "center"
+          ]
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dataStatus": {
+          "enum": [
+            "conceptual",
+            "estimated",
+            "forecast",
+            "illustrative",
+            "observed",
+            "reported",
+            "unknown"
+          ]
+        },
+        "columns": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d+(\\.\\d+)?(/\\d+(\\.\\d+)?)+$"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          ]
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "arrange": {
+          "enum": [
+            "row",
+            "column"
+          ]
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "visual": {
+          "$ref": "#/$defs/block"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "not": {
+              "pattern": "<\\s*[A-Za-z/!?]"
+            }
+          }
+        },
+        "authorsLabel": {
+          "type": "string",
+          "not": {
+            "pattern": "<\\s*[A-Za-z/!?]"
+          }
+        },
+        "footnote": {
+          "type": "string",
+          "not": {
+            "pattern": "<\\s*[A-Za-z/!?]"
+          }
+        },
+        "context": {
+          "type": "string",
+          "not": {
+            "pattern": "<\\s*[A-Za-z/!?]"
+          }
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "component"
+      ],
+      "properties": {
+        "component": {
+          "enum": [
+            "bars",
+            "cards",
+            "compare",
+            "concept",
+            "confusion",
+            "crossval",
+            "device",
+            "erd",
+            "flow",
+            "funnel",
+            "gantt",
+            "image",
+            "insight",
+            "kpis",
+            "line",
+            "matrix2x2",
+            "points",
+            "quote",
+            "recommendations",
+            "stepper",
+            "svg",
+            "table",
+            "text",
+            "timeline",
+            "waffle",
+            "waterfall",
+            "group"
+          ]
+        },
+        "variant": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object"
+        },
+        "card": {
+          "enum": [
+            "accent",
+            "card",
+            "dark",
+            "flat",
+            "ghost",
+            "none",
+            "top"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "not": {
+            "pattern": "<\\s*[A-Za-z/!?]"
+          }
+        },
+        "meta": {
+          "type": "string",
+          "not": {
+            "pattern": "<\\s*[A-Za-z/!?]"
+          }
+        },
+        "direction": {
+          "enum": [
+            "row",
+            "column"
+          ]
+        },
+        "weights": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "bars"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "horizontal",
+                  "vertical",
+                  "diverging"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_bars"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "compare"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "grouped",
+                  "scorecard"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_compare"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "line"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "line",
+                  "area"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_line"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "waterfall"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "vertical"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_waterfall"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "funnel"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "bars",
+                  "steps"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_funnel"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "waffle"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "scatter",
+                  "ordered"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_waffle"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "confusion"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "single",
+                  "side-by-side"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_confusion"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "crossval"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "matrix",
+                  "pipeline"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_crossval"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "flow"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "system",
+                  "process",
+                  "swimlane"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_flow"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "erd"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "overview",
+                  "zoom"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_erd"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "timeline"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_timeline"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "matrix2x2"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "quadrants"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_matrix2x2"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "concept"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "hub",
+                  "cycle",
+                  "layers"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_concept"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "gantt"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "bars"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_gantt"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "stepper"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "line"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_stepper"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "kpis"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "strip",
+                  "dominant",
+                  "compact"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_kpis"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "insight"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "stack"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_insight"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "cards"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "top",
+                  "plain",
+                  "flat",
+                  "dark-last",
+                  "dark-first"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_cards"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "points"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "list",
+                  "dense"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_points"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "text"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "paragraphs",
+                  "bullets"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_text"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "quote"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "large"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_quote"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "table"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "comparative",
+                  "compact"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_table"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "recommendations"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "cards",
+                  "list",
+                  "roadmap"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_recommendations"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "device"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "phone",
+                  "browser"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_device"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "image"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "cover",
+                  "contain"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_image"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "component": {
+                "const": "svg"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "contain"
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/data_svg"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "data_bars": {
+      "type": "object",
+      "required": [
+        "labels",
+        "values"
+      ],
+      "description": "Barres à base zéro avec étiquettes directes. `highlight` met en accent la ou les barres qui portent le message."
+    },
+    "data_compare": {
+      "type": "object",
+      "required": [
+        "metrics",
+        "models"
+      ],
+      "description": "Compare des modèles/options sur des métriques. Chaque métrique déclare `better` (higher|lower) : le meilleur est calculé, jamais supposé. `grouped` exige une unité commune."
+    },
+    "data_line": {
+      "type": "object",
+      "required": [
+        "x",
+        "series"
+      ],
+      "description": "Séries temporelles avec réalisé/prévision (pointillés), cible horizontale et étiquettes directes. Les valeurs manquantes (null) créent une coupure visible, jamais une interpolation."
+    },
+    "data_waterfall": {
+      "type": "object",
+      "required": [
+        "start",
+        "steps"
+      ],
+      "description": "Pont de variance : valeur de départ, variations signées, total calculé (vérifié si fourni)."
+    },
+    "data_funnel": {
+      "type": "object",
+      "required": [
+        "stages"
+      ],
+      "description": "Étapes successives avec taux de passage calculés. `steps` = bandeau de grands nombres reliés par des flèches (idéal pour une chaîne d'impact illustrative, `approx` ajoute ≈)."
+    },
+    "data_waffle": {
+      "type": "object",
+      "required": [
+        "total",
+        "categories"
+      ],
+      "description": "Population en points. Allocation entière exacte par plus forts restes ; si un point représente un nombre non entier d'individus, la légende l'annonce (≈). Idéal en motif d'ouverture/clôture : même population, autre état."
+    },
+    "data_confusion": {
+      "type": "object",
+      "required": [],
+      "description": "Matrice 2×2 avec orientation explicite (rows-predicted par défaut) et métriques recalculées (exactitude, précision, rappel, spécificité, F1). Aucune AUC n'est dérivable d'une matrice."
+    },
+    "data_crossval": {
+      "type": "object",
+      "required": [
+        "k"
+      ],
+      "description": "k-fold standard : à chaque itération un seul pli de test, k−1 plis d'entraînement. Pas de représentation de validation imbriquée (utiliser `flow`)."
+    },
+    "data_flow": {
+      "type": "object",
+      "required": [
+        "nodes"
+      ],
+      "description": "Nœuds placés sur une grille logique (col/row facultatifs, sinon disposition en couches), arêtes orthogonales routées pour éviter les nœuds, ports répartis, groupes/frontières. Types : actor, system, core, external, store, task, decision, start, end. Un simple organigramme n'est pas du BPMN."
+    },
+    "data_erd": {
+      "type": "object",
+      "required": [
+        "entities"
+      ],
+      "description": "Entités avec champs PK/FK, relations ancrées sur les champs, notation crow's foot uniquement si la cardinalité est fournie (sinon trait simple et mention « non précisée »)."
+    },
+    "data_timeline": {
+      "type": "object",
+      "required": [
+        "events"
+      ],
+      "description": "Frise qualitative : dates, titres, explications ; un événement peut être mis en avant. Idéal pour histoire, droit, éthique, roadmap sans chiffres."
+    },
+    "data_matrix2x2": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "description": "Matrice stratégique : deux axes nommés, quatre quadrants, éléments positionnés par quadrant (qualitatif, mention affichée) ou par coordonnées 0–1 si `measured: true`."
+    },
+    "data_concept": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "description": "Concepts qualitatifs : `hub` (notion centrale + dimensions), `cycle` (étapes récurrentes), `layers` (couches/niveaux empilés). Aucun chiffre requis."
+    },
+    "data_gantt": {
+      "type": "object",
+      "required": [
+        "tasks"
+      ],
+      "description": "Plan de déploiement : tâches avec début/fin en unités entières (semaines, mois), jalons, regroupement par phase. Aucune date réelle inventée : unités relatives acceptées."
+    },
+    "data_stepper": {
+      "type": "object",
+      "required": [
+        "steps"
+      ],
+      "description": "Rappel d'un parcours en étapes numérotées avec mise en avant de certaines étapes (ex. étapes concernées par les recommandations)."
+    },
+    "data_kpis": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "description": "2–4 mesures alignées sur une ligne de base commune. `kind` distingue réalisé, objectif, prévision, estimation (étiquette visible). Les compteurs finissent exactement sur la valeur formatée."
+    },
+    "data_insight": {
+      "type": "object",
+      "required": [],
+      "description": "Grand chiffre + interprétation (souvent dans une carte sombre à côté d'une preuve). Plusieurs items séparés par un filet."
+    },
+    "data_cards": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "description": "Groupes réels d'information (question/méthode/valeur, groupes de variables, options). Pas une grille par défaut : à utiliser quand le contenu est réellement parallèle. Liste, compteur et pied (KPI) facultatifs."
+    },
+    "data_points": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "description": "Liste éditoriale numérotée (01, 02…) avec titre fort et explication ; alternative sobre aux cartes."
+    },
+    "data_text": {
+      "type": "object",
+      "required": [],
+      "description": "Paragraphe court ou puces. À réserver aux synthèses : une slide analytique doit montrer une preuve visuelle."
+    },
+    "data_quote": {
+      "type": "object",
+      "required": [
+        "text",
+        "author"
+      ],
+      "description": "Citation exacte avec auteur ; la slide doit référencer une source (sourceIds). Jamais de citation inventée."
+    },
+    "data_table": {
+      "type": "object",
+      "required": [
+        "columns",
+        "rows"
+      ],
+      "description": "Tableau à en-tête contrasté, colonnes typées (num, delta, strong, muted, mono), unités par colonne, lignes mises en avant/total, numérotation en pastilles. Au-delà de la limite : scinder avec `continued`."
+    },
+    "data_recommendations": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "description": "Actions avec justification, priorité, indicateur de suivi, responsable/échéance si connus. Aucun impact chiffré inventé : `impact` est un texte qualitatif sauf donnée sourcée."
+    },
+    "data_device": {
+      "type": "object",
+      "required": [
+        "screen"
+      ],
+      "description": "Maquette téléphone ou navigateur composée de primitives (card, field, row, button, chips, meter, big, kpis, text). Toujours légendée « maquette illustrative » : jamais présentée comme une capture réelle."
+    },
+    "data_image": {
+      "type": "object",
+      "required": [
+        "src",
+        "alt",
+        "credit"
+      ],
+      "description": "Image raster intégrée (data URI png/jpeg/webp/gif ≤ 3 Mo ; le CLI convertit `file:chemin` relatif au brief). Texte alternatif et crédit obligatoires. SVG externe interdit : utiliser `svg`."
+    },
+    "data_svg": {
+      "type": "object",
+      "required": [
+        "svg",
+        "alt"
+      ],
+      "description": "Liberté créative : SVG fourni par le modèle, assaini (liste blanche de balises/attributs, pas de script, d'événement, de foreignObject ni d'URL externe), ids préfixés, dimensionné par la zone. Utiliser var(--accent), var(--text)… pour rester dans la palette ; classes de mouvement m-* autorisées."
+    }
+  }
+}

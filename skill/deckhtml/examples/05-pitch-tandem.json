@@ -1,0 +1,497 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "title": "Tandem — carpools that follow your shift",
+    "language": "en",
+    "subtitle": "Pre-seed pitch · fictional product concept",
+    "authors": [
+      "Tandem founding team (fictional)"
+    ],
+    "context": "Concept stage · no customers yet"
+  },
+  "theme": {
+    "style": "product",
+    "colors": "indigo and mint"
+  },
+  "sources": [
+    {
+      "id": "concept",
+      "kind": "illustrative",
+      "label": "Fictional product concept and pricing hypothesis prepared for this pitch"
+    }
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "layout": "cover",
+      "kicker": "Pre-seed · concept stage",
+      "title": "Carpools that follow **your shift**, not office hours",
+      "lead": "Tandem matches shift workers who finish at the same time on the same road.",
+      "authorsLabel": "Founding team",
+      "authors": [
+        "A. Costa",
+        "B. Mensah"
+      ],
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "concept"
+      ],
+      "visual": {
+        "component": "device",
+        "variant": "phone",
+        "card": "none",
+        "data": {
+          "caption": "Illustrative mock-up · not a live product",
+          "screen": {
+            "title": "Tonight",
+            "meta": "Shift ends 21:40",
+            "items": [
+              {
+                "type": "card",
+                "kicker": "Match found",
+                "title": "Sam · 3 seats",
+                "badge": "21:50"
+              },
+              {
+                "type": "row",
+                "label": "Detour for Sam",
+                "value": "6 min"
+              },
+              {
+                "type": "row",
+                "label": "Your share",
+                "value": "€2.40",
+                "tone": "accent"
+              },
+              {
+                "type": "chips",
+                "items": [
+                  "Same site",
+                  "Same road",
+                  "Verified"
+                ],
+                "active": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "type": "button",
+                "label": "Join ride"
+              }
+            ]
+          }
+        }
+      },
+      "notes": "Tandem is a fictional concept. The phone shows the core moment: a match for the end of tonight's shift, with the detour and the cost share."
+    },
+    {
+      "id": "problem",
+      "layout": "statement",
+      "section": "Problem",
+      "title": "Commuting apps are built for **9-to-5**. Shift workers finish when the buses have stopped.",
+      "dataStatus": "conceptual",
+      "blocks": [
+        {
+          "component": "cards",
+          "variant": "top",
+          "data": {
+            "items": [
+              {
+                "eyebrow": "Who",
+                "title": "Shift workers far from transit",
+                "text": "Hospitals, warehouses and factories outside city centres, with night or rotating shifts."
+              },
+              {
+                "eyebrow": "Pain we expect",
+                "title": "Late finishes, no bus, one car",
+                "text": "Generic carpool apps match by home and office hours, not by shift rota."
+              },
+              {
+                "eyebrow": "What we must validate",
+                "title": "Will colleagues ride together?",
+                "text": "20 interviews per pilot site before writing any matching code beyond the prototype."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Everything on this slide is a hypothesis to validate, not a market fact. We deliberately show no market-size figure because we have no source we trust yet.",
+      "kicker": "Our hypothesis"
+    },
+    {
+      "id": "how",
+      "layout": "content",
+      "section": "Product",
+      "title": "From rota to ride in **four steps**",
+      "dataStatus": "conceptual",
+      "blocks": [
+        {
+          "component": "flow",
+          "variant": "process",
+          "data": {
+            "nodes": [
+              {
+                "id": "r",
+                "label": "Import shift rota",
+                "sub": "file or manual",
+                "col": 0,
+                "row": 0,
+                "badge": 1
+              },
+              {
+                "id": "m",
+                "label": "Match by end time and road",
+                "col": 1,
+                "row": 0,
+                "badge": 2
+              },
+              {
+                "id": "ok",
+                "label": "Both accept?",
+                "kind": "decision",
+                "col": 2,
+                "row": 0
+              },
+              {
+                "id": "ride",
+                "label": "Ride and check-in",
+                "col": 3,
+                "row": 0,
+                "badge": 3
+              },
+              {
+                "id": "pay",
+                "label": "Split the cost",
+                "sub": "in-app",
+                "col": 4,
+                "row": 0,
+                "badge": 4
+              }
+            ],
+            "edges": [
+              {
+                "from": "r",
+                "to": "m"
+              },
+              {
+                "from": "m",
+                "to": "ok"
+              },
+              {
+                "from": "ok",
+                "to": "ride",
+                "label": "yes"
+              },
+              {
+                "from": "ride",
+                "to": "pay",
+                "emphasis": true
+              }
+            ]
+          }
+        },
+        {
+          "component": "cards",
+          "variant": "plain",
+          "data": {
+            "items": [
+              {
+                "number": "1",
+                "title": "Shift-aware",
+                "text": "Matching starts from the rota, so night and weekend shifts are first-class."
+              },
+              {
+                "number": "2",
+                "title": "Colleagues only",
+                "text": "Riders share a workplace, which we expect to build trust faster than open carpooling."
+              },
+              {
+                "number": "3",
+                "title": "Fair split",
+                "text": "Fuel costs are split automatically; nobody handles cash at 22:00."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "The key difference is step 2: we match on the end of the shift, not on a fixed commute time. If either person declines, Tandem proposes the next best match.",
+      "arrange": "column",
+      "rows": [
+        1,
+        0.8
+      ]
+    },
+    {
+      "id": "employer",
+      "layout": "content",
+      "section": "Product",
+      "title": "Employers see **seats, not people**",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "concept"
+      ],
+      "columns": [
+        1.55,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "device",
+          "variant": "browser",
+          "data": {
+            "caption": "Illustrative dashboard · fictional site and numbers",
+            "screen": {
+              "url": "tandem.example/site",
+              "title": "North Depot · week 12",
+              "meta": "aggregated, no names",
+              "items": [
+                {
+                  "type": "kpis",
+                  "items": [
+                    {
+                      "label": "Rides shared",
+                      "value": "124"
+                    },
+                    {
+                      "label": "Seats offered",
+                      "value": "310"
+                    },
+                    {
+                      "label": "Late-shift coverage",
+                      "value": "62 %"
+                    }
+                  ]
+                },
+                {
+                  "type": "meter",
+                  "label": "Night shift coverage",
+                  "value": 62
+                },
+                {
+                  "type": "row",
+                  "label": "Busiest end time",
+                  "value": "22:00"
+                },
+                {
+                  "type": "text",
+                  "text": "Trips stay private: only aggregated counts are shown."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "component": "points",
+          "data": {
+            "items": [
+              {
+                "title": "Privacy by design",
+                "text": "Aggregated counts only; no route or name leaves the app."
+              },
+              {
+                "title": "A reason to pay",
+                "text": "Late-shift coverage becomes a visible benefit."
+              },
+              {
+                "title": "No new hardware",
+                "text": "Works from the rota file sites already export."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "The dashboard numbers are invented for the mock-up and labelled as such on screen and in the footer."
+    },
+    {
+      "id": "model",
+      "layout": "content",
+      "section": "Model",
+      "title": "A per-seat model: **€3.50** per active rider per month",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "concept"
+      ],
+      "columns": [
+        1.6,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "bars",
+          "variant": "horizontal",
+          "card": "card",
+          "title": "Monthly revenue by scenario",
+          "meta": "€3.50 × active riders",
+          "data": {
+            "labels": [
+              "500 riders",
+              "2,000 riders",
+              "5,000 riders"
+            ],
+            "values": [
+              1750,
+              7000,
+              17500
+            ],
+            "prefix": "€",
+            "unit": "",
+            "highlight": 2
+          }
+        },
+        {
+          "component": "insight",
+          "card": "dark",
+          "data": {
+            "items": [
+              {
+                "display": "€3.50",
+                "label": "per active rider, paid by the employer",
+                "text": "Riders only split fuel costs between themselves. Price is a hypothesis to test in pilots."
+              },
+              {
+                "label": "Scenarios, not forecasts",
+                "text": "500, 2,000 and 5,000 riders are illustrative sizes. No customer has signed."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Each bar is exactly price times riders: 3.50 × 500 = 1,750; × 2,000 = 7,000; × 5,000 = 17,500 euros per month. No customer has signed; these are scenarios."
+    },
+    {
+      "id": "plan",
+      "layout": "content",
+      "section": "Plan",
+      "title": "Twelve months to **prove one site**, then a second",
+      "dataStatus": "forecast",
+      "sourceIds": [
+        "concept"
+      ],
+      "blocks": [
+        {
+          "component": "gantt",
+          "data": {
+            "unit": "M",
+            "periods": 12,
+            "tasks": [
+              {
+                "label": "Interviews and prototype",
+                "start": 0,
+                "end": 2,
+                "group": "Discover"
+              },
+              {
+                "label": "Pilot site 1",
+                "start": 2,
+                "end": 6,
+                "group": "Pilot",
+                "emphasis": true
+              },
+              {
+                "label": "Measure rides and retention",
+                "start": 5,
+                "end": 7,
+                "group": "Measure"
+              },
+              {
+                "label": "Pilot site 2",
+                "start": 7,
+                "end": 11,
+                "group": "Pilot"
+              },
+              {
+                "label": "Go / no-go",
+                "start": 11,
+                "milestone": true
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "A deliberately small plan: one site, measured honestly, before a second. The go/no-go at month 12 depends on whether colleagues actually ride together."
+    },
+    {
+      "id": "ask",
+      "layout": "statement",
+      "section": "Ask",
+      "title": "We are not asking for money today: we are asking for **a fair test**",
+      "dataStatus": "conceptual",
+      "blocks": [
+        {
+          "component": "cards",
+          "variant": "dark-first",
+          "data": {
+            "items": [
+              {
+                "number": "2",
+                "title": "pilot sites",
+                "text": "Employers with night or rotating shifts and at least 200 staff on site."
+              },
+              {
+                "number": "20",
+                "title": "interviews per site",
+                "text": "Shift workers who drive or need a lift, recruited with the site's agreement."
+              },
+              {
+                "number": "1",
+                "title": "insurance partner",
+                "text": "To confirm how shared rides are covered before the pilot starts."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "We are not asking for money on this slide: we are asking for the conditions of a fair test.",
+      "kicker": "The ask"
+    },
+    {
+      "id": "end",
+      "layout": "closing",
+      "kicker": "Thank you",
+      "title": "Ride **together**?",
+      "lead": "Two pilot sites, twenty interviews each, one insurer.",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "concept"
+      ],
+      "visual": {
+        "component": "device",
+        "variant": "phone",
+        "card": "none",
+        "data": {
+          "caption": "Illustrative mock-up · not a live product",
+          "screen": {
+            "title": "Ride complete",
+            "meta": "22:14",
+            "items": [
+              {
+                "type": "card",
+                "kicker": "With Sam",
+                "title": "Home in 24 min",
+                "badge": "✓"
+              },
+              {
+                "type": "row",
+                "label": "Your share",
+                "value": "€2.40",
+                "tone": "accent"
+              },
+              {
+                "type": "row",
+                "label": "Next shift match",
+                "value": "Thu 21:40"
+              },
+              {
+                "type": "button",
+                "label": "Rate the ride",
+                "tone": "positive"
+              }
+            ]
+          }
+        }
+      },
+      "notes": "Back to the opening phone, after the ride. Invite questions."
+    }
+  ]
+}

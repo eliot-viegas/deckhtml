@@ -1,0 +1,575 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "title": "Revue budgétaire 2026 — Les Nuits du Port",
+    "language": "fr",
+    "subtitle": "Conseil d'administration · festival fictif",
+    "authors": [
+      "Direction administrative et financière"
+    ],
+    "context": "Exercice 2026 · chiffres fictifs"
+  },
+  "theme": {
+    "style": "finance",
+    "colors": "bordeaux et sable"
+  },
+  "sources": [
+    {
+      "id": "compta",
+      "kind": "illustrative",
+      "label": "Comptabilité analytique fictive du festival, clôture 2026"
+    },
+    {
+      "id": "simu",
+      "kind": "illustrative",
+      "label": "Simulations de la direction financière (hypothèses en notes)"
+    }
+  ],
+  "slides": [
+    {
+      "id": "cover",
+      "layout": "cover",
+      "kicker": "Conseil d'administration · décision attendue",
+      "title": "2026 se clôt en **déficit** : choisir le levier pour 2027",
+      "lead": "Recettes inférieures au budget, charges tenues. Trois options sont soumises au vote.",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "compta"
+      ],
+      "visual": {
+        "component": "insight",
+        "card": "dark",
+        "data": {
+          "items": [
+            {
+              "value": -0.11,
+              "decimals": 2,
+              "unit": "M€",
+              "label": "résultat 2026",
+              "text": "contre +0,05 M€ au budget voté"
+            },
+            {
+              "value": -0.16,
+              "decimals": 2,
+              "unit": "M€",
+              "label": "écart au budget",
+              "text": "dont −0,17 M€ sur la billetterie"
+            }
+          ]
+        }
+      },
+      "notes": "Message d'entrée : le déficit vient des recettes, pas des charges. La décision attendue porte sur le levier 2027. Tous les chiffres sont fictifs."
+    },
+    {
+      "id": "synthese",
+      "layout": "content",
+      "section": "Synthèse",
+      "title": "Les recettes manquent de **0,16 M€**, les charges sont au budget",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "compta"
+      ],
+      "arrange": "column",
+      "rows": [
+        0.85,
+        1.25
+      ],
+      "blocks": [
+        {
+          "component": "kpis",
+          "variant": "dominant",
+          "data": {
+            "items": [
+              {
+                "value": 1.84,
+                "decimals": 2,
+                "unit": "M€",
+                "label": "recettes réalisées · budget **2,00 M€**",
+                "tone": "negative"
+              },
+              {
+                "value": 1.95,
+                "decimals": 2,
+                "unit": "M€",
+                "label": "charges · budget **1,95 M€**"
+              },
+              {
+                "value": 41200,
+                "label": "festivaliers · objectif **45 000**"
+              }
+            ]
+          }
+        },
+        {
+          "component": "points",
+          "variant": "dense",
+          "data": {
+            "items": [
+              {
+                "title": "Billetterie : −0,17 M€",
+                "text": "1,03 M€ encaissés pour 1,20 M€ budgétés (−14,2 %)."
+              },
+              {
+                "title": "Mécénat : +0,03 M€",
+                "text": "Seule ligne de recettes au-dessus du budget."
+              },
+              {
+                "title": "Charges : 0,00 M€",
+                "text": "Surcoût technique (+0,02) compensé par la communication (−0,02)."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Recettes : 2,00 − 1,84 = 0,16 M€ d'écart. Charges : 1,95 au budget comme au réalisé. Fréquentation : 41 200 contre 45 000, soit −8,4 %."
+    },
+    {
+      "id": "billetterie",
+      "layout": "content",
+      "section": "Recettes",
+      "title": "L'écart de billetterie se creuse **dès mars** et ne se rattrape pas",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "compta"
+      ],
+      "columns": [
+        2,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "line",
+          "card": "card",
+          "title": "Billetterie cumulée, M€",
+          "meta": "janvier → juillet 2026",
+          "data": {
+            "x": [
+              "Janv.",
+              "Févr.",
+              "Mars",
+              "Avr.",
+              "Mai",
+              "Juin",
+              "Juil."
+            ],
+            "unit": "M€",
+            "decimals": 2,
+            "labels": "last",
+            "series": [
+              {
+                "name": "Réalisé",
+                "values": [
+                  0.11,
+                  0.21,
+                  0.33,
+                  0.48,
+                  0.66,
+                  0.86,
+                  1.03
+                ]
+              },
+              {
+                "name": "Budget",
+                "values": [
+                  0.1,
+                  0.22,
+                  0.38,
+                  0.56,
+                  0.78,
+                  1.0,
+                  1.2
+                ],
+                "kind": "forecast",
+                "color": "s2"
+              }
+            ]
+          }
+        },
+        {
+          "component": "insight",
+          "card": "dark",
+          "data": {
+            "items": [
+              {
+                "value": -14.2,
+                "decimals": 1,
+                "unit": "%",
+                "label": "billetterie vs budget",
+                "text": "1,03 M€ contre 1,20 M€ à fin juillet."
+              },
+              {
+                "value": -0.05,
+                "decimals": 2,
+                "unit": "M€",
+                "label": "écart déjà constaté fin mars",
+                "text": "0,33 contre 0,38 : un signal d'alerte disponible quatre mois avant le festival."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Le budget est tracé en pointillés. Écart fin mars : 0,33 − 0,38 = −0,05 M€. Écart final : (1,03 − 1,20) / 1,20 = −14,2 %. Les causes de cet écart ne sont pas établies par ces données."
+    },
+    {
+      "id": "detail",
+      "layout": "content",
+      "section": "Recettes",
+      "title": "Seul le mécénat dépasse le budget",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "compta"
+      ],
+      "blocks": [
+        {
+          "component": "table",
+          "variant": "comparative",
+          "data": {
+            "columns": [
+              {
+                "label": "Recette",
+                "style": "strong"
+              },
+              {
+                "label": "Budget 2026",
+                "unit": "M€",
+                "decimals": 2
+              },
+              {
+                "label": "Réalisé 2026",
+                "unit": "M€",
+                "decimals": 2
+              },
+              {
+                "label": "Écart",
+                "unit": "M€",
+                "decimals": 2,
+                "style": "delta"
+              },
+              {
+                "label": "Commentaire",
+                "style": "muted"
+              }
+            ],
+            "rows": [
+              [
+                "Billetterie",
+                1.2,
+                1.03,
+                -0.17,
+                "−3 800 festivaliers vs objectif"
+              ],
+              [
+                "Subventions",
+                0.45,
+                0.45,
+                0.0,
+                "Conventions pluriannuelles"
+              ],
+              [
+                "Mécénat",
+                0.2,
+                0.23,
+                0.03,
+                "Un mécène supplémentaire"
+              ],
+              [
+                "Bar et restauration",
+                0.15,
+                0.13,
+                -0.02,
+                "Suit la fréquentation"
+              ],
+              {
+                "cells": [
+                  "Total recettes",
+                  2.0,
+                  1.84,
+                  -0.16,
+                  ""
+                ],
+                "total": true
+              }
+            ]
+          }
+        },
+        {
+          "component": "bars",
+          "variant": "diverging",
+          "card": "card",
+          "title": "Écart au budget, M€",
+          "data": {
+            "labels": [
+              "Billetterie",
+              "Subventions",
+              "Mécénat",
+              "Bar et restauration"
+            ],
+            "values": [
+              -0.17,
+              0.0,
+              0.03,
+              -0.02
+            ],
+            "decimals": 2,
+            "colorBySign": "semantic"
+          }
+        }
+      ],
+      "notes": "Contrôle : 1,20 + 0,45 + 0,20 + 0,15 = 2,00 ; 1,03 + 0,45 + 0,23 + 0,13 = 1,84. 45 000 − 41 200 = 3 800 festivaliers.",
+      "columns": [
+        1.75,
+        1
+      ]
+    },
+    {
+      "id": "pont",
+      "layout": "content",
+      "section": "Résultat",
+      "title": "Du budget au réalisé : la billetterie explique **tout le déficit**",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "compta"
+      ],
+      "columns": [
+        2,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "waterfall",
+          "card": "card",
+          "title": "Pont de résultat 2026, M€",
+          "data": {
+            "unit": "M€",
+            "decimals": 2,
+            "start": {
+              "label": "Résultat budgété",
+              "value": 0.05
+            },
+            "steps": [
+              {
+                "label": "Billetterie",
+                "value": -0.17
+              },
+              {
+                "label": "Mécénat",
+                "value": 0.03
+              },
+              {
+                "label": "Bar",
+                "value": -0.02
+              },
+              {
+                "label": "Technique",
+                "value": -0.02
+              },
+              {
+                "label": "Communication",
+                "value": 0.02
+              }
+            ],
+            "end": {
+              "label": "Résultat réalisé",
+              "value": -0.11
+            }
+          }
+        },
+        {
+          "component": "points",
+          "data": {
+            "items": [
+              {
+                "title": "−0,17 M€",
+                "text": "Billetterie : à elle seule, plus que l'écart total."
+              },
+              {
+                "title": "+0,03 M€",
+                "text": "Mécénat : compense à peine le bar."
+              },
+              {
+                "title": "0,00 M€",
+                "text": "Charges : les dépassements s'annulent."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "0,05 − 0,17 + 0,03 − 0,02 − 0,02 + 0,02 = −0,11 M€. Le compilateur vérifie que le total calculé égale le résultat déclaré."
+    },
+    {
+      "id": "causes",
+      "layout": "statement",
+      "section": "Résultat",
+      "kicker": "Ce que nous ne savons pas",
+      "title": "Les données comptables ne disent pas **pourquoi** 3 800 festivaliers manquent",
+      "subtitle": "Programmation, météo, prix, concurrence d'autres événements : aucune de ces causes n'est démontrée. Une enquête auprès des acheteurs 2025 non revenus est proposée avant de trancher.",
+      "dataStatus": "unknown",
+      "notes": "Point d'honnêteté : ne pas attribuer l'écart à une cause sans donnée. L'enquête coûterait peu et éclairerait le choix des options."
+    },
+    {
+      "id": "options",
+      "layout": "content",
+      "section": "Options",
+      "title": "Trois leviers pour 2027, **estimés** à fréquentation constante",
+      "dataStatus": "estimated",
+      "sourceIds": [
+        "simu"
+      ],
+      "columns": [
+        1.7,
+        1
+      ],
+      "blocks": [
+        {
+          "component": "compare",
+          "variant": "scorecard",
+          "data": {
+            "decimals": 2,
+            "metrics": [
+              {
+                "name": "Effet résultat",
+                "unit": "M€",
+                "better": "higher"
+              },
+              {
+                "name": "Billets requis",
+                "unit": "",
+                "better": "lower",
+                "decimals": 0
+              },
+              {
+                "name": "Investissement",
+                "unit": "k€",
+                "better": "lower",
+                "decimals": 0
+              }
+            ],
+            "models": [
+              {
+                "name": "A · Prix +8 %",
+                "values": [
+                  0.08,
+                  41200,
+                  0
+                ]
+              },
+              {
+                "name": "B · Deux scènes au lieu de trois",
+                "values": [
+                  0.12,
+                  38000,
+                  0
+                ],
+                "selected": true
+              },
+              {
+                "name": "C · Soirée supplémentaire",
+                "values": [
+                  0.04,
+                  47000,
+                  60
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "component": "insight",
+          "card": "dark",
+          "data": {
+            "items": [
+              {
+                "value": 0.12,
+                "decimals": 2,
+                "unit": "M€",
+                "signed": true,
+                "label": "option B : la seule qui couvre le déficit",
+                "text": "Hypothèse : économie de 0,12 M€ de charges techniques et artistiques, recettes inchangées."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Hypothèses de simulation : A = prix moyen +8 % appliqué à 1,03 M€ de billetterie, ≈ +0,08 M€ ; B = économie de charges de 0,12 M€ ; C = recettes nettes estimées +0,04 M€ pour 60 k€ d'investissement. Ce sont des estimations, pas des résultats."
+    },
+    {
+      "id": "decision",
+      "layout": "content",
+      "section": "Décision",
+      "title": "Proposition au vote : **option B**, sous trois conditions",
+      "dataStatus": "estimated",
+      "sourceIds": [
+        "simu"
+      ],
+      "blocks": [
+        {
+          "component": "recommendations",
+          "variant": "cards",
+          "data": {
+            "items": [
+              {
+                "action": "Voter l'option B",
+                "why": "Seule option qui couvre le déficit 2026 sans hausse de prix ni investissement.",
+                "metric": "Résultat 2027 ≥ 0",
+                "owner": "Conseil",
+                "timing": "Décembre"
+              },
+              {
+                "action": "Lancer l'enquête",
+                "why": "Comprendre les 3 800 festivaliers manquants avant la programmation.",
+                "metric": "Taux de réponse",
+                "owner": "Communication",
+                "timing": "Janvier"
+              },
+              {
+                "action": "Alerte mensuelle",
+                "why": "Comparer billetterie et budget dès mars ; plan d'action si l'écart dépasse 5 %.",
+                "metric": "Écart cumulé vs budget",
+                "owner": "DAF",
+                "timing": "Mars"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": "Trois décisions distinctes : le levier, la compréhension de la fréquentation, et un dispositif d'alerte qui aurait signalé l'écart dès mars 2026."
+    },
+    {
+      "id": "fin",
+      "layout": "closing",
+      "kicker": "Merci",
+      "title": "Échanges et **vote**",
+      "lead": "Option B · enquête acheteurs · alerte mensuelle.",
+      "dataStatus": "illustrative",
+      "sourceIds": [
+        "compta"
+      ],
+      "visual": {
+        "component": "kpis",
+        "variant": "compact",
+        "card": "card",
+        "data": {
+          "items": [
+            {
+              "value": -0.11,
+              "decimals": 2,
+              "unit": "M€",
+              "label": "résultat 2026",
+              "tone": "negative"
+            },
+            {
+              "value": 0.12,
+              "decimals": 2,
+              "unit": "M€",
+              "signed": true,
+              "label": "effet estimé de B",
+              "kind": "estimate",
+              "tone": "positive"
+            }
+          ]
+        }
+      },
+      "notes": "Rappeler le chiffre d'ouverture et l'effet estimé de l'option proposée, en soulignant qu'il s'agit d'une estimation."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+dist/
+qa-reports/browsers/
+qa-reports/standalone/
+qa-reports/private/
+qa/
+.DS_Store

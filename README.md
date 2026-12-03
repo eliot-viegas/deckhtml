@@ -1,0 +1,61 @@
+# DeckHTML 3.0
+
+Des présentations HTML professionnelles, animées et autonomes à partir d'un **sujet** et de **couleurs**, avec
+n'importe quelle IA, sur n'importe quel ordinateur. *Professional, animated, offline HTML presentations from a topic
+and colours, with any AI.*
+
+## Utiliser
+Téléchargez le kit (`dist/DeckHTML-kit-3.0.0.zip`) et suivez `COMMENCER-ICI.md` (EN : `START-HERE.md`) :
+1. Joignez `SKILL.md` à votre IA (+ `deckhtml.py` si elle exécute du Python).
+2. Écrivez : `Utilise DeckHTML. Sujet : … Couleurs : …` (ajoutez `mode compact` pour une IA de chat sans outils).
+3. Ouvrez le fichier obtenu, ou collez la réponse dans `deckhtml-studio.html` (hors ligne) qui vérifie, répare et
+   télécharge la présentation.
+
+| Fichier du kit | Rôle |
+|---|---|
+| `SKILL.md` | Instructions complètes pour l'IA (règles, design, moteur, recettes, contrats des composants) |
+| `deckhtml.py` | Compilateur en un seul fichier (Python 3.9+, sans installation) pour les IA qui exécutent du code |
+| `deckhtml-studio.html` | Vérifie et répare une présentation produite par n'importe quelle IA, sans connexion |
+| `deckhtml-skill.zip` | Skill installable (Claude.ai, Claude Code et agents compatibles) |
+| `integrations/` | Instructions courtes pour GPT personnalisé, Gem, Projet Claude |
+| `TESTER-AVEC-UNE-IA.md` | Protocole pour tester une IA et remonter les résultats |
+
+## Exemples (dans `examples/html/`)
+| Fichier | Genre | Langue | Style · couleurs |
+|---|---|---|---|
+| `00-brief-minimal-banques.html` | Brief minimal des spécifications | FR | conseil · bleu nuit et blanc |
+| `01-analytics-decrochage.html` | Étude analytique (données synthétiques) | FR | conseil · bleu nuit et corail |
+| `02-process-parcel.html` | Processus informatique + base de données | EN | technique · deep teal and amber |
+| `03-soutenance-teletravail.html` | Soutenance (protocole, sans résultats) | FR | académique · ivoire et bordeaux |
+| `04-finance-festival.html` | Revue budgétaire et décision | FR | finance · bordeaux et sable |
+| `05-pitch-tandem.html` | Pitch produit (concept fictif) | EN | produit · indigo and mint |
+| `06-qualitatif-droit-oubli.html` | Sujet qualitatif (droit) | FR | éditorial · bleu ardoise et ocre |
+| `gallery.html` | Galerie : chaque composant et variante | FR | conseil · rouge, noir |
+| `gallery-stress-en-yellow.html` | Galerie de stress : anglais, palette difficile | EN | académique · jaune |
+
+Toutes les données chiffrées des exemples sont fictives ou synthétiques et signalées comme telles sur les diapositives.
+
+## Développer
+Python ≥ 3.9, aucune dépendance pour compiler. Dépendances de QA : `pip install -r requirements-dev.txt && python -m playwright install chromium firefox webkit`.
+
+```bash
+python -m deckhtml compile examples/specs/01-analytics-decrochage.json -o presentation.html
+python -m deckhtml check brief.json                     # validation du DeckSpec seule (chemins JSON)
+python -m deckhtml validate presentation.html --out qa/run   # QA navigateur : PASS/FAIL/BLOCKED/NOT RUN
+python -m deckhtml render presentation.html --out shots      # captures + planches contact
+python -m deckhtml components                           # catalogue : 26 composants, 53 variantes
+python -m deckhtml build-examples                       # recompile examples/specs/*.json + galerie
+python -m deckhtml build-skill                          # régénère SKILL.md, skill/deckhtml/, schemas/
+python -m unittest tests.test_compiler                  # tests unitaires (sans navigateur)
+python scripts/qa_all.py                                # QA complète, écrit qa-reports/QA-REPORT.md
+python scripts/package.py                               # kit, skill et sources dans dist/
+```
+
+Documentation : `docs/ARCHITECTURE.md` (contrat, compilateur, choix), `docs/COMPONENTS.md` (contrats des composants),
+`docs/VISUAL-REVIEW.md` (revue graphique et scores), `docs/BLIND-TESTS.md` (tests à l'aveugle), `docs/BASELINE-V24.md`, `CHANGELOG.md`, `LIMITS.md`,
+`BENCHMARK.md`, `qa-reports/QA-REPORT.md`.
+
+`SKILL.md` est **généré** : modifier `skill-src/SKILL.template.md` ou le code, jamais le fichier produit.
+
+## Licence
+MIT (voir `LICENSE`).
