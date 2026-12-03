@@ -13,7 +13,7 @@ Professional, animated presentations from a **topic** and **colours**, with the 
    ```
    With a chat AI without tools (Gemini, Le Chat, Copilot, free ChatGPT…), add **`compact mode`**: the answer is half
    as long and will not be cut.
-3. **Open the file.** If you got code instead of a file, or something looks wrong, open the **Studio** (https://devlexus-cmd.github.io/deckhtml/deckhtml-studio.html, or `deckhtml-studio.html` offline),
+3. **Open the file.** If you got code instead of a file, or something looks wrong, open **`deckhtml-studio.html`**,
    paste the code or drop the file, then click “Télécharger presentation.html” (download). The Studio checks every
    slide and repairs the navigation engine.
 

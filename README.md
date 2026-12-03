@@ -11,10 +11,8 @@ and colours, with any AI.*
 décompressez-le et suivez `COMMENCER-ICI.md` (EN : `START-HERE.md`). Sans compte ni installation :
 1. Joignez `SKILL.md` à votre IA (+ `deckhtml.py` si elle exécute du Python).
 2. Écrivez : `Utilise DeckHTML. Sujet : … Couleurs : …` (ajoutez `mode compact` pour une IA de chat sans outils).
-3. Ouvrez le fichier obtenu, ou collez la réponse dans le **[Studio en ligne](https://devlexus-cmd.github.io/deckhtml/deckhtml-studio.html)** (ou `deckhtml-studio.html`
-   hors ligne) qui vérifie, répare et télécharge la présentation.
-
-Site : https://devlexus-cmd.github.io/deckhtml/
+3. Ouvrez le fichier obtenu, ou collez la réponse dans `deckhtml-studio.html` (hors ligne) qui vérifie, répare et
+   télécharge la présentation.
 
 | Fichier du kit | Rôle |
 |---|---|

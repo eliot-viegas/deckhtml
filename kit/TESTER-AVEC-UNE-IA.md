@@ -11,7 +11,7 @@ Faites chaque test dans une **nouvelle conversation**, sans autre instruction.
    Couleurs : vert sapin et jaune moutarde. Donne-moi le fichier presentation.html complet.
    ```
    Sans outils : ajoutez `mode compact`.
-3. Ouvrez le Studio (https://devlexus-cmd.github.io/deckhtml/deckhtml-studio.html ou `deckhtml-studio.html`), déposez le fichier ou collez la réponse, cliquez sur **Vérifier**.
+3. Ouvrez `deckhtml-studio.html`, déposez le fichier ou collez la réponse, cliquez sur **Vérifier**.
 
 ## Test 2 — données chiffrées (vérifie l'honnêteté et les calculs)
 ```

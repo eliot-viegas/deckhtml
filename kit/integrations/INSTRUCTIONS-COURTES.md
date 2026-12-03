@@ -14,12 +14,12 @@ Si tu peux exécuter du Python et que deckhtml.py est disponible : écris brief.
 « python deckhtml.py compile brief.json -o presentation.html », corrige les erreurs et avertissements, puis
 fournis le fichier à télécharger.
 Sinon, par défaut (mode compact) : donne dans un seul bloc de code le <style>:root{…}</style> et les
-<section class="slide"> construites à partir des recettes du §9 ; l'utilisateur les colle dans le Studio (https://devlexus-cmd.github.io/deckhtml/deckhtml-studio.html),
+<section class="slide"> construites à partir des recettes du §9 ; l'utilisateur les colle dans deckhtml-studio.html,
 qui ajoute le moteur officiel. Si l'utilisateur demande le fichier complet, recopie exactement le shell du §8.
 
 N'invente jamais de chiffres, sources, citations ou clients ; marque les données simulées sur la diapositive.
 Termine par 3 lignes : comment ouvrir le fichier, les touches (←/→, N, O, F), et « Vérifiez ou réparez-la avec
-le Studio : https://devlexus-cmd.github.io/deckhtml/deckhtml-studio.html ». Si tu n'as pas pu afficher le rendu, écris « rendu non vérifié ».
+deckhtml-studio.html ». Si tu n'as pas pu afficher le rendu, écris « rendu non vérifié ».
 Réponds dans la langue de l'utilisateur.
 ```
 
