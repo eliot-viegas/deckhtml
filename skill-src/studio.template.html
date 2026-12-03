@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DeckHTML Studio — créer, vérifier et réparer une présentation</title>
+<title>DeckHTML Studio</title>
 <style>
 :root{--ink:#14161b;--muted:#5d6370;--line:#dfe1e6;--bg:#f5f5f2;--card:#fff;--accent:#e10a1e;--ok:#14804a;--warn:#a15c00;--bad:#c4122a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}
@@ -39,6 +39,10 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer
 .ask .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ask ol{margin:10px 0 0;padding-left:20px;line-height:1.55;font-size:14px}
 #prompt{min-height:96px;font:14px/1.45 system-ui,sans-serif}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ui-lang{display:inline-flex;align-items:center;gap:6px;font-size:14px}.ui-lang select{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:14px system-ui,sans-serif;background:#fff;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.pick{display:inline!important;font-weight:400!important;text-decoration:underline;cursor:pointer;margin:0!important}
+@media(max-width:700px){header{align-items:start}.hr{align-items:flex-start}}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--muted)}
 </style>
 </head>
@@ -46,49 +50,53 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer
 <header>
   <div>
     <h1>DeckHTML <b>Studio</b></h1>
-    <p>Une présentation professionnelle et animée à partir d'un sujet et de couleurs, avec l'IA que vous utilisez déjà (ChatGPT, Gemini, Claude, Mistral, Copilot…). Ce fichier contient tout : le message à envoyer à l'IA, le fichier SKILL.md à lui joindre, puis la vérification et la réparation de sa réponse. Tout se passe sur votre ordinateur, sans connexion ni compte.<br><span lang="en">Everything in one file: the message for your AI, the SKILL.md to attach, then checking and repairing its answer. Nothing leaves your computer.</span></p>
+    <p data-i18n="tagline"></p>
   </div>
-  <span class="v">DeckHTML %%VERSION%% · hors ligne</span>
+  <div class="hr">
+    <label class="ui-lang"><span class="sr" data-i18n="uiLang"></span><span aria-hidden="true">🌐</span>
+      <select id="ui-lang" data-i18n-aria="uiLang"></select></label>
+    <span class="v">DeckHTML %%VERSION%% · <span data-i18n="offline"></span></span>
+  </div>
 </header>
 <main>
   <section>
     <div class="card ask">
-      <div class="step">1 · Demander la présentation à votre IA</div>
-      <label for="q-topic">Sujet</label><input id="q-topic" placeholder="ex. l'impact des réseaux sociaux sur le sommeil des adolescents">
-      <div class="two"><div><label for="q-colors">Couleurs</label><input id="q-colors" placeholder="ex. vert sapin et jaune moutarde, ou #0B6E4F"></div>
-      <div><label for="q-lang">Langue</label><select id="q-lang"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option></select></div></div>
-      <p class="help" style="margin:8px 0 0">Couleurs d'une marque ou d'une école ? Les IA les devinent souvent mal : <a href="#" id="logo-pick">relevez-les sur son logo</a> (image PNG, JPG ou SVG, analysée sur votre ordinateur) ou <label for="q-pick" style="display:inline;font-weight:400;text-decoration:underline;cursor:pointer;margin:0">choisissez-en une</label><input type="color" id="q-pick" value="#4b43f0" style="width:28px;height:22px;padding:0;border:0;vertical-align:middle;margin-left:6px"></p>
+      <div class="step" data-i18n="s1"></div>
+      <label for="q-topic" data-i18n="topic"></label><input id="q-topic" data-i18n-ph="topicPh">
+      <div class="two"><div><label for="q-colors" data-i18n="colors"></label><input id="q-colors" data-i18n-ph="colorsPh"></div>
+      <div><label for="q-lang" data-i18n="deckLang"></label><select id="q-lang"></select></div></div>
+      <p class="help" style="margin:8px 0 0"><span data-i18n="brandA"></span> <a href="#" id="logo-pick" data-i18n="brandLink"></a> <span data-i18n="brandB"></span> <label for="q-pick" class="pick" data-i18n="brandPick"></label><input type="color" id="q-pick" value="#4b43f0" style="width:28px;height:22px;padding:0;border:0;vertical-align:middle;margin-left:6px"></p>
       <input type="file" id="logo-file" accept="image/*" hidden>
       <div id="swatches" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"></div>
-      <label for="q-more">Précisions (facultatif)</label><input id="q-more" placeholder="ex. soutenance de Master, 10 minutes, jury d'enseignants">
+      <label for="q-more" data-i18n="more"></label><input id="q-more" data-i18n-ph="morePh">
       <ol>
-        <li><button class="ghost" id="dl-skill" type="button">Télécharger SKILL.md</button> puis joignez-le à l'IA (trombone). Si l'IA refuse ce type de fichier : <a href="#" id="dl-skill-txt">SKILL.txt</a>.</li>
-        <li>Votre IA exécute du Python (ChatGPT avec analyse de données, Claude, Gemini avec exécution de code) ? Joignez aussi <a href="#" id="dl-py">deckhtml.py</a> : meilleure qualité.</li>
-        <li>Copiez ce message et envoyez-le <b>avec</b> le ou les fichiers, dans une nouvelle conversation :</li>
+        <li><button class="ghost" id="dl-skill" type="button" data-i18n="dlSkill"></button> <span data-i18n="li1"></span> <a href="#" id="dl-skill-txt">SKILL.txt</a>.</li>
+        <li><span data-i18n="li2a"></span> <a href="#" id="dl-py">deckhtml.py</a> <span data-i18n="li2b"></span></li>
+        <li data-i18n="li3"></li>
       </ol>
-      <textarea id="prompt" readonly aria-label="Message à envoyer à l'IA"></textarea>
-      <div class="row" style="margin-top:8px"><button class="primary" id="copy-prompt" type="button">Copier le message</button></div>
-      <p class="help" style="margin-top:10px">L'IA répond par un fichier ou par un bloc de code : dans les deux cas, revenez ici (étape 2).</p>
+      <textarea id="prompt" readonly data-i18n-aria="promptAria"></textarea>
+      <div class="row" style="margin-top:8px"><button class="primary" id="copy-prompt" type="button" data-i18n="copyPrompt"></button></div>
+      <p class="help" style="margin-top:10px" data-i18n="after1"></p>
     </div>
     <div class="card" style="margin-top:18px">
-      <div class="step">2 · Vérifier la réponse de l'IA</div>
-      <div id="drop" tabindex="0" role="button" aria-label="Choisir un fichier HTML">Glissez ici le fichier <b>.html</b> ou cliquez pour le choisir</div>
-      <input type="file" id="file" accept=".html,.htm,text/html" hidden>
-      <textarea id="paste" placeholder="…ou collez ici tout le code HTML donné par l'IA (même incomplet : seules les diapositives <section class=&quot;slide&quot;> sont indispensables)"></textarea>
-      <div class="row"><button class="primary" id="go">Vérifier</button><button class="ghost" id="clear">Effacer</button></div>
+      <div class="step" data-i18n="s2"></div>
+      <div id="drop" tabindex="0" role="button" data-i18n="drop" data-i18n-aria="dropAria"></div>
+      <input type="file" id="file" accept=".html,.htm,.txt,text/html,text/plain" hidden>
+      <textarea id="paste" data-i18n-ph="pastePh"></textarea>
+      <div class="row"><button class="primary" id="go" data-i18n="check"></button><button class="ghost" id="clear" data-i18n="clear"></button></div>
     </div>
     <div class="card" style="margin-top:18px">
-      <div class="step">3 · Résultat</div>
-      <p id="summary">En attente d'une présentation.</p>
+      <div class="step" data-i18n="s3"></div>
+      <p id="summary"></p>
       <ul id="notes"></ul>
       <ul class="slides" id="slides"></ul>
-      <div class="row"><button class="primary" id="dl" disabled>Télécharger presentation.html</button><button class="ghost" id="open" disabled>Ouvrir en plein écran</button><button class="ghost" id="copyfix" disabled>Copier le message de correction</button></div>
-      <p class="help" style="margin-top:14px"><b style="color:var(--bad)">✕</b> défaut à corriger · <b style="color:var(--warn)">!</b> composition à revoir (espace vide, petit texte). Le bouton « Copier le message de correction » prépare un message à coller dans la même conversation avec l'IA ; vérifiez ensuite la nouvelle version.</p>
-      <textarea id="fixmsg" hidden readonly aria-label="Message de correction pour l'IA"></textarea>
+      <div class="row"><button class="primary" id="dl" disabled data-i18n="dl"></button><button class="ghost" id="open" disabled data-i18n="open"></button><button class="ghost" id="copyfix" disabled data-i18n="copyFix"></button></div>
+      <p class="help" style="margin-top:14px"><b style="color:var(--bad)">✕</b> <span data-i18n="legendBad"></span> · <b style="color:var(--warn)">!</b> <span data-i18n="legendWarn"></span> <span data-i18n="legendFix"></span></p>
+      <textarea id="fixmsg" hidden readonly data-i18n-aria="fixAria"></textarea>
     </div>
   </section>
   <section class="sticky">
-    <div class="preview" id="pv"><div class="empty" id="empty">Aperçu de la présentation réparée</div></div>
+    <div class="preview" id="pv"><div class="empty" id="empty" data-i18n="previewEmpty"></div></div>
     <div class="nav"><span id="pos"></span><span><button class="ghost" id="prev">←</button> <button class="ghost" id="next">→</button></span></div>
   </section>
 </main>
@@ -102,61 +110,51 @@ const SKILL = %%SKILL%%;
 const COMPILER = %%COMPILER%%;
 const $ = id => document.getElementById(id);
 let built = null, frame = null, current = 0, results = [], fixText = '';
-const tr = {
-  'Out of slide': 'élément hors du cadre', 'Text outside slide': 'texte hors du cadre', 'Text outside content area': 'texte hors de la zone de contenu',
-  'Vertical clipping': 'texte coupé verticalement', 'Horizontal clipping': 'texte coupé horizontalement', 'Content overflows container': 'contenu qui déborde de son bloc',
-  'Text collision': 'textes qui se chevauchent', 'SVG label collision': 'libellés de graphique qui se chevauchent', 'Mixed text collision': 'texte qui chevauche un libellé de graphique',
-  'Text masked by opaque element': 'texte caché par un élément', 'Contrast': 'contraste insuffisant', 'Text below 14px': 'texte trop petit',
-  'SVG text below 14px': 'libellé de schéma trop petit', 'SVG label outside viewport': 'libellé hors du graphique', 'SVG text outside slide': 'libellé hors du cadre',
-  'SVG text outside content area': 'libellé hors de la zone de contenu', 'SVG label crosses a shape edge': 'libellé à cheval sur le bord d’une forme',
-  'Small SVG text': 'libellé de schéma petit', 'Small text': 'texte petit', 'Low content fill': 'zone de contenu peu remplie',
-  'Empty band': 'bande vide', 'Empty column': 'colonne vide'};
-const num = x => x.replace(/(\d+)\.(\d)/g, '$1,$2').replace(/(\d)px/g, '$1 px').replace(/(\d)%/g, '$1 %');
-const fr = s => {
-  for (const k of Object.keys(tr).sort((a, b) => b.length - a.length)) if (s.startsWith(k)) {
-    const rest = s.slice(k.length), m = /^\s*\(?([\d.]+\s*(?:px|%))?\)?\s*([^:]*):?\s*(.*)$/.exec(rest);
-    const val = m && m[1] ? ` (${num(m[1])})` : '';
-    const what = m ? m[3] : rest;
-    return tr[k] + val + (what && !/^(recompose|enlarge|widen)/.test(what) ? ' : ' + what : '');
-  }
-  return s;
+const I18N = %%I18N%%;
+let UI = 'en', deckLangTouched = false, state = { kind: 'waiting', err: '' }, notesState = [], busy = false;
+const T = (k, v = {}) => String(I18N[UI][k] ?? I18N.en[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
+const SEP = () => (UI === 'fr' ? ' : ' : ': ');
+const KEYS = Object.keys(I18N.en.d).sort((a, b) => b.length - a.length);
+const num = x => x.replace(/(\d+)\.(\d)/g, '$1' + I18N[UI].dec + '$2').replace(/(\d)px/g, '$1 px').replace(/(\d)%/g, '$1 %');
+// probe messages are English; show them in the Studio language with their value and the element concerned
+const loc = s => {
+  const k = KEYS.find(t => s.startsWith(t));
+  if (!k) return s;
+  const rest = s.slice(k.length), m = /^\s*\(?([\d.]+\s*(?:px|%))?\)?\s*([^:]*):?\s*(.*)$/.exec(rest);
+  const val = m && m[1] ? ` (${num(m[1])})` : '';
+  const what = m ? m[3] : rest;
+  return I18N[UI].d[k] + val + (what && !/^(recompose|enlarge|widen)/.test(what) ? SEP() + what : '');
 };
 // what to ask the AI for each kind of defect
-const HINTS = [
-  [/SVG text below|Small SVG text/, 'agrandis les font-size de ce SVG (au moins 18 px une fois affiché) ou donne à son viewBox la largeur réelle du bloc (voir SKILL.md §9)'],
-  [/crosses a shape edge/, 'déplace ce libellé entièrement sur la forme ou entièrement à côté'],
-  [/collision/i, 'espace ces deux textes (marge ou taille plus petite)'],
-  [/Contrast/, 'utilise une couleur de texte plus contrastée avec son fond (var(--text), var(--accentText) ou var(--inverseText))'],
-  [/outside|clipping|overflows/i, 'raccourcis ce texte ou réduis ce bloc pour qu’il tienne dans le cadre'],
-  [/Text below 14px|Small text/, 'agrandis ce texte (16 px minimum hors mentions)'],
-  [/Low content fill|Empty band|Empty column/, 'recompose la diapositive : visuel plus grand, bande de KPI, tableau, ou mise en page statement, sans ajouter de remplissage ni inventer de données']];
-const hint = s => (HINTS.find(([re]) => re.test(s)) || [, ''])[1];
-// one line per kind of defect: « libellé de schéma petit (14,9 px) : A, B, C → conseil »
+const HINTS = [[/SVG text below|Small SVG text/, 'svg'], [/crosses a shape edge/, 'edge'], [/collision/i, 'collision'], [/Contrast/, 'contrast'],
+  [/outside|clipping|overflows/i, 'outside'], [/Text below 14px|Small text/, 'small'], [/Low content fill|Empty band|Empty column/, 'layout']];
+const hint = s => { const h = HINTS.find(([re]) => re.test(s)); return h ? I18N[UI].h[h[1]] : ''; };
+// one line per kind of defect: « small diagram label (14.9 px): A, B, C → advice »
 const group = list => {
   const kinds = new Map();
   for (const x of list) {
-    const k = Object.keys(tr).sort((a, b) => b.length - a.length).find(t => x.startsWith(t)) || x;
-    const g = kinds.get(k) || { first: fr(x), what: [], hint: hint(x) };
-    const w = /:\s*(.+)$/.exec(fr(x)); if (w && g.what.length < 4) g.what.push(w[1]);
+    const k = KEYS.find(t => x.startsWith(t)) || x;
+    const g = kinds.get(k) || { first: loc(x), what: [], hint: hint(x) };
+    const w = /:\s*(.+)$/.exec(x); if (w && !/^(recompose|enlarge|widen)/.test(w[1]) && g.what.length < 4) g.what.push(w[1]);
     kinds.set(k, g);
   }
-  return [...kinds.values()].map(g => g.first.replace(/ : .*$/, '') + (g.what.length ? ' : ' + [...new Set(g.what)].join(', ') : '') + (g.hint ? ' → ' + g.hint : '')).join(' ; ');
+  return [...kinds.values()].map(g => g.first.split(SEP())[0] + (g.what.length ? SEP() + [...new Set(g.what)].join(', ') : '') + (g.hint ? ' → ' + g.hint : '')).join(' ; ');
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
 function assemble(text) {
   const notes = [];
   let t = text.trim();
-  if (!t) throw new Error('Aucun contenu.');
+  if (!t) throw new Error(T('noContent'));
   // a whole AI answer pasted as is: keep only the code blocks (```html … ```), prose around them is ignored
   const fences = [...t.matchAll(/```[a-zA-Z]*\s*\n([\s\S]*?)```/g)].map(m => m[1]);
   if (fences.length && fences.some(f => /<section/i.test(f))) t = fences.join('\n');
   else t = t.replace(/^```[a-zA-Z]*\s*$/gm, '');
-  if (/^[{\[]/.test(t)) throw new Error('Ce texte est un DeckSpec JSON : compilez-le avec « python deckhtml.py compile brief.json -o presentation.html », ou demandez à l’IA la présentation en HTML.');
+  if (/^[{\[]/.test(t)) throw new Error(T('isJson'));
   const doc = new DOMParser().parseFromString(/<html|<body|<section/i.test(t) ? t : `<body>${t}</body>`, 'text/html');
   let slides = [...doc.querySelectorAll('section.slide')];
   if (!slides.length) slides = [...doc.querySelectorAll('section')];
-  if (!slides.length) throw new Error('Aucune diapositive trouvée : le code doit contenir des éléments <section class="slide">.');
+  if (!slides.length) throw new Error(T('noSlides'));
   const declared = doc.body.getAttribute('lang') || doc.documentElement.getAttribute('lang') || '';
   const guess = (doc.body.textContent.match(/[éèàçùêâîôû]/g) || []).length > doc.body.textContent.length / 400 ? 'fr' : 'en';
   const lang = (declared || guess).slice(0, 2).toLowerCase() === 'fr' ? 'fr' : 'en';
@@ -174,21 +172,21 @@ function assemble(text) {
   let css = [...doc.querySelectorAll('style')].map(s => s.textContent).join('\n');
   const imports = (css.match(/@import[^;]+;|url\(\s*['"]?(https?:)?\/\/[^)]*\)/gi) || []).length;
   css = css.replace(/@import[^;]+;/gi, '');
-  if (!/window\.DeckHTML/.test(text)) notes.push(['fix', 'Moteur de navigation absent ou incomplet : moteur officiel ajouté.']);
-  else notes.push(['fix', 'Moteur remplacé par la version officielle ' + %%VERSION_JSON%% + '.']);
-  if (removed) notes.push(['fix', `${removed} script(s) ou attribut(s) actif(s) retiré(s) des diapositives.`]);
-  if (ext || imports) notes.push(['bad', `${ext + imports} ressource(s) externe(s) retirée(s) (image, police ou CSS en ligne) : une présentation DeckHTML ne dépend jamais d’Internet. Demandez à l’IA un visuel intégré si elle était utile.`]);
-  if (!/--bg\s*:/.test(css)) notes.push(['fix', 'Aucune palette trouvée : palette par défaut appliquée.']);
+  if (!/window\.DeckHTML/.test(text)) notes.push(['fix', 'engineAdded']);
+  else notes.push(['fix', 'engineReplaced', { v: %%VERSION_JSON%% }]);
+  if (removed) notes.push(['fix', 'activeRemoved', { n: removed }]);
+  if (ext || imports) notes.push(['bad', 'external', { n: ext + imports }]);
+  if (!/--bg\s*:/.test(css)) notes.push(['fix', 'noPalette']);
   const ids = new Map();
   slides.forEach((s, i) => {
     s.classList.add('slide'); s.classList.toggle('active', i === 0);
     if (!s.id) s.id = 's' + (i + 1);
-    if (!s.getAttribute('aria-label')) s.setAttribute('aria-label', (s.querySelector('h1,h2,.big')?.textContent || 'Diapositive ' + (i + 1)).trim().slice(0, 120));
-    if (!s.querySelector('.speaker-notes')) { const a = doc.createElement('aside'); a.className = 'speaker-notes'; a.textContent = '—'; s.appendChild(a); notes.push(['bad', `Diapositive ${i + 1} : pas de notes orateur.`]); }
+    if (!s.getAttribute('aria-label')) s.setAttribute('aria-label', (s.querySelector('h1,h2,.big')?.textContent || 'Slide ' + (i + 1)).trim().slice(0, 120));
+    if (!s.querySelector('.speaker-notes')) { const a = doc.createElement('aside'); a.className = 'speaker-notes'; a.textContent = '—'; s.appendChild(a); notes.push(['bad', 'noNotes', { i: i + 1 }]); }
     s.querySelectorAll('[id]').forEach(e => ids.set(e.id, (ids.get(e.id) || 0) + 1));
   });
   const dup = [...ids].filter(([, n]) => n > 1).map(([k]) => k);
-  if (dup.length) notes.push(['bad', `Identifiants dupliqués (${dup.slice(0, 5).join(', ')}) : flèches ou dégradés SVG risquent de mal s’afficher.`]);
+  if (dup.length) notes.push(['bad', 'dupIds', { ids: dup.slice(0, 5).join(', ') }]);
   const shell = SHELLS[lang].replace(/<html lang="[^"]*"/, `<html lang="${esc((declared || lang).slice(0, 12))}"`);
   const fill = {'%%DH_TITLE%%': esc(title), '%%DH_STYLE%%': style,
     '%%DH_CSS%%': DEFAULT_THEME + '\n' + css.replace(/<\/style/gi, ''),
@@ -202,7 +200,7 @@ function show(i) {
   const w = frame.contentWindow;
   current = Math.max(0, Math.min(results.length - 1, i));
   w.DeckHTML.show(current); w.DeckHTML.finish();
-  $('pos').textContent = `Diapositive ${current + 1} / ${results.length}`;
+  $('pos').textContent = T('pos', { i: current + 1, n: results.length });
   [...$('slides').children].forEach((li, k) => li.classList.toggle('sel', k === current));
 }
 
@@ -213,44 +211,56 @@ function check() {
   const n = w.DeckHTML.count;
   results = [];
   for (let i = 0; i < n; i++) { w.DeckHTML.show(i); w.DeckHTML.finish(); const r = probe({}); results.push(r); }
+  state = { kind: 'done' }; busy = false;
+  render();
+  show(0);
+}
+
+// results and notes are kept as data and rendered in the current Studio language
+function render() {
+  $('notes').innerHTML = notesState.map(([k, key, v]) => `<li class="${k}">${esc(T(key, v))}</li>`).join('');
+  if (state.kind === 'waiting') { $('summary').textContent = T('waiting'); return; }
+  if (state.kind === 'checking') { $('summary').textContent = T('checking'); return; }
+  if (state.kind === 'error') { $('summary').textContent = state.err; return; }
+  if (!frame) return;
+  const d = frame.contentDocument, n = results.length;
   const bad = results.filter(r => r.bad.length).length;
   const soft = results.map(r => [...(r.layout || []), ...r.warn.filter(w => /SVG|Small text/.test(w))]);
   const toReview = results.filter((r, i) => !r.bad.length && soft[i].length).length;
   const ul = $('slides'); ul.innerHTML = '';
   const slides = [...d.querySelectorAll('#stage > .slide')];
   results.forEach((r, i) => {
-    const li = document.createElement('li'); li.className = r.bad.length ? 'ko' : (soft[i].length ? 'wa' : 'ok');
-    const lines = [...r.bad.slice(0, 4).map(x => `<span class="x">${esc(fr(x))}</span>`), ...soft[i].slice(0, 3).map(x => `<span class="w">${esc(fr(x))}</span>`)];
+    const li = document.createElement('li'); li.className = (r.bad.length ? 'ko' : (soft[i].length ? 'wa' : 'ok')) + (i === current ? ' sel' : '');
+    const lines = [...r.bad.slice(0, 4).map(x => `<span class="x">${esc(loc(x))}</span>`), ...soft[i].slice(0, 3).map(x => `<span class="w">${esc(loc(x))}</span>`)];
     li.innerHTML = `<b>${r.bad.length ? '✕' : soft[i].length ? '!' : '✓'} ${i + 1}</b>${esc(slides[i].getAttribute('aria-label') || '')}` +
       (lines.length ? `<small>${lines.join('<br>')}${r.bad.length + soft[i].length > lines.length ? '<br>…' : ''}</small>` : '');
     li.onclick = () => show(i); ul.appendChild(li);
   });
-  const parts = [`${n} diapositives`];
-  if (bad) parts.push(`${bad} à corriger`);
-  if (toReview) parts.push(`${toReview} à revoir (composition)`);
-  $('summary').textContent = bad || toReview ? parts.join(' · ') : `${n} diapositives · aucun défaut détecté`;
+  const parts = [T('slides', { n })];
+  if (bad) parts.push(T('toFix', { n: bad }));
+  if (toReview) parts.push(T('toReview', { n: toReview }));
+  if (!bad && !toReview) parts.push(T('clean'));
+  $('summary').textContent = parts.join(' · ');
   const todo = results.map((r, i) => [i, [...r.bad, ...soft[i]]]).filter(([, l]) => l.length);
-  fixText = todo.length ? 'Corrige seulement ces diapositives de la présentation DeckHTML, sans changer le reste ni inventer de données, puis redonne-moi le code complet (même format qu’avant) :\n' +
-    todo.map(([i, l]) => `- Diapositive ${i + 1} : ` + group(l)).join('\n') : '';
+  fixText = todo.length ? T('fixIntro') + '\n' + todo.map(([i, l]) => `- ${T('slide')} ${i + 1}${SEP()}` + group(l)).join('\n') : '';
   $('copyfix').disabled = !fixText;
   $('fixmsg').hidden = !fixText; $('fixmsg').value = fixText;
-  show(0);
+  $('pos').textContent = T('pos', { i: current + 1, n });
 }
 
 function run(text) {
   let a;
-  try { a = assemble(text); } catch (e) { $('summary').textContent = e.message; $('notes').innerHTML = ''; return; }
+  try { a = assemble(text); } catch (e) { notesState = []; state = { kind: 'error', err: e.message }; render(); return; }
   built = a.html;
   results = []; fixText = ''; $('copyfix').disabled = true; $('fixmsg').hidden = true;
-  $('notes').innerHTML = a.notes.map(([k, m]) => `<li class="${k}">${esc(m)}</li>`).join('');
-  $('summary').textContent = 'Vérification…';
+  notesState = a.notes; state = { kind: 'checking' }; busy = true; render();
   $('dl').disabled = $('open').disabled = false;
   $('empty').hidden = true;
   frame?.remove();
   frame = document.createElement('iframe');
   frame.title = 'Aperçu'; frame.setAttribute('width', '1600'); frame.setAttribute('height', '900');
   $('pv').appendChild(frame); fit();
-  frame.onload = () => { try { check(); } catch (e) { $('summary').textContent = 'Erreur pendant la vérification : ' + e.message; } };
+  frame.onload = () => { try { check(); } catch (e) { busy = false; state = { kind: 'error', err: T('checkError', { e: e.message }) }; render(); } };
   frame.srcdoc = built;
 }
 function fit() { if (frame) frame.style.transform = `scale(${$('pv').clientWidth / 1600})`; }
@@ -267,7 +277,12 @@ $('clear').onclick = () => { $('paste').value = ''; };
 $('prev').onclick = () => show(current - 1);
 $('next').onclick = () => show(current + 1);
 $('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([built], {type: 'text/html'})); a.download = 'presentation.html'; a.click(); };
-$('copyfix').onclick = async () => { try { await navigator.clipboard.writeText(fixText); $('copyfix').textContent = 'Message copié ✓'; } catch { $('fixmsg').select(); document.execCommand?.('copy'); $('copyfix').textContent = 'Message sélectionné : Ctrl/Cmd+C'; } setTimeout(() => { $('copyfix').textContent = 'Copier le message de correction'; }, 2500); };
+const copy = async (btn, text, area, label) => {
+  try { await navigator.clipboard.writeText(text); btn.textContent = T('copied'); }
+  catch { area.select(); document.execCommand?.('copy'); btn.textContent = T('copySel'); }
+  setTimeout(() => { btn.textContent = T(label); }, 2500);
+};
+$('copyfix').onclick = () => copy($('copyfix'), fixText, $('fixmsg'), 'copyFix');
 $('open').onclick = () => { const u = URL.createObjectURL(new Blob([built], {type: 'text/html'})); window.open(u, '_blank'); };
 // step 1: the message for the AI and the SKILL.md it needs
 const PROMPTS = {
@@ -277,13 +292,16 @@ const PROMPTS = {
   de: (t, c, m) => `Verwende DeckHTML (angehängte SKILL.md) und befolge sie genau. Thema: ${t}. Farben: ${c}.${m ? ' Details: ' + m + '.' : ''} Präsentation auf Deutsch.`,
   it: (t, c, m) => `Usa DeckHTML (file SKILL.md allegato) e seguilo alla lettera. Argomento: ${t}. Colori: ${c}.${m ? ' Dettagli: ' + m + '.' : ''} Presentazione in italiano.`,
   pt: (t, c, m) => `Usa o DeckHTML (ficheiro SKILL.md anexo) e segue-o à letra. Tema: ${t}. Cores: ${c}.${m ? ' Detalhes: ' + m + '.' : ''} Apresentação em português.`};
+const ANY = { fr: 'au choix', en: 'your choice', es: 'a tu elección', de: 'nach Wahl', it: 'a scelta', pt: 'à escolha' };
+const EXACT = { fr: 'codes exacts à utiliser tels quels', en: 'exact codes, use as given', es: 'códigos exactos, úsalos tal cual',
+  de: 'exakte Codes, unverändert verwenden', it: 'codici esatti, da usare così', pt: 'códigos exatos, usar tal como estão' };
 const prompt = () => {
   const v = id => $(id).value.trim().replace(/[.\s]+$/, '');
-  const fr = $('q-lang').value === 'fr';
-  let c = v('q-colors') || (fr ? 'au choix' : 'your choice');
+  const dl = PROMPTS[$('q-lang').value] ? $('q-lang').value : 'en';
+  let c = v('q-colors') || ANY[dl];
   // exact codes must not be "interpreted" by the AI
-  if (/#[0-9a-f]{6}/i.test(c)) c += fr ? ' (codes exacts à utiliser tels quels)' : ' (exact codes, use as given)';
-  $('prompt').value = (PROMPTS[$('q-lang').value] || PROMPTS.en)(v('q-topic') || '…', c, v('q-more'));
+  if (/#[0-9a-f]{6}/i.test(c)) c += ` (${EXACT[dl]})`;
+  $('prompt').value = PROMPTS[dl](v('q-topic') || '…', c, v('q-more')).replace(/…\./g, '…');
 };
 // colours read from a logo, locally: dominant saturated colours + the deepest one, near-whites and greys ignored
 function logoColors(img) {
@@ -324,17 +342,17 @@ $('logo-file').onchange = e => {
   img.onload = () => {
     try {
       const list = logoColors(img);
-      if (!list.length) { $('swatches').textContent = 'Aucune couleur nette trouvée sur cette image : saisissez les couleurs à la main.'; return; }
+      if (!list.length) { $('swatches').textContent = T('noColor'); return; }
       $('q-colors').value = list.join(', '); showSwatches(list); prompt();
-    } catch (err) { $('swatches').textContent = 'Image illisible : ' + err.message; }
+    } catch (err) { $('swatches').textContent = T('badImage') + ' ' + err.message; }
     URL.revokeObjectURL(url);
   };
-  img.onerror = () => { $('swatches').textContent = 'Image illisible.'; };
+  img.onerror = () => { $('swatches').textContent = T('badImage'); };
   img.src = url;
 };
 $('q-pick').addEventListener('change', () => {
   const h = $('q-pick').value.toUpperCase(), cur = $('q-colors').value.trim();
-  $('q-colors').value = cur && !/au choix/.test(cur) ? cur + ', ' + h : h;
+  $('q-colors').value = cur && !Object.values(ANY).includes(cur) ? cur + ', ' + h : h;
   showSwatches(($('q-colors').value.match(/#[0-9a-f]{6}/gi) || []).map(x => x.toUpperCase())); prompt();
 });
 ['q-topic', 'q-colors', 'q-more', 'q-lang'].forEach(id => $(id).addEventListener('input', prompt));
@@ -343,13 +361,37 @@ const save = (name, type, text = SKILL) => { const a = document.createElement('a
 $('dl-py').onclick = e => { e.preventDefault(); save('deckhtml.py', 'text/x-python', COMPILER); };
 $('dl-skill').onclick = () => save('SKILL.md', 'text/markdown');
 $('dl-skill-txt').onclick = e => { e.preventDefault(); save('SKILL.txt', 'text/plain'); };
-$('copy-prompt').onclick = async () => {
-  try { await navigator.clipboard.writeText($('prompt').value); $('copy-prompt').textContent = 'Message copié ✓'; }
-  catch { $('prompt').select(); document.execCommand?.('copy'); $('copy-prompt').textContent = 'Message sélectionné : Ctrl/Cmd+C'; }
-  setTimeout(() => { $('copy-prompt').textContent = 'Copier le message'; }, 2500);
-};
+$('copy-prompt').onclick = () => copy($('copy-prompt'), $('prompt').value, $('prompt'), 'copyPrompt');
 
-window.DeckStudio = {logoColors, assemble, run, get results() { return results; }, get html() { return built; }, get fixText() { return fixText; }};
+// Studio language: ?lang= in the address, then the last choice, then the browser's languages, else English
+function pickLang() {
+  let saved = null; try { saved = localStorage.getItem('deckhtml-ui'); } catch (_) {}
+  for (const c of [new URLSearchParams(location.search).get('lang'), saved, ...(navigator.languages || [navigator.language])]) {
+    const l = String(c || '').slice(0, 2).toLowerCase(); if (I18N[l]) return l;
+  }
+  return 'en';
+}
+function applyLang(l) {
+  UI = I18N[l] ? l : 'en';
+  document.documentElement.lang = UI;
+  document.title = T('title');
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = T(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(e => { e.placeholder = T(e.dataset.i18nPh); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', T(e.dataset.i18nAria)); });
+  $('ui-lang').value = UI;
+  if (!deckLangTouched) $('q-lang').value = UI;
+  try { localStorage.setItem('deckhtml-ui', UI); } catch (_) {}
+  prompt(); render();
+}
+for (const [code, d] of Object.entries(I18N)) {
+  $('ui-lang').add(new Option(d.name, code));
+  $('q-lang').add(new Option(d.name, code));
+}
+$('ui-lang').onchange = () => applyLang($('ui-lang').value);
+$('q-lang').addEventListener('change', () => { deckLangTouched = true; });
+applyLang(pickLang());
+
+window.DeckStudio = {applyLang, get lang() { return UI; }, get busy() { return busy; }, logoColors, assemble, run, get results() { return results; }, get html() { return built; }, get fixText() { return fixText; }};
 })();
 </script>
 </body>

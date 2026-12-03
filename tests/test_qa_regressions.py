@@ -164,7 +164,7 @@ class TestStudio(unittest.TestCase):
             pg = b.new_page(viewport={"width": 1400, "height": 900})
             errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)))
-            pg.goto((ROOT / "deckhtml-studio.html").resolve().as_uri())
+            pg.goto((ROOT / "deckhtml-studio.html").resolve().as_uri() + "?lang=fr")
             pg.evaluate("(t)=>DeckStudio.run(t)", (ROOT / "tests" / "fixtures" / "ai_fragment.html").read_text(encoding="utf-8"))
             pg.wait_for_function("DeckStudio.results.length===2", timeout=10000)
             bad = pg.evaluate("DeckStudio.results.map(r=>r.bad.length)")
@@ -188,7 +188,7 @@ TRIALS = ROOT / "docs" / "ai-tests"
 
 def studio_run(pg, text: str) -> None:
     pg.evaluate("(t)=>DeckStudio.run(t)", text)
-    pg.wait_for_function("!/Vérification/.test(document.getElementById('summary').textContent)", timeout=30000)
+    pg.wait_for_function("!DeckStudio.busy", timeout=30000)
 
 
 @unittest.skipUnless(HAVE_PW, "Playwright not installed: AI-trial regression BLOCKED")
@@ -209,7 +209,7 @@ class TestAiTrials(unittest.TestCase):
         pg = self.browser.new_page(viewport={"width": 1400, "height": 900})
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.goto((ROOT / "deckhtml-studio.html").resolve().as_uri())
+        pg.goto((ROOT / "deckhtml-studio.html").resolve().as_uri() + "?lang=fr")
         return pg, errs
 
     def test_raw_markdown_answer_is_assembled_and_composition_is_reported(self):
@@ -253,6 +253,21 @@ class TestAiTrials(unittest.TestCase):
         self.assertEqual(errs, [])
         self.assertEqual(sorted(colours.split(", ")), ["#0B6E4F", "#E9B44C"])
         self.assertIn("codes exacts", msg)
+
+    def test_studio_language_selector(self):
+        # the Studio follows the browser language, can be switched, and translates results and the correction message
+        pg = self.browser.new_page(locale="de-DE")
+        pg.goto((ROOT / "deckhtml-studio.html").resolve().as_uri())
+        self.assertEqual(pg.evaluate("DeckStudio.lang"), "de")
+        self.assertIn("Thema:", pg.input_value("#prompt"))
+        studio_run(pg, (TRIALS / "2026-12-03-chatgpt-gratuit-SIMULATION" / "chatgpt-gratuit-test1b-brut.txt").read_text(encoding="utf-8"))
+        self.assertIn("Folie 2", pg.evaluate("DeckStudio.fixText"))
+        pg.select_option("#ui-lang", "es")
+        self.assertIn("Diapositiva 2", pg.evaluate("DeckStudio.fixText"))
+        self.assertEqual(pg.get_attribute("html", "lang"), "es")
+        langs = pg.evaluate("[...document.querySelectorAll('#ui-lang option')].map(o=>o.value)")
+        pg.close()
+        self.assertEqual(langs, ["fr", "en", "es", "de", "it", "pt"])
 
     def test_english_deck_gets_english_controls(self):
         pg, _ = self.studio()

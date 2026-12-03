@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.2.1 — 2026-12-03
+### Ajouté
+- Studio en 6 langues (français, anglais, espagnol, allemand, italien, portugais) : sélecteur en haut à droite, langue du
+  navigateur par défaut, `?lang=xx` dans l'adresse, choix mémorisé. Résultats, conseils et message de correction pour
+  l'IA sont traduits ; la langue de la présentation reste un choix séparé.
+- Studio en ligne (GitHub Pages, mis à jour à chaque version) : un lien court à partager ; la page ne fait aucune
+  requête réseau, fichiers et logos restent dans le navigateur.
+
 ## 3.2.0 — 2026-12-03
 Version issue du premier test réel dans Mistral Le Chat (gratuit) et d'une **simulation** du parcours ChatGPT gratuit
 (`docs/ai-tests/`, premiers essais conservés tels quels ; la simulation n'est pas un test réel).

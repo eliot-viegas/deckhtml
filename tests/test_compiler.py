@@ -354,6 +354,18 @@ class TestCompiler(unittest.TestCase):
             compile_spec(deck([s]), base_dir=ROOT / "examples" / "specs")
         self.assertTrue(any(i.type == "security" for i in cm.exception.issues))
 
+    def test_studio_translations_are_complete(self):
+        tr = json.loads((ROOT / "skill-src" / "studio.i18n.json").read_text(encoding="utf-8"))
+        ref = tr["en"]
+        for lang, d in tr.items():
+            self.assertEqual(set(d), set(ref), lang)
+            self.assertEqual(set(d["d"]), set(ref["d"]), lang)
+            self.assertEqual(set(d["h"]), set(ref["h"]), lang)
+            for k, v in d.items():
+                if isinstance(v, str):
+                    self.assertTrue(v.strip(), (lang, k))
+                    self.assertEqual(set(re.findall(r"\{(\w+)\}", v)), set(re.findall(r"\{(\w+)\}", ref[k])), (lang, k))
+
     def test_skill_contains_every_recipe(self):
         from deckhtml.skillbuild import RECIPE_TITLES
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")

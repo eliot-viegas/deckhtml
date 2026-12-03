@@ -287,6 +287,7 @@ def build_studio(root: Path, out: Path, skill: str | None = None) -> Path:
     html = (html.replace("%%SHELLS%%", js(shells)).replace("%%PROBE%%", js(probe.strip()))
                 .replace("%%DEFAULT_THEME%%", js(t.css_vars() + _letterbox(t)))
                 .replace("%%VERSION_JSON%%", js(__version__)).replace("%%VERSION%%", __version__)
+                .replace("%%I18N%%", js(json.loads((root / "skill-src" / "studio.i18n.json").read_text(encoding="utf-8"))))
                 .replace("%%SKILL%%", js(skill if skill is not None else render_skill(root)))
                 .replace("%%COMPILER%%", js((root / "deckhtml.py").read_text(encoding="utf-8") if (root / "deckhtml.py").exists() else "")))
     out.write_text(html, encoding="utf-8")
