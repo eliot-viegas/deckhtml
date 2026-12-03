@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.4.4 — 2026-12-03
+### Corrigé
+- Contrôle « diapositive réellement dessinée » de l'export PDF / PowerPoint : une page unie était prise pour une page dessinée
+  (valeur de départ erronée), ce qui empêchait le repli vers l'impression ; publié par erreur en 3.4.3 alors qu'un test échouait.
+
 ## 3.4.3 — 2026-12-03
 ### Corrigé
 - Export PDF / PowerPoint dans Safari (PDF vide signalé) : les variables de couleur du thème et le fond de chaque diapositive

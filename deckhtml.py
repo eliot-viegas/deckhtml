@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DeckHTML 3.4.3 — compilateur en un seul fichier / single-file compiler.
+"""DeckHTML 3.4.4 — compilateur en un seul fichier / single-file compiler.
 
 Aucune installation : Python 3.9+ suffit (Windows, macOS, Linux, ou le bac à sable Python d'une IA).
 No install needed: any Python 3.9+ (Windows, macOS, Linux, or an AI's Python sandbox).
@@ -20,9 +20,9 @@ import tempfile
 import zipfile
 
 _PAYLOAD = (
-    "UEsDBBQAAAAIAAAAIVyqHD/ycAAAAHsAAAAUAAAAZGVja2h0bWwvX19pbml0X18ucHkdzDEOwjAMBdC9p/jyXGUpKxsDA0yw"
+    "UEsDBBQAAAAIAAAAIVwvCnD3cAAAAHsAAAAUAAAAZGVja2h0bWwvX19pbml0X18ucHkdzDEOwjAMBdC9p/jyXGWhKxsDA0yw"
     "R1biShWtEzluZw7BCTkJLfvTI6KLpNf1eb/h+/6gWhmltakozz1Yp4Vdco/mrJnnooK/rSZN1Nl32TBaWcA7sjX5apJxpI8q"
-    "KRBRF+Mmdpwx4gwawikM1P0AUEsDBBQAAAAIAAAAIVx57zp2LQAAADMAAAAUAAAAZGVja2h0bWwvX19tYWluX18ucHnLzC3I"
+    "KRBRF+Mmdpwx4gw6hSEM1P0AUEsDBBQAAAAIAAAAIVx57zp2LQAAADMAAAAUAAAAZGVja2h0bWwvX19tYWluX18ucHnLzC3I"
     "LypRKK4s5korys9V0EvOyVTIhAjmJmbmcXEBpfRSKzJLNEBcDU1NLgBQSwMEFAAAAAgAAAAhXP6gIeg6DQAAzCYAAA8AAABk"
     "ZWNraHRtbC9jbGkucHm9Gtty28b1nV+x3cxUgExClOI4DhtmxrXlRI1ju7anfaA5mCW4JDfChd4FJDEczvQj+g2d+Av6Xv9J"
     "v6TnnF2AAEXQUiZTJSMBi7Nnz/225pw/zZJEpFMWq1QO2HKVL7KU9RI2ldHlIk9i9m1kIb5j//3HvzodxuB9qWLJ2EQrOQt+"
@@ -1634,7 +1634,7 @@ _PAYLOAD = (
     "pGJ5psq9+czQ3CrduM6tAj2fk4WXbjwgwb6U+Wx5MxSw9Khd8c1ZH0ouvvxqpGJq3A8F68ifoxZDu+DyMm+7JWRYD53ePiHh"
     "tH19VgayMR83EsTa49a9WrCVycvGyFLUq7exF8QQDInWdL6dsvst64YyZjLuTcxudcM8F2dEg8MDTnlhc8VXPrYpPS/vaLxG"
     "6OIGw4iC8jsdJW6JIlEXfKbYlI3ddpMYAkRXsFPehu2gUnGE9bUZszIjPho0z+hkaMfZaeI2VN+Cmict6oelG1cZ/qFjvJkP"
-    "gq1ICeP2LlXEPrguldL31tfYZX1NIllXw3e89dHmfRkCA0sKhtixEdlr/Q9QSwECFAMUAAAACAAAACFcqhw/8nAAAAB7AAAA"
+    "gq1ICeP2LlXEPrguldL31tfYZX1NIllXw3e89dHmfRkCA0sKhtixEdlr/Q9QSwECFAMUAAAACAAAACFcLwpw93AAAAB7AAAA"
     "FAAAAAAAAAAAAAAAgAEAAAAAZGVja2h0bWwvX19pbml0X18ucHlQSwECFAMUAAAACAAAACFcee86di0AAAAzAAAAFAAAAAAA"
     "AAAAAAAAgAGiAAAAZGVja2h0bWwvX19tYWluX18ucHlQSwECFAMUAAAACAAAACFc/qAh6DoNAADMJgAADwAAAAAAAAAAAAAA"
     "gAEBAQAAZGVja2h0bWwvY2xpLnB5UEsBAhQDFAAAAAgAAAAhXGYRFhqcCwAAPh0AABQAAAAAAAAAAAAAAIABaA4AAGRlY2to"

@@ -160,7 +160,7 @@ async function renderSlides(scale = 1.5, onStep = () => {}, type = 'image/png') 
     const painted = () => {
       const t = document.createElement('canvas'); t.width = 64; t.height = 36;
       const x = t.getContext('2d'); x.drawImage(cv, 0, 0, 64, 36);
-      const d = x.getImageData(0, 0, 64, 36).data; let lo = 255, hi = 0, clear = 0;
+      const d = x.getImageData(0, 0, 64, 36).data; let lo = Infinity, hi = -Infinity, clear = 0;
       for (let k = 0; k < d.length; k += 4) { if (d[k + 3] < 250) clear++; const v = d[k] + d[k + 1] + d[k + 2]; lo = Math.min(lo, v); hi = Math.max(hi, v); }
       return clear < 64 && hi - lo > 40;
     };
