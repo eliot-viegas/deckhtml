@@ -1,11 +1,14 @@
 # DeckHTML 3.0
 
+![Exemples de présentations générées](docs/showcase.jpg)
+
 Des présentations HTML professionnelles, animées et autonomes à partir d'un **sujet** et de **couleurs**, avec
 n'importe quelle IA, sur n'importe quel ordinateur. *Professional, animated, offline HTML presentations from a topic
 and colours, with any AI.*
 
 ## Utiliser
-Téléchargez le kit (`dist/DeckHTML-kit-3.0.0.zip`) et suivez `COMMENCER-ICI.md` (EN : `START-HERE.md`) :
+**[⬇ Télécharger le kit (DeckHTML-kit-3.0.0.zip)](https://github.com/devlexus-cmd/deckhtml/releases/latest)**,
+décompressez-le et suivez `COMMENCER-ICI.md` (EN : `START-HERE.md`). Sans compte ni installation :
 1. Joignez `SKILL.md` à votre IA (+ `deckhtml.py` si elle exécute du Python).
 2. Écrivez : `Utilise DeckHTML. Sujet : … Couleurs : …` (ajoutez `mode compact` pour une IA de chat sans outils).
 3. Ouvrez le fichier obtenu, ou collez la réponse dans `deckhtml-studio.html` (hors ligne) qui vérifie, répare et
