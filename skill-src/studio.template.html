@@ -97,9 +97,9 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer
       <ul id="notes"></ul>
       <ul class="slides" id="slides"></ul>
       <div class="row"><button class="primary" id="dl" disabled data-i18n="dl"></button><button class="ghost" id="open" disabled data-i18n="open"></button></div>
-      <div class="row"><button class="ghost" id="autofix" disabled data-i18n="autofix"></button><button class="ghost" id="edit" disabled data-i18n="edit"></button><button class="ghost" id="edit-cancel" hidden data-i18n="cancel"></button><button class="ghost" id="copyfix" disabled data-i18n="copyFix"></button></div>
+      <div class="row"><button class="ghost" id="edit" disabled data-i18n="edit"></button><button class="ghost" id="edit-cancel" hidden data-i18n="cancel"></button><button class="ghost" id="copyfix" disabled data-i18n="copyFix"></button></div>
       <p class="help" id="edit-help" hidden data-i18n="editHelp" style="margin-top:8px"></p>
-      <div class="row exp"><span data-i18n="exportLbl"></span><button class="ghost" id="x-pdf" disabled>PDF</button><button class="ghost" id="x-png" disabled data-i18n="png"></button><button class="ghost" id="x-pptx" disabled data-i18n="pptx"></button></div>
+      <div class="row exp"><span data-i18n="exportLbl"></span><button class="ghost" id="x-pdf" disabled>PDF</button><button class="ghost" id="x-pptx" disabled data-i18n="pptx"></button></div>
       <p class="help" style="margin-top:14px"><b style="color:var(--bad)">✕</b> <span data-i18n="legendBad"></span> · <b style="color:var(--warn)">!</b> <span data-i18n="legendWarn"></span> <span data-i18n="legendFix"></span></p>
       <textarea id="fixmsg" hidden readonly data-i18n-aria="fixAria"></textarea>
     </div>
@@ -456,7 +456,7 @@ $('q-lang').addEventListener('change', () => { deckLangTouched = true; });
 applyLang(pickLang());
 
 %%TOOLS%%
-window.DeckStudio = {autoFix, startEdit, stopEdit, moveSlide, renderSlides, buildPptx, zip, get deck() { return deck; }, get editing() { return editing; }, applyLang, get lang() { return UI; }, get busy() { return busy; }, logoColors, assemble, run, get results() { return results; }, get html() { return built; }, get fixText() { return fixText; }};
+window.DeckStudio = {startEdit, stopEdit, moveSlide, renderSlides, buildPptx, zip, get deck() { return deck; }, get editing() { return editing; }, applyLang, get lang() { return UI; }, get busy() { return busy; }, logoColors, assemble, run, get results() { return results; }, get html() { return built; }, get fixText() { return fixText; }};
 })();
 </script>
 </body>

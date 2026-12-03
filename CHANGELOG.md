@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.4.2 — 2026-12-03
+### Corrigé
+- PDF vide signalé par l'utilisateur : le Studio vérifie maintenant que chaque diapositive est réellement dessinée (Safari peut
+  produire une image blanche sans erreur), réessaie, et sinon passe par l'impression en format paysage sans couper les
+  diapositives, avec un message qui conseille Chrome, Edge ou Firefox pour un PDF direct. Même contrôle pour PowerPoint.
+### Retiré (à la demande de l'utilisateur)
+- Bouton « Réparer automatiquement » et export en images PNG ; restent les exports PDF et PowerPoint.
+
 ## 3.4.1 — 2026-12-03
 ### Corrigé
 - Export PDF du Studio : fichier PDF construit directement (une page 16:9 par diapositive, 2400×1350), téléchargé sans boîte

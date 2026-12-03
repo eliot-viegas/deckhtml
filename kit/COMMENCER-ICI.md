@@ -30,10 +30,10 @@ Couleurs d'une marque, d'une école ou d'un club : donnez leurs codes (#…), si
 sur un logo (étape 1, « relevez-les sur son logo »).
 
 ## Après la réponse de l'IA, dans le Studio
-- **Réparer automatiquement** : agrandit les libellés trop petits et renforce les contrastes.
 - **Modifier le texte** : corrigez une faute ou un chiffre directement dans l'aperçu ; ↑ ↓ ✕ dans la liste pour réordonner
   ou supprimer une diapositive.
-- **Exporter** : PDF, images PNG ou PowerPoint (une image par diapositive + notes ; PNG et PowerPoint dans Chrome, Edge ou Firefox).
+- **Exporter** : PDF ou PowerPoint (une image par diapositive + notes). Export direct dans Chrome, Edge ou Firefox ; si Safari
+  n'y arrive pas, le PDF passe par l'impression et le Studio vous l'indique.
 
 ## Pendant la présentation
 `→` / `espace` suivante · `←` précédente · `N` notes de l'orateur · `O` sommaire · `F` plein écran · `H` masquer les commandes.

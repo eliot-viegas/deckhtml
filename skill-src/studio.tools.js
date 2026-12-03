@@ -8,77 +8,10 @@ const toColor = o => new DeckTheme.Color(o.r / 255, o.g / 255, o.b / 255);
 
 function refreshTools() {
   const ready = !!deck && !busy && results.length > 0;
-  ['autofix', 'edit', 'x-pdf', 'x-png', 'x-pptx'].forEach(id => { $(id).disabled = !ready; });
+  ['edit', 'x-pdf', 'x-pptx'].forEach(id => { $(id).disabled = !ready; });
   $('edit').textContent = T(editing ? 'save' : 'edit');
   $('edit-cancel').hidden = !editing;
   $('edit-help').hidden = !editing;
-}
-
-// 1. automatic repairs: diagram labels below 16 px and text below the contrast floor; reverted per slide if anything gets worse
-function autoFix() {
-  const w = frame.contentWindow, probe = new w.Function('return (' + PROBE + ')')();
-  let total = 0;
-  liveSlides().forEach((s, i) => {
-    w.DeckHTML.show(i); w.DeckHTML.finish();
-    const beforeBad = probe({}).bad, before = beforeBad.length, ops = [];
-    for (const t of s.querySelectorAll('svg text')) {
-      const ctm = t.getScreenCTM(), k = ctm ? Math.hypot(ctm.a, ctm.b) : 1, fs = parseFloat(w.getComputedStyle(t).fontSize);
-      if (!(fs > 0) || fs * k >= 16) continue;
-      const size = +(fs * Math.min(1.6, 16.5 / (fs * k))).toFixed(1);
-      ops.push({ el: t, kind: 'size', size, soft: +(fs * 14.3 / (fs * k)).toFixed(1), old: [t.getAttribute('font-size'), t.style.fontSize] });
-      t.setAttribute('font-size', size); t.style.fontSize = '';
-    }
-    const texts = [...s.querySelectorAll('svg text'), ...[...s.querySelectorAll('*')].filter(e => !e.closest('svg,.speaker-notes')
-      && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))];
-    for (const e of texts) {
-      const b = e.getBoundingClientRect(); if (!b.width || !b.height) continue;
-      const svg = e instanceof w.SVGElement, cs = w.getComputedStyle(e), fg = rgbOf(svg ? cs.fill : cs.color); if (!fg) continue;
-      let bg = null;
-      for (const el of w.document.elementsFromPoint(b.left + b.width / 2, b.top + b.height / 2)) {
-        if (el === e || e.contains(el) || /^(text|tspan|line|polyline|g)$/i.test(el.tagName)) continue;
-        const c = w.getComputedStyle(el), v = rgbOf(el instanceof w.SVGElement && el.tagName.toLowerCase() !== 'svg' ? c.fill : c.backgroundColor);
-        if (v && v.a >= 0.9) { bg = v; break; }
-      }
-      bg = bg || rgbOf(w.getComputedStyle(s).backgroundColor); if (!bg) continue;
-      const fsz = parseFloat(cs.fontSize) * (svg && e.getScreenCTM() ? Math.hypot(e.getScreenCTM().a, e.getScreenCTM().b) : 1);
-      const need = (fsz >= 24 || (fsz >= 18.5 && Number(cs.fontWeight) >= 600)) ? 3 : 4.5;
-      const F = toColor(fg), B = toColor(bg);
-      if (DeckTheme.contrast(F, B) >= need) continue;
-      const hex = DeckTheme.adjust(F, B, need + 0.2).toHex();
-      ops.push({ el: e, kind: svg ? 'fill' : 'color', hex, old: svg ? [e.getAttribute('fill'), e.style.fill] : [e.style.color] });
-      if (svg) { e.setAttribute('fill', hex); e.style.fill = ''; } else e.style.color = hex;
-    }
-    if (!ops.length) return;
-    w.DeckHTML.finish();
-    // a label that now overflows or collides gets a smaller step (just above 14 px), then is left as it was
-    const undo = o => { o.old[0] == null ? o.el.removeAttribute('font-size') : o.el.setAttribute('font-size', o.old[0]); o.el.style.fontSize = o.old[1]; };
-    const fresh = () => probe({}).bad.filter(m => !beforeBad.includes(m));
-    for (const pass of ['soft', 'undo']) {
-      const nb = fresh(); if (!nb.length) break;
-      for (const o of ops) if (o.kind === 'size' && nb.some(m => m.includes(o.el.textContent.trim().slice(0, 30)))) {
-        if (pass === 'soft') { o.size = o.soft; o.el.setAttribute('font-size', o.size); } else { undo(o); o.kind = 'none'; }
-      }
-    }
-    if (probe({}).bad.length > before || fresh().length) {  // made things worse (a bigger label now collides): undo this slide
-      for (const o of ops.reverse()) {
-        if (o.kind === 'size') { o.old[0] == null ? o.el.removeAttribute('font-size') : o.el.setAttribute('font-size', o.old[0]); o.el.style.fontSize = o.old[1]; }
-        else if (o.kind === 'fill') { o.old[0] == null ? o.el.removeAttribute('fill') : o.el.setAttribute('fill', o.old[0]); o.el.style.fill = o.old[1]; }
-        else o.el.style.color = o.old[0];
-      }
-      return;
-    }
-    const src = parseSlide(i), all = [...src.querySelectorAll('*')];
-    for (const o of ops.filter(x => x.kind !== 'none')) {
-      const d = all[indexIn(s, o.el)]; if (!d) continue;
-      if (o.kind === 'size') { d.setAttribute('font-size', o.size); d.style.fontSize = ''; }
-      else if (o.kind === 'fill') { d.setAttribute('fill', o.hex); d.style.fill = ''; }
-      else d.style.color = o.hex;
-      if (!d.getAttribute('style')) d.removeAttribute('style');
-    }
-    deck.slides[i] = src.outerHTML; total += ops.filter(x => x.kind !== 'none').length;
-  });
-  notesState = notesState.filter(n => n[1] !== 'autoFixed' && n[1] !== 'nothingToFix').concat([total ? ['fix', 'autoFixed', { n: total }] : ['bad', 'nothingToFix']]);
-  if (total) rebuild(current); else { render(); show(current); }
 }
 
 // 2. light editing in the preview: click a text to change it; a diagram label opens a small dialog
@@ -152,7 +85,9 @@ function printPdf() {
   f.style.cssText = 'position:fixed;left:-20000px;top:0;width:1600px;height:900px;border:0';
   f.onload = () => setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } finally { setTimeout(() => f.remove(), 120000); } }, 400);
   document.body.appendChild(f);
-  f.srcdoc = built;
+  // paper-safe print: whatever the paper size, each slide is scaled to fit a landscape A4/Letter page
+  f.srcdoc = built.replace('</head>', '<style>@media print{@page{size:landscape;margin:0}html,body{width:auto!important;background:#fff!important}'
+    + '.stage{width:auto!important}.slide{zoom:.66;break-inside:avoid;page-break-inside:avoid}}</style></head>');
   notesState = notesState.filter(n => n[1] !== 'pdfHelp').concat([['fix', 'pdfHelp']]); render();
 }
 async function buildPdf(imgs) {
@@ -213,8 +148,24 @@ async function renderSlides(scale = 1.5, onStep = () => {}, type = 'image/png') 
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><foreignObject x="0" y="0" width="1600" height="900">${new XMLSerializer().serializeToString(wrap)}</foreignObject></svg>`;
     const img = new Image();
     await new Promise((ok, ko) => { img.onload = ok; img.onerror = () => ko(new Error('render')); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+    try { await img.decode(); } catch (_) {}
     const cv = document.createElement('canvas'); cv.width = 1600 * scale; cv.height = 900 * scale;
-    const g = cv.getContext('2d'); g.scale(scale, scale); g.drawImage(img, 0, 0, 1600, 900);
+    const g = cv.getContext('2d'); g.scale(scale, scale);
+    // a slide has an opaque background: a transparent or uniform canvas means the browser painted nothing
+    const painted = () => {
+      const t = document.createElement('canvas'); t.width = 64; t.height = 36;
+      const x = t.getContext('2d'); x.drawImage(cv, 0, 0, 64, 36);
+      const d = x.getImageData(0, 0, 64, 36).data; let lo = 255, hi = 0, clear = 0;
+      for (let k = 0; k < d.length; k += 4) { if (d[k + 3] < 250) clear++; const v = d[k] + d[k + 1] + d[k + 2]; lo = Math.min(lo, v); hi = Math.max(hi, v); }
+      return clear < 64 && hi - lo > 24;
+    };
+    let ok = false;
+    for (const wait of [0, 250, 700]) {
+      if (wait) await new Promise(r => setTimeout(r, wait));
+      g.clearRect(0, 0, 1600, 900); g.drawImage(img, 0, 0, 1600, 900);
+      if ((ok = painted())) break;
+    }
+    if (!ok) throw new Error('blank');
     const blob = await new Promise((ok, ko) => { try { cv.toBlob(b => (b ? ok(b) : ko(new Error('blob'))), type, 0.92); } catch (e) { ko(e); } });
     out.push({ blob, notes: (deck.slides[i].match(/<aside class="speaker-notes">([\s\S]*?)<\/aside>/) || [, ''])[1], label: slides[i].getAttribute('aria-label') || '' });
   }
@@ -285,24 +236,20 @@ async function buildPptx(imgs) {
   return zip(files);
 }
 async function exportImages(kind) {
-  const btn = $(kind === 'pptx' ? 'x-pptx' : 'x-png'), label = btn.textContent;
+  const btn = $('x-pptx'), label = btn.textContent;
   btn.disabled = true;
   try {
     const imgs = await renderSlides(1.5, (i, n) => { btn.textContent = T('exporting', { i, n }); });
-    if (kind === 'pptx') {
-      saveBlob(await buildPptx(imgs), baseName() + '.pptx');
-      notesState = notesState.filter(x => x[1] !== 'pptxNote').concat([['fix', 'pptxNote']]);
-    } else saveBlob(await zip(imgs.map((im, k) => [`${baseName()}-${String(k + 1).padStart(2, '0')}.png`, im.blob])), baseName() + '-images.zip');
+    saveBlob(await buildPptx(imgs), baseName() + '.pptx');
+    notesState = notesState.filter(x => x[1] !== 'pptxNote').concat([['fix', 'pptxNote']]);
   } catch (e) {
     notesState = notesState.filter(x => x[1] !== 'pngUnsupported').concat([['bad', 'pngUnsupported']]);
   }
   btn.textContent = label; btn.disabled = false; render();
 }
-$('autofix').onclick = autoFix;
 $('edit').onclick = () => (editing ? stopEdit(true) : startEdit());
 $('edit-cancel').onclick = () => stopEdit(false);
 $('x-pdf').onclick = exportPdf;
-$('x-png').onclick = () => exportImages('png');
 $('x-pptx').onclick = () => exportImages('pptx');
 $('slides').addEventListener('click', e => {
   const b = e.target.closest('button[data-act]'); if (!b) return;

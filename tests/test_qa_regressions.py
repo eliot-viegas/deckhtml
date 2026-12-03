@@ -416,17 +416,12 @@ class TestStudioTools(unittest.TestCase):
         pg.close()
         self.assertEqual(errs, [])
 
-    def test_autofix_edit_order_and_exports(self):
+    def test_edit_order_and_exports(self):
         import zipfile, io
         pg, errs = self.studio()
         pg.evaluate("t => DeckStudio.run(t)", (TRIALS / "2026-12-03-mistral-le-chat-gratuit" / "mistral-test1.html").read_text(encoding="utf-8"))
         self.ready(pg)
-        small = lambda: pg.evaluate("DeckStudio.results.reduce((n, r) => n + [...r.bad, ...r.warn].filter(w => /SVG text below|Small SVG/.test(w)).length, 0)")
-        bad = lambda: pg.evaluate("DeckStudio.results.flatMap(r => r.bad)")
-        before_small, before_bad = small(), bad()
-        pg.click("#autofix"); pg.wait_for_timeout(200); self.ready(pg)
-        self.assertLess(small(), before_small)
-        self.assertTrue(set(bad()) <= set(before_bad), bad())          # never adds a defect
+        self.assertEqual(pg.locator("#autofix, #x-png").count(), 0)   # removed at the user's request (3.4.2)
         pg.click("#edit")
         h1 = pg.frame_locator("iframe").locator("#stage > .slide.active h1").first
         h1.click(); pg.keyboard.press("End"); pg.keyboard.type(" TEST")
@@ -452,6 +447,11 @@ class TestStudioTools(unittest.TestCase):
         self.assertTrue(pdf.startswith(b"%PDF-1.4"))
         self.assertEqual(len(re.findall(rb"/Type /Page\b", pdf)), 10)   # one page per slide, no print dialog
         self.assertIn(b"/MediaBox [0 0 960 540]", pdf)
+        # a browser that paints the slide image blank (seen in Safari) must not yield an empty PDF: print fallback instead
+        pg.evaluate("""() => { const d = CanvasRenderingContext2D.prototype.drawImage;
+            CanvasRenderingContext2D.prototype.drawImage = function (img, ...a) { if (img instanceof HTMLImageElement) return; return d.call(this, img, ...a); }; }""")
+        pg.click("#x-pdf")
+        pg.wait_for_function("document.querySelector('#notes').textContent.includes('Impression ouverte')", timeout=60000)
         try:
             from pptx import Presentation
             self.assertEqual(len(Presentation(io.BytesIO(data)).slides), 10)
