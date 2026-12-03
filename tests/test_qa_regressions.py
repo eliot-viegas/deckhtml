@@ -7,6 +7,7 @@ Run: python -m unittest tests.test_qa_regressions -v
 from __future__ import annotations
 
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -445,6 +446,12 @@ class TestStudioTools(unittest.TestCase):
         self.assertEqual(sum(1 for n in names if n.startswith("ppt/media/image")), 10)
         self.assertIn("HBSC", z.read("ppt/notesSlides/notesSlide1.xml").decode("utf-8") + z.read("ppt/notesSlides/notesSlide2.xml").decode("utf-8"))
         self.assertTrue(z.read("ppt/media/image1.png").startswith(b"\x89PNG"))
+        with pg.expect_download(timeout=90000) as d:
+            pg.click("#x-pdf")
+        pdf = Path(d.value.path()).read_bytes()
+        self.assertTrue(pdf.startswith(b"%PDF-1.4"))
+        self.assertEqual(len(re.findall(rb"/Type /Page\b", pdf)), 10)   # one page per slide, no print dialog
+        self.assertIn(b"/MediaBox [0 0 960 540]", pdf)
         try:
             from pptx import Presentation
             self.assertEqual(len(Presentation(io.BytesIO(data)).slides), 10)

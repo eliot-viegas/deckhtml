@@ -37,7 +37,8 @@ sur un logo (étape 1, « relevez-les sur son logo »).
 
 ## Pendant la présentation
 `→` / `espace` suivante · `←` précédente · `N` notes de l'orateur · `O` sommaire · `F` plein écran · `H` masquer les commandes.
-PDF : Imprimer → Enregistrer en PDF, marges « Aucune », « Graphiques d'arrière-plan » cochés.
+PDF : bouton **PDF** du Studio (une page 16:9 par diapositive, rien n'est coupé). À défaut : Imprimer → Enregistrer en PDF,
+marges « Aucune », « Graphiques d'arrière-plan » cochés (dans Chrome ; Safari peut couper les pages).
 
 ## Selon votre IA
 | IA | Fichiers à joindre | Ce qu'il faut savoir |

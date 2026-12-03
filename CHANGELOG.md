@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.1 — 2026-12-03
+### Corrigé
+- Export PDF du Studio : fichier PDF construit directement (une page 16:9 par diapositive, 2400×1350), téléchargé sans boîte
+  d'impression ; l'impression du navigateur pouvait couper des diapositives selon le format de papier. L'ancienne voie
+  (impression) ne sert plus qu'en secours si le navigateur refuse le rendu en image.
+
 ## 3.4.0 — 2026-12-03
 ### Ajouté (Studio)
 - **Palette vérifiée** : les couleurs saisies, choisies ou relevées sur un logo sont transformées par le Studio en thème complet

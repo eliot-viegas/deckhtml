@@ -25,7 +25,8 @@ After the AI's answer, in the Studio: **Repair automatically** (small labels, co
 ↑ ↓ ✕ to reorder or delete slides, **Export** to PDF, PNG images or PowerPoint (PNG/PowerPoint in Chrome, Edge or Firefox).
 
 Keys: `→`/space next · `←` previous · `N` speaker notes · `O` overview · `F` fullscreen · `H` hide controls.
-PDF: Print → Save as PDF, margins “None”, background graphics on.
+PDF: the Studio's **PDF** button (one 16:9 page per slide, nothing cut). Otherwise Print → Save as PDF, margins “None”,
+background graphics on (in Chrome; Safari may cut pages).
 
 | AI | Attach | Notes |
 |---|---|---|

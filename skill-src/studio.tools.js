@@ -145,7 +145,9 @@ function deleteSlide(i) {
 // 4. exports
 const saveBlob = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); };
 const baseName = () => (deck.title || 'presentation').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'presentation';
-function exportPdf() {
+// PDF: one 16:9 page per slide, built here from the rendered slides (no print dialog, nothing cut);
+// if the browser cannot render slides to images (Safari), fall back to its print dialog
+function printPdf() {
   const f = document.createElement('iframe');
   f.style.cssText = 'position:fixed;left:-20000px;top:0;width:1600px;height:900px;border:0';
   f.onload = () => setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } finally { setTimeout(() => f.remove(), 120000); } }, 400);
@@ -153,8 +155,45 @@ function exportPdf() {
   f.srcdoc = built;
   notesState = notesState.filter(n => n[1] !== 'pdfHelp').concat([['fix', 'pdfHelp']]); render();
 }
+async function buildPdf(imgs) {
+  const enc = new TextEncoder(), chunks = [], offsets = [];
+  let len = 0;
+  const put = x => { const u = typeof x === 'string' ? enc.encode(x) : x; chunks.push(u); len += u.length; };
+  const obj = (n, body) => { offsets[n] = len; put(`${n} 0 obj\n`); body(); put('\nendobj\n'); };
+  // text strings in UTF-16BE so accents survive in the document title
+  const utf16 = str => '<FEFF' + [...str].map(c => { const cp = c.codePointAt(0); const u = cp > 0xFFFF ? [0xD800 + ((cp - 0x10000) >> 10), 0xDC00 + ((cp - 0x10000) & 0x3FF)] : [cp]; return u.map(v => v.toString(16).padStart(4, '0')).join(''); }).join('').toUpperCase() + '>';
+  const W = 960, H = 540, n = imgs.length, first = 4;
+  put('%PDF-1.4\n'); put(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+  obj(1, () => put('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => put(`<< /Type /Pages /Count ${n} /Kids [${imgs.map((_, k) => `${first + 3 * k} 0 R`).join(' ')}] >>`));
+  obj(3, () => put(`<< /Title ${utf16(deck.title || '')} /Creator (DeckHTML Studio) /Producer (DeckHTML Studio) >>`));
+  for (let k = 0; k < n; k++) {
+    const pg = first + 3 * k, content = `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+    const jpg = new Uint8Array(await imgs[k].blob.arrayBuffer());
+    obj(pg, () => put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${pg + 2} 0 R >> >> /Contents ${pg + 1} 0 R >>`));
+    obj(pg + 1, () => { put(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`); });
+    obj(pg + 2, () => { put(`<< /Type /XObject /Subtype /Image /Width ${imgs[k].w} /Height ${imgs[k].h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); put(jpg); put('\nendstream'); });
+  }
+  const total = first + 3 * n, xref = len;
+  put(`xref\n0 ${total}\n0000000000 65535 f \n` + offsets.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join(''));
+  put(`trailer\n<< /Size ${total} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(chunks, { type: 'application/pdf' });
+}
+async function exportPdf() {
+  const btn = $('x-pdf'), label = btn.textContent;
+  btn.disabled = true;
+  try {
+    const imgs = await renderSlides(1.5, (i, n) => { btn.textContent = T('exporting', { i, n }); }, 'image/jpeg');
+    imgs.forEach(im => { im.w = 2400; im.h = 1350; });
+    saveBlob(await buildPdf(imgs), baseName() + '.pdf');
+    notesState = notesState.filter(x => x[1] !== 'pdfHelp');
+  } catch (e) {
+    printPdf();
+  }
+  btn.textContent = label; btn.disabled = false; render();
+}
 // a slide is drawn into a canvas through an SVG <foreignObject>: works in Chromium and Firefox; Safari blocks reading it back
-async function renderSlides(scale = 1.5, onStep = () => {}) {
+async function renderSlides(scale = 1.5, onStep = () => {}, type = 'image/png') {
   const w = frame.contentWindow, d = frame.contentDocument;
   const css = [...d.querySelectorAll('style')].filter(s => s.id !== 'dh-edit').map(s => s.textContent).join('\n')
     + '\n.slide{visibility:visible!important;opacity:1!important;transform:none!important;transition:none!important}';
@@ -176,7 +215,7 @@ async function renderSlides(scale = 1.5, onStep = () => {}) {
     await new Promise((ok, ko) => { img.onload = ok; img.onerror = () => ko(new Error('render')); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
     const cv = document.createElement('canvas'); cv.width = 1600 * scale; cv.height = 900 * scale;
     const g = cv.getContext('2d'); g.scale(scale, scale); g.drawImage(img, 0, 0, 1600, 900);
-    const blob = await new Promise((ok, ko) => { try { cv.toBlob(b => (b ? ok(b) : ko(new Error('blob'))), 'image/png'); } catch (e) { ko(e); } });
+    const blob = await new Promise((ok, ko) => { try { cv.toBlob(b => (b ? ok(b) : ko(new Error('blob'))), type, 0.92); } catch (e) { ko(e); } });
     out.push({ blob, notes: (deck.slides[i].match(/<aside class="speaker-notes">([\s\S]*?)<\/aside>/) || [, ''])[1], label: slides[i].getAttribute('aria-label') || '' });
   }
   show(current);
