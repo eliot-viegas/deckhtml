@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeckHTML — présentations professionnelles avec n'importe quelle IA</title>
+<meta name="description" content="Des présentations HTML professionnelles et animées à partir d'un sujet et de couleurs, avec ChatGPT, Gemini, Claude ou toute autre IA. Gratuit, hors ligne, licence MIT.">
+<style>
+:root{--ink:#14161b;--muted:#5d6370;--line:#e3e4e8;--bg:#f6f6f3;--accent:#e10a1e;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{padding:56px 0 28px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.03em;margin:12px 0 16px}
+h1 b{color:var(--accent)}
+.lead{font-size:20px;color:var(--muted);max-width:760px;margin:0}
+.en{font-size:15px;color:var(--muted);margin-top:8px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
+.btn{display:inline-block;text-decoration:none;font-weight:650;border-radius:12px;padding:14px 20px;font-size:16px}
+.btn.primary{background:var(--ink);color:#fff}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:36px 0}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.step span{font-weight:800;color:var(--accent);font-size:22px}.step h2{font-size:19px;margin:6px 0}
+.step p{margin:0;color:var(--muted);font-size:15px}
+code{background:#eef0f3;border-radius:6px;padding:2px 6px;font-size:14px}
+pre{background:#14161b;color:#f3f3f1;border-radius:12px;padding:16px;overflow:auto;font-size:14px}
+img.show{width:100%;border-radius:14px;border:1px solid var(--line);margin:8px 0 24px}
+h3{font-size:22px;margin:40px 0 10px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}
+td,th{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}th{background:#14161b;color:#fff;font-weight:650}
+ul.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;padding:0;list-style:none}
+ul.ex a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);text-decoration:none}
+ul.ex a:hover,.btn.ghost:hover{border-color:var(--ink)}
+footer{padding:40px 0;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Gratuit · hors ligne · licence MIT</div>
+  <h1>Un <b>sujet</b>, des <b>couleurs</b>.<br>Une présentation professionnelle.</h1>
+  <p class="lead">DeckHTML donne à votre IA (ChatGPT, Gemini, Claude, Mistral…) tout ce qu'il faut pour produire une présentation animée, structurée et honnête, dans un seul fichier qui s'ouvre sur n'importe quel ordinateur.</p>
+  <p class="en">Give your AI everything it needs to produce a professional, animated, offline HTML presentation from a topic and colours.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/devlexus-cmd/deckhtml/releases/latest/download/DeckHTML-kit-3.0.0.zip">⬇ Télécharger le kit</a>
+    <a class="btn ghost" href="deckhtml-studio.html">Ouvrir le Studio en ligne</a>
+    <a class="btn ghost" href="SKILL.md" download>SKILL.md seul</a>
+  </div>
+</header>
+
+<div class="steps">
+  <div class="step"><span>1</span><h2>Joignez SKILL.md à votre IA</h2><p>Et <code>deckhtml.py</code> si elle sait exécuter du Python (ChatGPT, Claude, Gemini avec exécution de code).</p></div>
+  <div class="step"><span>2</span><h2>Écrivez votre demande</h2><p><code>Utilise DeckHTML. Sujet : … Couleurs : …</code><br>Ajoutez <code>mode compact</code> pour une IA de discussion sans outils.</p></div>
+  <div class="step"><span>3</span><h2>Ouvrez ou réparez</h2><p>Ouvrez le fichier reçu, ou collez la réponse dans le <a href="deckhtml-studio.html">Studio</a> qui vérifie chaque diapositive et télécharge <code>presentation.html</code>.</p></div>
+</div>
+
+<img class="show" src="docs/showcase.jpg" alt="Exemples de diapositives générées : analyse de données, processus informatique, soutenance, finance, pitch, droit" loading="lazy">
+
+<h3>Exemples (à ouvrir dans le navigateur)</h3>
+<ul class="ex">
+  <li><a href="examples/html/00-brief-minimal-banques.html">Banques européennes — brief minimal</a></li>
+  <li><a href="examples/html/01-analytics-decrochage.html">Décrochage étudiant — étude analytique</a></li>
+  <li><a href="examples/html/02-process-parcel.html">Behind a €39 order — process &amp; database (EN)</a></li>
+  <li><a href="examples/html/03-soutenance-teletravail.html">Télétravail — soutenance de mémoire</a></li>
+  <li><a href="examples/html/04-finance-festival.html">Festival — revue budgétaire</a></li>
+  <li><a href="examples/html/05-pitch-tandem.html">Tandem — product pitch (EN)</a></li>
+  <li><a href="examples/html/06-qualitatif-droit-oubli.html">Droit à l'oubli — sujet qualitatif</a></li>
+  <li><a href="examples/html/gallery.html">Galerie des 26 composants</a></li>
+</ul>
+<p style="color:var(--muted);font-size:14px">Touches : → / espace suivante · ← précédente · N notes · O sommaire · F plein écran. Les chiffres des exemples sont fictifs et signalés comme tels.</p>
+
+<h3>Selon votre IA</h3>
+<table>
+  <tr><th>IA</th><th>À joindre</th><th>Conseil</th></tr>
+  <tr><td>ChatGPT avec analyse de données, Claude avec exécution de code</td><td><code>SKILL.md</code> + <code>deckhtml.py</code></td><td>L'IA compile et vous donne le fichier.</td></tr>
+  <tr><td>Gemini, ChatGPT gratuit, Mistral Le Chat, Copilot, DeepSeek…</td><td><code>SKILL.md</code></td><td>Ajoutez « mode compact », collez la réponse dans le Studio.</td></tr>
+  <tr><td>Claude.ai (skills), Claude Code, Cursor, Codex</td><td><code>deckhtml-skill.zip</code></td><td>Installez le skill : l'agent compile, vérifie et corrige.</td></tr>
+</table>
+
+<h3>Pour les développeurs</h3>
+<pre>python deckhtml.py new -o brief.json
+python deckhtml.py compile brief.json -o presentation.html
+python deckhtml.py components</pre>
+<p>Sources, tests et documentation : <a href="https://github.com/devlexus-cmd/deckhtml">github.com/devlexus-cmd/deckhtml</a>.</p>
+
+<footer>DeckHTML 3.0 · licence MIT · Le Studio fonctionne entièrement dans votre navigateur : rien de ce que vous collez n'est envoyé sur Internet.</footer>
+</div>
+</body>
+</html>

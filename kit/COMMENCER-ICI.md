@@ -16,7 +16,7 @@ ordinateur (Windows, Mac, Linux, Chromebook) sans logiciel ni connexion.
    Avec une IA de discussion sans outils (Gemini, Mistral, Copilot, ChatGPT gratuit…), ajoutez **`mode compact`** :
    la réponse est deux fois plus courte et ne risque pas d'être coupée.
 3. **Ouvrez le fichier** obtenu (double-clic). Si l'IA vous a donné du code au lieu d'un fichier, ou si quelque chose
-   s'affiche mal : ouvrez **`deckhtml-studio.html`**, collez le code ou déposez le fichier, puis cliquez sur
+   s'affiche mal : ouvrez le **Studio** (https://devlexus-cmd.github.io/deckhtml/deckhtml-studio.html, ou `deckhtml-studio.html` hors ligne), collez le code ou déposez le fichier, puis cliquez sur
    « Télécharger presentation.html ». Le Studio vérifie chaque diapositive et répare le moteur de navigation.
 
 Facultatif dans le message : public, durée, langue, nombre de diapositives, documents sources (joignez-les).
