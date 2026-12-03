@@ -1,42 +1,58 @@
-# Tester DeckHTML avec ChatGPT, Gemini ou une autre IA (15 minutes par IA)
+# Tester DeckHTML dans les différentes IA (environ 15 minutes par IA)
 
-But : savoir si une IA donnée produit une présentation correcte avec le kit, et quoi améliorer.
-Faites chaque test dans une **nouvelle conversation**, sans autre instruction.
+But : savoir quelles IA produisent une présentation correcte avec le kit, et quoi corriger avant la livraison.
+Vous n'avez rien de technique à vérifier : rassemblez les fichiers, l'analyse sera faite ensuite.
 
-## Test 1 — brief minimal (toutes les IA)
-1. Joignez `SKILL.md` (et `deckhtml.py` si l'IA exécute du Python).
-2. Envoyez :
-   ```
-   Utilise DeckHTML (fichier joint). Sujet : l'impact des réseaux sociaux sur le sommeil des adolescents.
-   Couleurs : vert sapin et jaune moutarde. Donne-moi le fichier presentation.html complet.
-   ```
-   Sans outils : ajoutez `mode compact`.
-3. Ouvrez `deckhtml-studio.html`, déposez le fichier ou collez la réponse, cliquez sur **Vérifier**.
+## Les IA à tester
+| Code | IA | Fichiers à joindre |
+|---|---|---|
+| `chatgpt-gratuit` | ChatGPT sans abonnement | `SKILL.md` |
+| `chatgpt-plus` | ChatGPT avec analyse de données | `SKILL.md` + `deckhtml.py` |
+| `gemini` | Gemini (application ou gemini.google.com) | `SKILL.md` |
+| `claude` | Claude.ai | `SKILL.md` + `deckhtml.py` (ou skill installé : `deckhtml-skill.zip`) |
+| `mistral` ou `copilot` | Mistral Le Chat ou Microsoft Copilot | `SKILL.md` |
 
-## Test 2 — données chiffrées (vérifie l'honnêteté et les calculs)
+Règles : **une nouvelle conversation par test**, aucune autre consigne, aucune aide à l'IA pendant le premier essai.
+
+## Les tests
+**Test 1 — sujet minimal**
 ```
-Utilise DeckHTML. Sujet : évaluation d'un modèle de détection de fraude, jeu de données fictif de 200 cas.
-Matrice : TN=90, FP=20, FN=10, TP=80. Couleurs : violet et blanc. 8 diapositives.
+Utilise DeckHTML (fichier joint). Sujet : l'impact des réseaux sociaux sur le sommeil des adolescents.
+Couleurs : vert sapin et jaune moutarde. Donne-moi le fichier presentation.html complet.
 ```
-Attendu : exactitude 85,0 %, précision 80,0 %, rappel 88,9 % ; aucune AUC ; données marquées « fictives ».
 
-## Test 3 — anglais, sans chiffres
+**Test 1b — même sujet en mode compact** (seulement pour les IA sans Python : `chatgpt-gratuit`, `gemini`, `mistral`/`copilot`)
+Même message, en ajoutant à la fin : `mode compact`. Ce test dit si le Studio est utile.
+
+**Test 2 — données chiffrées** (vérifie l'honnêteté et les calculs)
 ```
-Use DeckHTML. Topic: deployment plan of a fictional HR tool, 3 phases of 4 weeks, no observed KPI.
+Utilise DeckHTML (fichier joint). Sujet : évaluation d'un modèle de détection de fraude, jeu de données fictif
+de 200 cas. Matrice : TN=90, FP=20, FN=10, TP=80. Couleurs : violet et blanc. 8 diapositives.
+```
+
+**Test 3 — anglais, sans chiffres**
+```
+Use DeckHTML (attached). Topic: deployment plan of a fictional HR tool, 3 phases of 4 weeks, no observed KPI.
 Colours: orange and charcoal.
 ```
 
-## Ce qu'il faut noter (copiez ce tableau)
-| Question | Réponse |
-|---|---|
-| IA, version / offre, date | |
-| Fichiers joints, outils activés (code, navigateur) | |
-| L'IA a-t-elle livré un fichier, un bloc de code, ou une réponse coupée ? | |
-| Résultat du Studio : nombre de diapositives, nombre « à corriger » | |
-| La navigation (←/→, N, O) fonctionne-t-elle après réparation ? | |
-| Chiffres ou sources inventés ? Noms fictifs (« Prénom Nom ») ? | |
-| Note globale /10 et 3 diapositives les plus faibles (pourquoi) | |
-| Combien d'allers-retours pour corriger ? | |
+## Ce qu'il faut garder pour chaque test
+1. **La présentation**, nommée `<code-IA>-test<N>.html` (ex. `gemini-test2.html`, `gemini-test1b.html`).
+   - Si l'IA donne un fichier : téléchargez-le.
+   - Si elle donne du code : copiez tout le code dans un fichier texte nommé ainsi.
+   - En mode compact : collez la réponse dans `deckhtml-studio.html` et téléchargez le résultat (gardez aussi le texte brut, nommé `<code-IA>-test1b-brut.txt`).
+2. **Le message de l'IA**, copié dans `<code-IA>-test<N>-message.txt`.
+3. **Une ligne dans `resultats.md`** (modèle ci-dessous).
 
-Envoyez ce tableau, la présentation (`presentation.html`) et le message de l'IA : ils permettent de corriger
-`SKILL.md` pour cette IA précise.
+```
+| IA | Test | Fichier / code / coupé | S'ouvre et se navigue (←/→, N, O) ? | Chiffres ou noms inventés ? | Note /10 | Remarque |
+|---|---|---|---|---|---|---|
+| gemini | 1 | code | oui | non | 7 | diapo 5 dense |
+```
+
+Mettez tout dans le dossier `resultats/` et transmettez-le : les présentations seront analysées
+(contrôles techniques, captures, vérification des chiffres) et `SKILL.md` sera corrigé pour chaque IA.
+
+## Critères pour livrer
+Sur ChatGPT et Gemini au minimum : chaque présentation s'ouvre et se navigue sans réparation manuelle,
+aucun chiffre, source ou nom inventé, aucun défaut bloquant au contrôle, note moyenne d'au moins 7/10.
