@@ -612,29 +612,43 @@ def timeline(data: dict, ctx: Ctx) -> Rendered:
     n = len(ev)
     if ctx.variant == "vertical":
         items = []
+        # scale the type to the room per event so a short chronology fills its column instead of floating
+        room = ctx.h / max(n, 1)
+        ds, ts, xs_, dc = (32, 32, 23, 190) if room >= 150 else (28, 28, 21, 175) if room >= 120 else (24, 25, 19, 160)
         for i, e in enumerate(ev):
             d = stagger(i, n, ctx.delay + 100, 900)
             acc = e.get("emphasis")
             items.append(
-                f'<li {motion("m-rev", d)} style="display:grid;grid-template-columns:160px 28px 1fr;gap:18px;align-items:start;padding:12px 0">'
-                f'<b style="font-size:24px;color:var(--accentText);text-align:right;font-variant-numeric:tabular-nums">{inline(e["date"])}</b>'
-                f'<span style="width:18px;height:18px;margin-top:6px;border-radius:50%;background:{"var(--accent)" if acc else "var(--surface)"};border:3px solid var(--accent)"></span>'
-                f'<div><h3 style="font-size:25px;line-height:1.25">{inline(e["title"])}</h3>'
-                + (f'<p style="font-size:19px;color:var(--muted);line-height:1.45;margin-top:4px">{inline(e["text"])}</p>' if e.get("text") else "")
+                f'<li {motion("m-rev", d)} style="display:grid;grid-template-columns:{dc}px 28px 1fr;gap:18px;align-items:start;padding:12px 0">'
+                f'<b style="font-size:{ds}px;line-height:1.2;color:var(--accentText);text-align:right;font-variant-numeric:tabular-nums">{inline(e["date"])}</b>'
+                f'<span style="width:18px;height:18px;margin-top:{round(ds * 0.6 - 8)}px;border-radius:50%;background:{"var(--accent)" if acc else "var(--surface)"};border:3px solid var(--accent)"></span>'
+                f'<div><h3 style="font-size:{ts}px;line-height:1.2">{inline(e["title"])}</h3>'
+                + (f'<p style="font-size:{xs_}px;color:var(--muted);line-height:1.45;margin-top:4px">{inline(e["text"])}</p>' if e.get("text") else "")
                 + "</div></li>")
-        html = (f'<ol style="position:relative;display:flex;flex-direction:column;justify-content:center;height:100%">'
-                f'<span aria-hidden="true" style="position:absolute;left:191px;top:8%;bottom:8%;width:2px;background:var(--line)"></span>{"".join(items)}</ol>')
+        html = (f'<ol style="position:relative;display:flex;flex-direction:column;justify-content:space-evenly;height:100%">'
+                f'<span aria-hidden="true" style="position:absolute;left:{dc + 31}px;top:6%;bottom:6%;width:2px;background:var(--line)"></span>{"".join(items)}</ol>')
         return Rendered(html, [], {})
     w, h = ctx.w, ctx.h
     alt = n > 4
     slot = w / n
     tw = min(slot * (1.8 if alt else 0.92), 360)
-    blocks = []
-    for i, e in enumerate(ev):
-        tl = wrap(e["title"], 21, tw, True, 2)
-        xl = wrap(e.get("text", ""), 17, tw, False, 3) if e.get("text") else []
-        bh = 30 + 12 + len(tl) * 21 * 1.2 + (len(xl) * 17 * 1.35 + 6 if xl else 0)
-        blocks.append((tl, xl, bh))
+
+    def measure(k: float):
+        fd, ft, fx = 20 * k, 21 * k, 17 * k
+        bl = []
+        for e in ev:
+            tl = wrap(e["title"], ft, tw, True, 2)
+            xl = wrap(e.get("text", ""), fx, tw, False, 3) if e.get("text") else []
+            bl.append((tl, xl, 30 * k + 12 + len(tl) * ft * 1.2 + (len(xl) * fx * 1.35 + 6 if xl else 0)))
+        up = max((b[2] for i, b in enumerate(bl) if alt and i % 2 == 0), default=0)
+        down = max((b[2] for i, b in enumerate(bl) if not (alt and i % 2 == 0)), default=0)
+        return bl, ((up + 44) if alt else 24) + 30 + down + 8
+    # a chronology alone in a tall block gets a larger type scale instead of floating in empty space
+    for kf in (1.35, 1.2, 1.0):
+        blocks, H0 = measure(kf)
+        if kf == 1.0 or H0 <= h * 0.85:
+            break
+    fd, ft, fx = 20 * kf, 21 * kf, 17 * kf
     years = [re.match(r"\D*(\d{4})", str(e["date"])) for e in ev]
     if data.get("proportional", True) and all(years) and n > 2:
         ys = [int(m.group(1)) for m in years]
@@ -669,10 +683,10 @@ def timeline(data: dict, ctx: Ctx) -> Rendered:
         if up:
             g.append(f'<line x1="{r(cx)}" y1="{r(ly - 13)}" x2="{r(cx)}" y2="{r(ly - 26)}" stroke="var(--line)" stroke-width="2"/>')
         tx = min(max(cx, tw / 2 + 2), w - tw / 2 - 2)  # keep wrapped labels inside the frame
-        g.append(text(tx, ytop + 14, plain(e["date"]), 20, "middle", 800, fill="var(--accentText)", baseline="middle"))
-        g.append(tspans(tx, ytop + 42, tl, 21, 1.2, "middle", 700, valign="top"))
+        g.append(text(tx, ytop + 14 * kf, plain(e["date"]), round(fd, 1), "middle", 800, fill="var(--accentText)", baseline="middle"))
+        g.append(tspans(tx, ytop + 30 * kf + 12, tl, round(ft, 1), 1.2, "middle", 700, valign="top"))
         if xl:
-            g.append(tspans(tx, ytop + 42 + len(tl) * 21 * 1.2 + 6, xl, 17, 1.35, "middle", 400, "var(--muted)", valign="top"))
+            g.append(tspans(tx, ytop + 30 * kf + 12 + len(tl) * ft * 1.2 + 6, xl, round(fx, 1), 1.35, "middle", 400, "var(--muted)", valign="top"))
         g.append("</g>")
         out.append("".join(g))
     out.append("</svg>")
@@ -950,17 +964,20 @@ def stepper(data: dict, ctx: Ctx) -> Rendered:
     hi = set(data.get("highlight") or [])
     n = len(steps)
     w = ctx.w
-    h = min(ctx.h, 104)
     slot = w / n
+    # larger circles and labels when the block has room (a stepper given a whole row should not look like a footnote)
+    k = 1.4 if ctx.h >= 190 and slot >= 190 else 1.2 if ctx.h >= 140 and slot >= 160 else 1.0
+    cy, fl = 26 * k, round(17 * k, 1)
+    h = min(max(ctx.h, 104), 104 * k)
     out = [svg_open(ctx, w, h, "; ".join(f"{i + 1}. {plain(s)}" for i, s in enumerate(steps)), natural=True)]
-    out.append(f'<line x1="{r(slot / 2)}" y1="26" x2="{r(w - slot / 2)}" y2="26" stroke="var(--line)" stroke-width="2"/>')
+    out.append(f'<line x1="{r(slot / 2)}" y1="{r(cy)}" x2="{r(w - slot / 2)}" y2="{r(cy)}" stroke="var(--line)" stroke-width="2"/>')
     for i, s in enumerate(steps):
         cx = (i + 0.5) * slot
         on = i in hi
         d = stagger(i, n, ctx.delay + 100, 800)
-        out.append(f'<g {motion("m-pop", d)}><circle cx="{r(cx)}" cy="26" r="{19 if on else 16}" fill="{"var(--accent)" if on else "var(--surface)"}" stroke="{"var(--accent)" if on else "var(--line)"}" stroke-width="2"/>'
-                   + text(cx, 26, str(i + 1), 15, "middle", 750, fill="var(--accentOn)" if on else "var(--muted)", baseline="central") + "</g>")
-        out.append(tspans(cx, 64, wrap(s, 17, slot - 6, on, 2), 17, 1.15, "middle", 700 if on else 400, None if on else "var(--muted)", valign="top"))
+        out.append(f'<g {motion("m-pop", d)}><circle cx="{r(cx)}" cy="{r(cy)}" r="{r((19 if on else 16) * k)}" fill="{"var(--accent)" if on else "var(--surface)"}" stroke="{"var(--accent)" if on else "var(--line)"}" stroke-width="2"/>'
+                   + text(cx, cy, str(i + 1), round(15 * k, 1), "middle", 750, fill="var(--accentOn)" if on else "var(--muted)", baseline="central") + "</g>")
+        out.append(tspans(cx, 64 * k, wrap(s, fl, slot - 6, on, 2), fl, 1.15, "middle", 700 if on else 400, None if on else "var(--muted)", valign="top"))
     out.append("</svg>")
     return Rendered("".join(out), [], {})
 

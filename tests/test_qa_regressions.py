@@ -44,6 +44,7 @@ GEOM_CASES = {
     "masked text": ('<p style="position:absolute;left:0;top:0;font-size:24px">Texte caché</p><div style="position:absolute;left:0;top:0;width:300px;height:60px;background:#123"></div>', "masked"),
     "low contrast": ('<p style="position:absolute;left:0;top:0;font-size:20px;color:#c9c9c9">Texte pâle illisible</p>', "Contrast"),
     "text below 14px": ('<p style="position:absolute;left:0;top:0;font-size:11px">Minuscule</p>', "below 14px"),
+    "label crossing a shape edge": ('<svg viewBox="0 0 400 200" style="position:absolute;left:0;top:0;width:400px;height:200px"><rect x="0" y="0" width="300" height="60" fill="#333"/><text x="10" y="100" font-size="80" fill="#333">200</text></svg>', "crosses a shape edge"),
     "clipped container": ('<div style="position:absolute;left:0;top:0;height:20px;width:300px;overflow:hidden"><p style="font-size:24px">Ligne 1</p><p style="font-size:24px">Ligne 2</p></div>', "clipping"),
 }
 HEALTHY = '<p style="position:absolute;left:0;top:0;font-size:24px">Texte sain lisible</p>'
@@ -72,6 +73,7 @@ class TestGeometryRegressions(unittest.TestCase):
     def probe(self, snippet: str) -> dict:
         self.page.evaluate("()=>{DeckHTML.show(1);DeckHTML.finish()}")  # text-only slide, free lower area
         self.page.evaluate("(h)=>{const b=document.querySelector('.slide.active .s-body');b.querySelector('.qa-fixture')?.remove();"
+                           "b.querySelectorAll('.blk.fill').forEach(x=>x.classList.remove('fill','dense'));"  # keep the lower area free
                            "const d=document.createElement('div');d.className='qa-fixture';d.style.cssText='position:absolute;left:0;top:300px;width:1px;height:1px';"
                            "d.innerHTML=h;b.appendChild(d)}", snippet)
         return self.page.evaluate(GEOMETRY)
@@ -85,6 +87,18 @@ class TestGeometryRegressions(unittest.TestCase):
             with self.subTest(defect=name):
                 r = self.probe(snippet)
                 self.assertTrue(any(term.lower() in x.lower() for x in r["bad"]), f"{name}: {r['bad']}")
+
+    def test_label_on_its_own_backdrop_is_not_a_defect(self):
+        # pill over a lane edge, badge over a card corner: the label sits wholly on a shape painted above
+        snippet = ('<svg viewBox="0 0 400 200" style="position:absolute;left:0;top:0;width:400px;height:200px"><rect x="0" y="0" width="400" height="60" fill="#eee"/>'
+                   '<rect x="20" y="40" width="90" height="40" fill="#fff"/><text x="30" y="68" font-size="22" fill="#111">yes</text></svg>')
+        self.assertEqual(self.probe(snippet)["bad"], [])
+
+    def test_tight_big_number_and_label_are_not_a_collision(self):
+        # glyph cells overlap (line-height 1.04) but the letters do not: false positive in 3.1.0
+        snippet = ('<div class="insight" style="position:absolute;left:0;top:0;width:600px"><div><div class="v" style="--iv:100px">84,2 %</div>'
+                   '<div class="l">Score F1</div></div></div>')
+        self.assertEqual(self.probe(snippet)["bad"], [])
 
     def test_intentional_overlap_annotation_is_respected(self):
         snippet = GEOM_CASES["HTML collision"][0].replace("<div ", '<div data-overlap-reason="décor volontaire" ', 1)
@@ -167,6 +181,155 @@ class TestStudio(unittest.TestCase):
         self.assertNotIn("<script>alert", html)
         self.assertNotIn("example.com", html)
         self.assertNotIn("%%DH_", html)
+
+
+TRIALS = ROOT / "docs" / "ai-tests"
+
+
+def studio_run(pg, text: str) -> None:
+    pg.evaluate("(t)=>DeckStudio.run(t)", text)
+    pg.wait_for_function("!/Vérification/.test(document.getElementById('summary').textContent)", timeout=30000)
+
+
+@unittest.skipUnless(HAVE_PW, "Playwright not installed: AI-trial regression BLOCKED")
+class TestAiTrials(unittest.TestCase):
+    """The first outputs of real or simulated AI tests are kept verbatim in docs/ai-tests/ and replayed here."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pw = sync_playwright().start()
+        cls.browser = cls.pw.chromium.launch()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.pw.stop()
+
+    def studio(self):
+        pg = self.browser.new_page(viewport={"width": 1400, "height": 900})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto((ROOT / "deckhtml-studio.html").resolve().as_uri())
+        return pg, errs
+
+    def test_raw_markdown_answer_is_assembled_and_composition_is_reported(self):
+        pg, errs = self.studio()
+        studio_run(pg, (TRIALS / "2026-12-03-chatgpt-gratuit-SIMULATION" / "chatgpt-gratuit-test1b-brut.txt").read_text(encoding="utf-8"))
+        n = pg.evaluate("DeckStudio.results.length")
+        fix = pg.evaluate("DeckStudio.fixText")
+        rows = pg.evaluate("[...document.querySelectorAll('#slides li')].map(l=>l.className)")
+        pg.close()
+        self.assertEqual(errs, [])
+        self.assertEqual(n, 8)
+        self.assertIn("Diapositive 2", fix)
+        self.assertIn("viewBox", fix)          # small SVG labels come with the sizing advice
+        self.assertIn("wa", rows)               # composition warnings are visible, not only defects
+
+    def test_step_one_builds_the_message_and_ships_the_skill(self):
+        pg, errs = self.studio()
+        pg.fill("#q-topic", "le vélo en ville")
+        pg.fill("#q-colors", "bleu canard et corail")
+        msg = pg.input_value("#prompt")
+        size = pg.evaluate("document.documentElement.outerHTML.length")
+        pg.close()
+        self.assertEqual(errs, [])
+        self.assertIn("Sujet : le vélo en ville. Couleurs : bleu canard et corail.", msg)
+        html = (ROOT / "deckhtml-studio.html").read_text(encoding="utf-8")
+        self.assertIn(json.dumps((ROOT / "SKILL.md").read_text(encoding="utf-8")[:200], ensure_ascii=False)[1:-1].replace("</", "<\\/"), html)
+        self.assertGreater(size, 300000)  # SKILL.md and deckhtml.py are embedded: one file is enough
+
+    def test_logo_colours_are_read_exactly(self):
+        # brand colours guessed from memory were wrong in a Gemini test: the Studio reads them from the logo instead
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120"><rect width="300" height="120" fill="#fff"/>'
+               '<circle cx="60" cy="60" r="50" fill="#0B6E4F"/><rect x="130" y="30" width="150" height="60" fill="#E9B44C"/></svg>')
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "logo.svg"
+            f.write_text(svg, encoding="utf-8")
+            pg, errs = self.studio()
+            pg.set_input_files("#logo-file", str(f))
+            pg.wait_for_function("document.getElementById('q-colors').value.includes('#')", timeout=5000)
+            colours, msg = pg.input_value("#q-colors"), pg.input_value("#prompt")
+            pg.close()
+        self.assertEqual(errs, [])
+        self.assertEqual(sorted(colours.split(", ")), ["#0B6E4F", "#E9B44C"])
+        self.assertIn("codes exacts", msg)
+
+    def test_english_deck_gets_english_controls(self):
+        pg, _ = self.studio()
+        studio_run(pg, (TRIALS / "2026-12-03-chatgpt-gratuit-SIMULATION" / "chatgpt-gratuit-test3.html").read_text(encoding="utf-8"))
+        html = pg.evaluate("DeckStudio.html")
+        pg.close()
+        self.assertIn('<html lang="en"', html)
+        self.assertIn('aria-label="Previous"', html)
+
+    def test_compact_body_declares_language_and_grammar(self):
+        frag = '<title>Plan</title><style>:root{--bg:#fff}</style><body lang="de" class="g-finance"><section class="slide"><h2>Ein Titel</h2><aside class="speaker-notes">n</aside></section>'
+        pg, _ = self.studio()
+        studio_run(pg, frag)
+        html = pg.evaluate("DeckStudio.html")
+        pg.close()
+        self.assertIn('<html lang="de"', html)
+        self.assertIn('class="g-finance"', html)
+        self.assertIn("<title>Plan</title>", html)
+
+    def test_hand_written_french_shell_is_relabelled_in_english(self):
+        html = (TRIALS / "2026-12-03-chatgpt-gratuit-SIMULATION" / "chatgpt-gratuit-test3.html").read_text(encoding="utf-8")
+        engine = (ROOT / "deckhtml" / "runtime" / "engine.js").read_text(encoding="utf-8")
+        html = html[:html.index("<script>") + 8] + engine + html[html.index("</script>"):]
+        pg = self.browser.new_page(viewport={"width": 1600, "height": 900})
+        pg.set_content(html)
+        pg.wait_for_function("!!window.DeckHTML")
+        label = pg.get_attribute("#prev", "aria-label")
+        pg.close()
+        self.assertEqual(label, "Previous")
+
+    def probe_file(self, path: Path) -> dict:
+        pg = self.browser.new_page(viewport={"width": 1600, "height": 900}, reduced_motion="reduce")
+        pg.goto(path.resolve().as_uri())
+        pg.wait_for_function("!!window.DeckHTML")
+        out = {}
+        for i in range(pg.evaluate("DeckHTML.count")):
+            pg.evaluate("(i)=>{DeckHTML.show(i);DeckHTML.finish()}", i)
+            out[i + 1] = pg.evaluate(GEOMETRY)
+        pg.close()
+        return out
+
+    def test_simulated_free_chatgpt_decks(self):
+        d = TRIALS / "2026-12-03-chatgpt-gratuit-SIMULATION"
+        t2 = self.probe_file(d / "chatgpt-gratuit-test2.html")
+        self.assertTrue(any("crosses a shape edge" in x for x in t2[1]["bad"]), t2[1]["bad"])  # « 200 » on the bar
+        for k in (4, 7):
+            self.assertEqual(t2[k]["bad"], [], (k, t2[k]["bad"]))  # typographic false positives of 3.1.0
+        t3 = self.probe_file(d / "chatgpt-gratuit-test3.html")
+        self.assertTrue(any("below 14px" in x for x in t3[1]["bad"]))  # 11.9 px SVG labels on the cover
+        self.assertTrue(t3[4]["layout"], "sparse slide must be reported")
+
+    def test_mistral_deck(self):
+        r = self.probe_file(TRIALS / "2026-12-03-mistral-le-chat-gratuit" / "mistral-test1.html")
+        self.assertEqual([k for k, v in r.items() if v["bad"]], [4])  # 13 px labels in the evening timeline
+        self.assertTrue(any("Empty column" in x for x in r[3]["layout"]))
+
+
+@unittest.skipUnless(HAVE_PW, "Playwright not installed: densify test BLOCKED")
+class TestDensify(unittest.TestCase):
+    def test_short_cards_fill_their_cell_and_lone_dark_card_does_not(self):
+        spec = json.loads(json.dumps(BASE))
+        spec["slides"].append({"id": "c", "layout": "content", "title": "Trois conditions courtes", "notes": "n", "columns": [2, 1],
+                               "blocks": [{"component": "cards", "variant": "top", "data": {"items": [{"title": "Un", "text": "Court."}, {"title": "Deux", "text": "Court."}]}},
+                                          {"component": "cards", "variant": "dark-first", "data": {"items": [{"title": "Lecture", "text": "Une phrase."}]}}]})
+        html, _ = compile_spec(spec)
+        with sync_playwright() as pw:
+            b = pw.chromium.launch()
+            pg = b.new_page(viewport={"width": 1600, "height": 900}, reduced_motion="reduce")
+            pg.set_content(html)
+            pg.wait_for_function("!!window.DeckHTML")
+            classes = pg.evaluate("[...document.querySelectorAll('#c .s-body > .blk')].map(b=>b.className)")
+            pg.evaluate("DeckHTML.show(2);DeckHTML.finish()")
+            r = pg.evaluate(GEOMETRY)
+            b.close()
+        self.assertIn("fill", classes[0])
+        self.assertNotIn("fill", classes[1])
+        self.assertEqual(r["bad"], [])
 
 
 @unittest.skipUnless(HAVE_PW, "Playwright not installed: edge-case test BLOCKED")

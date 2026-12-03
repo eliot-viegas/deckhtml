@@ -21,8 +21,14 @@ cible de 85. Détails, corrections appliquées et défauts restants : `docs/VISU
   les compositions. Les contrôles détectent des défauts mesurables, pas un manque de pertinence.
 - Heuristiques du validateur : les collisions sont calculées sur des rectangles ; le contraste sur image ou
   dégradé est renvoyé en revue manuelle ; des faux positifs restent possibles (annoter `data-overlap-reason`).
-- Le mode « SKILL.md seul » dépend de la capacité du modèle à recopier fidèlement ~30 Ko de runtime ; un modèle
-  à sortie limitée peut tronquer le fichier. Le mode agent (compilateur) est recommandé.
+- Le mode « SKILL.md seul » produit par défaut un bloc compact (≈ 17–37 Ko pour 8–10 diapositives) que le Studio
+  complète ; une sortie très limitée peut encore le tronquer. Le fichier complet demande de recopier ~36 Ko de moteur.
+  Le mode agent (compilateur) reste le plus fiable. `SKILL.md` pèse 120 Ko : certaines IA refusent l'extension `.md`
+  (utiliser `SKILL.txt`) ou les fichiers volumineux.
+- Le moteur agrandit et étire les listes, cartes, tableaux et textes courts qui laissent une bande vide (mesure au
+  chargement, annulée en cas de débordement, `data-fill="off"` pour désactiver) ; il ne peut pas agrandir un SVG dessiné
+  trop petit ni remplir une moitié de diapositive vide. Les avertissements de composition (remplissage, bandes et colonnes
+  vides) sont des heuristiques : un texte fin sur toute la hauteur peut être compté comme peu rempli.
 - Disposition des diagrammes : grille logique et routage orthogonal ; pas de solveur de croisements optimal.
   Au-delà de ~16 nœuds, scinder (vue d'ensemble + zoom). Le routage avertit quand une arête traverse un nœud.
 - Polices système : métriques différentes selon l'OS. Aucune police n'est embarquée (pas de fichier sous licence

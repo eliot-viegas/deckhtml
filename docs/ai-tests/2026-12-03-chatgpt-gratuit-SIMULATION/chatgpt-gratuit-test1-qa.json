@@ -1,0 +1,99 @@
+{
+  "results": [
+    {
+      "bad": [],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 10,
+        "coverage": null
+      }
+    },
+    {
+      "bad": [],
+      "warn": [
+        "Small SVG text 14.9px: Échanges",
+        "Small SVG text 14.9px: Temps repoussé",
+        "Small SVG text 14.9px: Horaire contraint"
+      ],
+      "manual": [],
+      "stats": {
+        "texts": 24,
+        "coverage": 0.22743055555555555
+      }
+    },
+    {
+      "bad": [],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 21,
+        "coverage": 0.4166666666666667
+      }
+    },
+    {
+      "bad": [],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 19,
+        "coverage": 0.6927083333333334
+      }
+    },
+    {
+      "bad": [
+        "Text collision: Observer / avant de conclure"
+      ],
+      "warn": [
+        "Small text 15px: Dimension",
+        "Small text 15px: Mesure envisageable",
+        "Small text 15px: Limite"
+      ],
+      "manual": [],
+      "stats": {
+        "texts": 25,
+        "coverage": 0.7395833333333334
+      }
+    },
+    {
+      "bad": [],
+      "warn": [
+        "Small SVG text 15.3px: SOIRÉE",
+        "Small SVG text 15.3px: Écran rangé"
+      ],
+      "manual": [],
+      "stats": {
+        "texts": 19,
+        "coverage": 0.5729166666666666
+      }
+    },
+    {
+      "bad": [],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 18,
+        "coverage": 0.2934027777777778
+      }
+    },
+    {
+      "bad": [],
+      "warn": [
+        "Small SVG text 14.9px: SOIRÉE",
+        "Small SVG text 14.9px: Écran rangé"
+      ],
+      "manual": [],
+      "stats": {
+        "texts": 14,
+        "coverage": 0.5772569444444444
+      }
+    }
+  ],
+  "summary": "8 diapositives · 1 à corriger",
+  "notes": "Moteur remplacé par la version officielle 3.1.0.",
+  "navigation": true,
+  "notes_panel": true,
+  "overview": true,
+  "errors": [],
+  "external_requests": []
+}

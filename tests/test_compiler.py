@@ -354,6 +354,12 @@ class TestCompiler(unittest.TestCase):
             compile_spec(deck([s]), base_dir=ROOT / "examples" / "specs")
         self.assertTrue(any(i.type == "security" for i in cm.exception.issues))
 
+    def test_skill_contains_every_recipe(self):
+        from deckhtml.skillbuild import RECIPE_TITLES
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        for rid, title in RECIPE_TITLES.items():
+            self.assertIn(f"### {title}", skill, rid)  # r10–r12 were silently dropped in 3.1.0
+
     def test_skill_embeds_current_runtime(self):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         rt = runtime_files()

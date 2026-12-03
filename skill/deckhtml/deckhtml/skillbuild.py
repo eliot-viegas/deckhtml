@@ -86,6 +86,19 @@ RECIPE_SPEC = {
                                          {"component": "insight", "card": "dark", "data": {"items": [{"label": "Lecture", "text": "Une phrase d'interprétation."}]}}]},
         {"id": "r12", "layout": "statement", "section": "Thèse", "kicker": "Surtitre", "title": "Une **déclaration forte** et ses cartes", "notes": "Notes.",
          "blocks": [{"component": "cards", "variant": "top", "data": {"items": [{"eyebrow": "Un", "title": "Carte", "text": "Texte court."}, {"eyebrow": "Deux", "title": "Carte", "text": "Texte court."}]}}]},
+        {"id": "r13", "layout": "content", "section": "Histoire", "title": "Une **chronologie verticale** et sa lecture", "notes": "Notes.", "columns": [3, 2],
+         "blocks": [{"component": "timeline", "variant": "vertical", "data": {"events": [{"date": "1990", "title": "Origine", "text": "Une phrase qui explique l'événement"}, {"date": "2005", "title": "Tournant", "text": "Une phrase qui explique l'événement", "emphasis": True},
+                                                                                   {"date": "2016", "title": "Généralisation", "text": "Une phrase qui explique l'événement"}, {"date": "2024", "title": "Aujourd'hui", "text": "Une phrase qui explique l'événement"}]}},
+                    {"component": "insight", "card": "dark", "data": {"items": [{"label": "Ce qui change", "text": "Une phrase d'interprétation qui relie les dates entre elles."},
+                                                                                {"label": "Ce qui reste", "text": "Une phrase sur ce qui n'a pas bougé, ou sur la limite de la frise."}]}}]},
+        {"id": "r14", "layout": "content", "section": "Avant / après", "title": "**Avant / après** : ce que la démarche change", "notes": "Notes.", "arrange": "column", "rows": [0.42, 1],
+         "blocks": [{"component": "stepper", "data": {"steps": ["Constat", "Diagnostic", "Action", "Suivi"], "highlight": [2]}},
+                    {"component": "cards", "variant": "dark-last", "data": {"items": [{"eyebrow": "Avant", "title": "La situation de départ", "list": ["Premier constat", "Deuxième constat", "Troisième constat"]},
+                                                                                     {"eyebrow": "Après", "title": "La situation visée", "list": ["Premier effet attendu", "Deuxième effet attendu", "Troisième effet attendu"]}]}}]},
+        {"id": "r15", "layout": "content", "section": "Méthode", "title": "Un **tableau annoté** : la grille et ses limites", "notes": "Notes.", "columns": [3, 2],
+         "blocks": [{"component": "table", "data": {"columns": [{"label": "Dimension", "style": "strong"}, {"label": "Mesure"}, {"label": "Limite", "style": "muted"}],
+                                                    "rows": [["Usage", "Journal d'activité", "Contexte non observé"], ["Sommeil", "Heures déclarées", "Approximation"], ["Qualité", "Fatigue au réveil", "Subjectif"], ["Contexte", "Stress, horaires", "Facteurs cachés"]]}},
+                    {"component": "points", "data": {"items": [{"title": "Lire une ligne", "text": "Ce que la mesure permet de dire."}, {"title": "Lire la limite", "text": "Ce qu'elle ne permet pas de conclure."}]}}]},
         {"id": "r8", "layout": "closing", "kicker": "Merci", "title": "Questions **?**", "authors": ["A. Nom", "B. Nom"], "notes": "Notes."}]}
 
 RECIPE_TITLES = {
@@ -101,6 +114,9 @@ RECIPE_TITLES = {
     "r10": "Concept hub + explanation points (qualitative subjects)",
     "r11": "Qualitative 2×2 matrix + dark reading card",
     "r12": "Statement slide: large claim on top, cards underneath (fills the canvas with little text)",
+    "r13": "Vertical chronology (qualitative, no figures) + dark reading card",
+    "r14": "Before / after — process stepper on top, two contrasted cards (qualitative change, no invented figures)",
+    "r15": "Annotated table — grid of measures with its limits + reading points",
 }
 
 
@@ -172,7 +188,7 @@ def _catalog_md() -> str:
 
 def _recipes_md() -> tuple[str, str]:
     html, _ = compile_spec(json.loads(json.dumps(RECIPE_SPEC)))
-    sections = re.findall(r'(<section class="slide[^"]*" id="(r\d)".*?</section>)', html, re.S)
+    sections = re.findall(r'(<section class="slide[^"]*" id="(r\d+)".*?</section>)', html, re.S)
     parts = []
     for sec, sid in sections:
         sec = sec.replace('class="slide active', 'class="slide', 1)
@@ -258,7 +274,7 @@ def build_onefile(root: Path, out: Path) -> Path:
     return out
 
 
-def build_studio(root: Path, out: Path) -> Path:
+def build_studio(root: Path, out: Path, skill: str | None = None) -> Path:
     """Offline checker/repairer: wraps slides produced by any AI in the official runtime and runs the QA probe."""
     from .compiler import _letterbox, render_shell
     from .theme import build_theme
@@ -270,7 +286,9 @@ def build_studio(root: Path, out: Path) -> Path:
     html = (root / "skill-src" / "studio.template.html").read_text(encoding="utf-8")
     html = (html.replace("%%SHELLS%%", js(shells)).replace("%%PROBE%%", js(probe.strip()))
                 .replace("%%DEFAULT_THEME%%", js(t.css_vars() + _letterbox(t)))
-                .replace("%%VERSION_JSON%%", js(__version__)).replace("%%VERSION%%", __version__))
+                .replace("%%VERSION_JSON%%", js(__version__)).replace("%%VERSION%%", __version__)
+                .replace("%%SKILL%%", js(skill if skill is not None else render_skill(root)))
+                .replace("%%COMPILER%%", js((root / "deckhtml.py").read_text(encoding="utf-8") if (root / "deckhtml.py").exists() else "")))
     out.write_text(html, encoding="utf-8")
     return out
 
@@ -307,7 +325,7 @@ def build(root: Path) -> int:
     (root / "docs").mkdir(exist_ok=True)
     (root / "docs" / "COMPONENTS.md").write_text("\n".join(comp), encoding="utf-8")
     build_onefile(root, root / "deckhtml.py")
-    build_studio(root, root / "deckhtml-studio.html")
+    build_studio(root, root / "deckhtml-studio.html", skill)
     shutil.copy(root / "deckhtml-studio.html", dst / "deckhtml-studio.html")
     shutil.copy(root / "deckhtml.py", dst / "deckhtml.py")
     size = len(skill.encode("utf-8"))

@@ -41,4 +41,5 @@ Voir aussi `docs/AI-TESTS.md` (tests réels du kit public par IA).
 |---|---|---:|---:|---:|---:|---|
 | B (compilateur) | ChatGPT Plus, 3.1.0-rc1, 2026-12-03 | 3 | 7/10 (note utilisateur) | — | 0 | Pilote : 1 génération par brief, même conversation |
 | B (compilateur, vraisemblable) | Gemini, 3.1.0-rc1, 2026-12-03 | 3 + 1 compact | non noté | — | 3 (défauts moteur, corrigés en rc3) | Pilote : 1 génération par brief |
-| A (SKILL seul) | ChatGPT gratuit, Mistral/Copilot | 0 | — | — | — | NOT RUN (en attente) |
+| A (SKILL seul) | Mistral Le Chat gratuit, 3.1.0, 2026-12-03 | 1 | non noté | — | 1 (libellés SVG 13 px) | Pilote : test 1 seulement |
+| A (SKILL seul) | ChatGPT gratuit, Copilot | 0 | — | — | — | NOT RUN (une simulation existe, non comptée : `docs/AI-TESTS.md`) |

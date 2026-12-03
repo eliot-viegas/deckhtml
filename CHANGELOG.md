@@ -1,5 +1,37 @@
 # Changelog
 
+## 3.2.0 — 2026-12-03
+Version issue du premier test réel dans Mistral Le Chat (gratuit) et d'une **simulation** du parcours ChatGPT gratuit
+(`docs/ai-tests/`, premiers essais conservés tels quels ; la simulation n'est pas un test réel).
+
+### Ajouté
+- Moteur : les listes, rangées de cartes, tableaux et textes courts qui laissent une bande vide dans leur cellule sont
+  agrandis (échelle de texte progressive) puis étirés à la cellule ; annulé si quelque chose déborde ; une carte seule
+  (panneau sombre) n'est jamais étirée ; `data-fill="off"` pour désactiver.
+- Moteur : les commandes du shell français sont renommées en anglais quand `lang` n'est pas le français (mode B).
+- Contrôle : bandes vides et colonnes vides (> 30 %) en plus du remplissage (< 38 %), calculés dans la sonde et donc
+  identiques dans le Studio et le validateur ; libellé SVG à cheval sur le bord d'une forme ; boîtes typographiques
+  réduites à l'encre (fin des fausses collisions « grand chiffre / libellé »).
+- Couleurs de marque : le Studio relève les codes exacts sur un logo (PNG, JPG, SVG, analysé localement) ou via un
+  sélecteur ; `SKILL.md` interdit de deviner une charte de mémoire (constat du test Gemini 3.2).
+- **Studio tout-en-un** : étape 1 qui rédige le message pour l'IA (sujet, couleurs, langue, précisions) et contient
+  `SKILL.md`, `SKILL.txt` et `deckhtml.py` à télécharger ; ce seul fichier suffit pour partager DeckHTML.
+- Frise horizontale et parcours (`stepper`) : échelle de texte adaptée à la place disponible ; exemple 03 recomposé
+  (objectifs + parcours de recrutement) ; dossier « IA gratuites » produit par `scripts/package.py`.
+- Studio : avertissements de composition visibles (« ! à revoir »), bouton « Copier le message de correction » qui
+  rédige pour l'IA la liste des défauts avec le conseil adapté ; réponse Markdown brute acceptée (blocs ```html) ;
+  langue et grammaire lues sur `<body lang class>` en mode compact.
+- `SKILL.md` : mode compact par défaut sans exécution de code, format compact exact (`<title>`, `<style>`, `<body>`),
+  règles de taille des SVG dessinés à la main (tableau des largeurs de blocs), règles de remplissage ; 3 nouvelles
+  recettes (chronologie verticale, avant/après avec parcours, tableau annoté).
+
+### Corrigé
+- Les recettes r10–r12 (schéma conceptuel, matrice 2×2, déclaration + cartes) n'étaient pas incluses dans `SKILL.md`
+  3.1.0 (expression régulière limitée à un chiffre) ; test ajouté.
+- Insight : espacement valeur / libellé porté par la feuille de style (les IA retirent souvent le style en ligne).
+- Frise verticale : taille de texte adaptée à la place disponible.
+- En-têtes de tableau (14–15 px, capitales) traités comme des libellés, comme les surtitres.
+
 ## 3.1.0 — 2026-12-03
 Version issue des premiers tests réels dans ChatGPT Plus et Gemini (`docs/AI-TESTS.md`).
 

@@ -17,6 +17,59 @@
   const controls = $('controls'), recover = $('recover');
   const label = s => s.getAttribute('aria-label') || s.querySelector('h1,h2')?.textContent || 'Slide';
 
+  /* Densify: a short list, card row, table or text block that leaves a large empty band in its cell is
+     set in a larger type scale (--fz, class .dense) until it fills ~85 % of the cell, then stretched to the
+     cell (class .fill). Reverted step by step if anything overflows. Dark/accent cards are never stretched.
+     Opt out per slide with data-fill="off". Measured once at load, without motion. */
+  const STRETCH = ':scope > .viz > :is(.cards,.points,.tbl-wrap,.text)';
+  const over = el => el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2;
+  function densify(s) {
+    const body = s.querySelector('.s-main > .s-body');
+    if (!body || s.dataset.fill === 'off') return;
+    for (const blk of body.querySelectorAll(':scope > .blk')) {
+      // a lone card (often a dark side panel) hugs its content instead of becoming a tall empty box
+      if (blk.matches('.card') || !blk.querySelector(STRETCH) || blk.querySelectorAll(':scope > .viz > .cards > .card').length === 1) continue;
+      const keep = blk.style.alignSelf;
+      blk.style.alignSelf = 'stretch';
+      const H = blk.getBoundingClientRect().height;
+      blk.style.alignSelf = 'start';
+      const used = () => {
+        let top = Infinity, bot = -Infinity;
+        for (const e of blk.querySelectorAll(':scope > .viz > *, :scope > .blk-h')) {
+          const r = e.getBoundingClientRect();
+          if (r.height) { top = Math.min(top, r.top); bot = Math.max(bot, r.bottom); }
+        }
+        return bot > top ? (bot - top) / H : 1;
+      };
+      const broken = () => over(body) || [...blk.querySelectorAll('.card,.tbl-wrap,li,td,th,h3,p')].some(over);
+      if (!(H > 0) || used() > 0.78) { blk.style.alignSelf = keep; continue; }
+      blk.classList.add('dense');
+      let fz = 1;
+      for (const f of [1.08, 1.16, 1.25, 1.35, 1.45]) {
+        blk.style.setProperty('--fz', f);
+        if (used() > 0.88 || broken()) { blk.style.setProperty('--fz', fz); break; }
+        fz = f;
+      }
+      blk.style.alignSelf = keep;
+      blk.classList.add('fill');
+      if (broken()) { blk.classList.remove('fill', 'dense'); blk.style.removeProperty('--fz'); }
+    }
+  }
+  const UI_EN = { prev: 'Previous', next: 'Next', overviewBtn: 'Overview', notesBtn: 'Notes', full: 'Fullscreen', hide: 'Hide controls' };
+  function localise() {
+    // Hand-written decks (Mode B) copy the French shell: relabel the controls for any other language.
+    if (/^fr/i.test(root.lang || 'fr') || $('prev')?.getAttribute('aria-label') !== 'Précédent') return;
+    const keys = { prev: '←', next: '→', overviewBtn: 'O', notesBtn: 'N', full: 'F', hide: 'H' };
+    for (const [id, t] of Object.entries(UI_EN)) { const b = $(id); if (b) { b.setAttribute('aria-label', t); b.title = `${t} (${keys[id]})`; } }
+    controls.setAttribute('aria-label', 'Controls');
+    recover.setAttribute('aria-label', 'Show controls');
+    document.querySelectorAll('[data-close]').forEach(b => { b.textContent = 'Close ×'; });
+    $('notesPanel')?.setAttribute('aria-label', 'Notes');
+    $('overview')?.setAttribute('aria-label', 'Overview');
+    const h = $('overview')?.querySelector('h2'); if (h) h.textContent = 'Overview';
+    root.dataset.msgFull = "Fullscreen unavailable: use the browser's own fullscreen.";
+  }
+
   const fit = () => {
     const s = Math.min(innerWidth / 1600, innerHeight / 900);
     stage.style.transform = `translate(-50%,-50%) scale(${s})`;
@@ -165,6 +218,10 @@
   stage.addEventListener('touchcancel', () => { touch = null; });
   addEventListener('beforeprint', () => slides.forEach(s => finishSlide(s)));
 
+  localise();
+  root.classList.remove('motion');
+  slides.forEach(densify);
+  root.classList.toggle('motion', motionOn());
   fit();
   const fromHash = /^#\/(\d+)$/.exec(location.hash);
   const start = fromHash ? Number(fromHash[1]) : parseInt(params.get('slide'), 10) || 1;

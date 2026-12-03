@@ -1,0 +1,98 @@
+{
+  "results": [
+    {
+      "bad": [
+        "SVG text below 14px (11.9px): Weeks 1–4",
+        "SVG text below 14px (11.9px): Weeks 5–8",
+        "SVG text below 14px (11.9px): Weeks 9–12"
+      ],
+      "warn": [
+        "Small SVG text 14.5px: 01",
+        "Small SVG text 14.5px: 02",
+        "Small SVG text 14.5px: 03",
+        "Small SVG text 14.5px: Proposed schedule"
+      ],
+      "manual": [],
+      "stats": {
+        "texts": 15,
+        "coverage": null
+      }
+    },
+    {
+      "bad": [],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 18,
+        "coverage": 0.3151041666666667
+      }
+    },
+    {
+      "bad": [],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 19,
+        "coverage": 0.4166666666666667
+      }
+    },
+    {
+      "bad": [],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 23,
+        "coverage": 0.28125
+      }
+    },
+    {
+      "bad": [
+        "Text collision: Gate / Go / hold"
+      ],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 20,
+        "coverage": 0.4869791666666667
+      }
+    },
+    {
+      "bad": [],
+      "warn": [
+        "Small text 15px: Role",
+        "Small text 15px: Responsibility",
+        "Small text 15px: Decision"
+      ],
+      "manual": [],
+      "stats": {
+        "texts": 22,
+        "coverage": 0.5833333333333334
+      }
+    },
+    {
+      "bad": [],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 19,
+        "coverage": 0.4375
+      }
+    },
+    {
+      "bad": [],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 18,
+        "coverage": 0.2777777777777778
+      }
+    }
+  ],
+  "summary": "8 diapositives · 2 à corriger",
+  "notes": "Moteur remplacé par la version officielle 3.1.0.",
+  "navigation": true,
+  "notes_panel": true,
+  "overview": true,
+  "errors": [],
+  "external_requests": []
+}

@@ -19,11 +19,13 @@ apprend du test précédent), aucune autre consigne, aucune aide à l'IA pendant
 **Test 1 — sujet minimal**
 ```
 Utilise DeckHTML (fichier joint). Sujet : l'impact des réseaux sociaux sur le sommeil des adolescents.
-Couleurs : vert sapin et jaune moutarde. Donne-moi le fichier presentation.html complet.
+Couleurs : vert sapin et jaune moutarde.
 ```
+Depuis la 3.2, une IA sans Python répond par défaut en **mode compact** (un bloc de code à coller dans le Studio).
 
-**Test 1b — même sujet en mode compact** (seulement pour les IA sans Python : `chatgpt-gratuit`, `gemini`, `mistral`/`copilot`)
-Même message, en ajoutant à la fin : `mode compact`. Ce test dit si le Studio est utile.
+**Test 1b — même sujet, fichier complet** (seulement pour les IA sans Python : `chatgpt-gratuit`, `gemini`, `mistral`/`copilot`)
+Même message, en ajoutant à la fin : `Donne-moi le fichier presentation.html complet.` Ce test dit si l'IA sait
+recopier le moteur sans être coupée.
 
 **Test 2 — données chiffrées** (vérifie l'honnêteté et les calculs)
 ```
@@ -41,7 +43,9 @@ Colours: orange and charcoal.
 1. **La présentation**, nommée `<code-IA>-test<N>.html` (ex. `gemini-test2.html`, `gemini-test1b.html`).
    - Si l'IA donne un fichier : téléchargez-le.
    - Si elle donne du code : copiez tout le code dans un fichier texte nommé ainsi.
-   - En mode compact : collez la réponse dans `deckhtml-studio.html` et téléchargez le résultat (gardez aussi le texte brut, nommé `<code-IA>-test1b-brut.txt`).
+   - En mode compact : collez **toute** la réponse (texte compris) dans `deckhtml-studio.html` et téléchargez le résultat ; gardez aussi le texte brut, nommé `<code-IA>-test<N>-brut.txt`.
+   - Ne demandez pas de correction pendant le premier essai. Ensuite seulement, si vous voulez, cliquez dans le Studio sur
+     « Copier le message de correction », collez-le dans la même conversation et gardez la version corrigée (`<code-IA>-test<N>-v2.html`).
 2. **Le message de l'IA**, copié dans `<code-IA>-test<N>-message.txt`.
 3. **Une ligne dans `resultats.md`** (modèle ci-dessous).
 

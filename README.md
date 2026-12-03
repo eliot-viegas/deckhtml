@@ -1,4 +1,4 @@
-# DeckHTML 3.1
+# DeckHTML 3.2
 
 ![Exemples de présentations générées](docs/showcase.jpg)
 
@@ -7,18 +7,19 @@ n'importe quelle IA, sur n'importe quel ordinateur. *Professional, animated, off
 and colours, with any AI.*
 
 ## Utiliser
-**[⬇ Télécharger le kit (DeckHTML-kit-3.1.0.zip)](https://github.com/devlexus-cmd/deckhtml/releases/latest)**,
-décompressez-le et suivez `COMMENCER-ICI.md` (EN : `START-HERE.md`). Sans compte ni installation :
+**[⬇ Télécharger le kit (DeckHTML-kit-3.2.0.zip)](https://github.com/devlexus-cmd/deckhtml/releases/latest)**,
+décompressez-le et ouvrez `deckhtml-studio.html` : ce seul fichier prépare le message pour l'IA, fournit `SKILL.md`
+et vérifie la réponse (guide : `COMMENCER-ICI.md`, EN : `START-HERE.md`). Sans compte ni installation :
 1. Joignez `SKILL.md` à votre IA (+ `deckhtml.py` si elle exécute du Python).
-2. Écrivez : `Utilise DeckHTML. Sujet : … Couleurs : …` (ajoutez `mode compact` pour une IA de chat sans outils).
-3. Ouvrez le fichier obtenu, ou collez la réponse dans `deckhtml-studio.html` (hors ligne) qui vérifie, répare et
-   télécharge la présentation.
+2. Écrivez : `Utilise DeckHTML. Sujet : … Couleurs : …` (une IA de chat sans outils répond par un bloc compact).
+3. Ouvrez le fichier obtenu, ou collez la réponse dans `deckhtml-studio.html` (hors ligne) qui vérifie, répare,
+   prépare un message de correction pour l'IA et télécharge la présentation.
 
 | Fichier du kit | Rôle |
 |---|---|
 | `SKILL.md` | Instructions complètes pour l'IA (règles, design, moteur, recettes, contrats des composants) |
 | `deckhtml.py` | Compilateur en un seul fichier (Python 3.9+, sans installation) pour les IA qui exécutent du code |
-| `deckhtml-studio.html` | Vérifie et répare une présentation produite par n'importe quelle IA, sans connexion |
+| `deckhtml-studio.html` | Point d'entrée : prépare le message, contient `SKILL.md` et `deckhtml.py`, vérifie, répare et rédige le message de correction, sans connexion |
 | `deckhtml-skill.zip` | Skill installable (Claude.ai, Claude Code et agents compatibles) |
 | `integrations/` | Instructions courtes pour GPT personnalisé, Gem, Projet Claude |
 | `TESTER-AVEC-UNE-IA.md` | Protocole pour tester une IA et remonter les résultats |
@@ -27,9 +28,11 @@ décompressez-le et suivez `COMMENCER-ICI.md` (EN : `START-HERE.md`). Sans compt
 | IA | Mode | Résultat |
 |---|---|---|
 | ChatGPT Plus (analyse de données) | `SKILL.md` + `deckhtml.py` | 3/3 présentations valides, chiffres justes, rien d'inventé ; mise en page à varier |
-| Gemini | fichiers complets et mode compact + Studio | 3/3 présentations navigables, chiffres justes ; défauts de contraste du moteur corrigés en 3.1.0 |
+| Gemini | fichiers complets et mode compact + Studio | 3/3 présentations navigables, chiffres justes (3.1) ; en 3.2, parcours complet du Studio : 2 défauts → 0 après un message de correction. Couleurs de marque mal devinées : donnez les codes ou relevez-les sur le logo |
 | Claude (agents de test à l'aveugle) | `SKILL.md` seul et `SKILL.md` + `deckhtml.py` | 2/2 présentations valides |
-| ChatGPT gratuit, Claude.ai, Mistral, Copilot | — | **non testés** : protocole dans `TESTER-AVEC-UNE-IA.md`, retours bienvenus |
+| Mistral Le Chat (gratuit) | `SKILL.md` seul, fichier complet | 1 test : 10 diapositives navigables, sources réelles citées, 1 défaut (libellés de schéma à 13 px) |
+| ChatGPT gratuit | `SKILL.md` seul | **non testé** pour de vrai : une simulation (même modèle, scriptée) a servi à corriger 3.2, elle ne compte pas comme test |
+| Claude.ai, Copilot | — | **non testés** : protocole dans `TESTER-AVEC-UNE-IA.md`, retours bienvenus |
 
 Qualité visuelle constatée : environ 7/10 en moyenne ; les compositions restent parfois répétitives.
 Détails : `docs/AI-TESTS.md`.

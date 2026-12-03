@@ -436,47 +436,74 @@
       "sourceIds": [
         "plan"
       ],
-      "columns": [
-        1.4,
-        1
-      ],
       "blocks": [
         {
-          "component": "kpis",
-          "data": {
-            "items": [
-              {
-                "value": 3,
-                "label": "équipes d'un même site",
-                "kind": "target"
-              },
-              {
-                "value": 45,
-                "label": "répondants visés au questionnaire",
-                "kind": "target"
-              },
-              {
-                "value": 12,
-                "label": "entretiens semi-directifs",
-                "kind": "target"
+          "component": "group",
+          "direction": "row",
+          "weights": [
+            1.4,
+            1
+          ],
+          "items": [
+            {
+              "component": "kpis",
+              "data": {
+                "items": [
+                  {
+                    "value": 3,
+                    "label": "équipes d'un même site",
+                    "kind": "target"
+                  },
+                  {
+                    "value": 45,
+                    "label": "répondants visés au questionnaire",
+                    "kind": "target"
+                  },
+                  {
+                    "value": 12,
+                    "label": "entretiens semi-directifs",
+                    "kind": "target"
+                  }
+                ]
               }
-            ]
-          }
+            },
+            {
+              "component": "insight",
+              "card": "flat",
+              "data": {
+                "items": [
+                  {
+                    "label": "Ce que cette taille permet",
+                    "text": "Décrire et comparer des profils, pas généraliser à toutes les organisations hybrides. La saturation des thèmes guidera le nombre final d'entretiens."
+                  }
+                ]
+              }
+            }
+          ]
         },
         {
-          "component": "insight",
-          "card": "flat",
+          "component": "stepper",
+          "title": "Recrutement prévu",
           "data": {
-            "items": [
-              {
-                "label": "Ce que cette taille permet",
-                "text": "Décrire et comparer des profils, pas généraliser à toutes les organisations hybrides. La saturation des thèmes guidera le nombre final d'entretiens."
-              }
+            "steps": [
+              "Accord de l'organisation",
+              "Questionnaire aux 3 équipes",
+              "Choix des profils contrastés",
+              "Entretiens semi-directifs",
+              "Arrêt à saturation"
+            ],
+            "highlight": [
+              3
             ]
           }
         }
       ],
-      "notes": "Ce sont des objectifs de recrutement, affichés comme tels. Ils seront ajustés selon l'accord de l'organisation et la saturation des entretiens."
+      "notes": "Ce sont des objectifs de recrutement, affichés comme tels. Ils seront ajustés selon l'accord de l'organisation et la saturation des entretiens. Le parcours de recrutement est prévu, pas réalisé : l'arrêt dépend de la saturation des thèmes.",
+      "arrange": "column",
+      "rows": [
+        1,
+        0.8
+      ]
     },
     {
       "id": "calendrier",

@@ -290,3 +290,29 @@ body.idle .controls,body.idle .progress{opacity:0}
 .points.roomy li{padding:30px 0;grid-template-columns:96px 1fr}.points.roomy .n{font-size:36px}.points.roomy h3{font-size:32px}.points.roomy p{font-size:24px}
 .cards.roomy>.card{padding:36px 38px;gap:16px}.cards.roomy h3{font-size:31px}.cards.roomy p,.cards.roomy ul li{font-size:23px}.cards.roomy .num-big{font-size:56px}.cards.roomy .foot span:last-child{font-size:21px}
 .roomy h3{font-size:30px!important}.roomy article p{font-size:22px!important}
+
+/* densified blocks (engine.js densify): larger type scale (--fz) then stretched to the cell */
+.blk.fill{align-self:stretch}
+.blk.fill>.viz>*{margin:0}
+.blk.fill>.viz>:is(.cards,.points,.tbl-wrap,.text){flex:1 1 auto;max-height:none}
+.blk.fill .cards{align-content:stretch;grid-auto-rows:1fr}
+.blk.dense .cards>.card{padding:calc(30px * var(--fz,1)) calc(32px * var(--fz,1));gap:calc(12px * var(--fz,1))}
+.blk.dense .cards h3{font-size:calc(27px * var(--fz,1))!important}
+.blk.dense .cards p,.blk.dense .cards ul li,.blk.dense .roomy article p{font-size:calc(20px * var(--fz,1))!important}
+.blk.dense .cards .num-big{font-size:calc(48px * var(--fz,1))}
+.blk.dense .cards .foot span:last-child{font-size:calc(19px * var(--fz,1))}
+.blk.fill .points{justify-content:space-evenly}
+.blk.dense .points li{grid-template-columns:calc(80px * var(--fz,1)) 1fr;padding:calc(22px * var(--fz,1)) 0}
+.blk.dense .points .n{font-size:calc(30px * var(--fz,1))}
+.blk.dense .points h3{font-size:calc(27px * var(--fz,1))!important}
+.blk.dense .points p{font-size:calc(21px * var(--fz,1))}
+.blk.fill .tbl{height:100%}
+.blk.fill .tbl thead tr{height:0}
+.blk.dense .tbl{font-size:calc(19px * var(--fz,1))}
+.blk.dense .tbl td{padding:calc(16px * var(--fz,1)) calc(22px * var(--fz,1))}
+.blk.fill .text{justify-content:center}
+.blk.dense .text p{font-size:calc(26px * var(--fz,1))}
+.blk.dense .text li{font-size:calc(25px * var(--fz,1))}
+/* insight: hand-written variants often wrap value/label in one div; keep the rhythm without inline styles */
+.insight .v+.l{margin-top:14px}
+.insight .l+.t,.insight .v+.t{margin-top:8px}

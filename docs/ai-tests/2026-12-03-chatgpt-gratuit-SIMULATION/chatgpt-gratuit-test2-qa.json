@@ -1,0 +1,89 @@
+{
+  "results": [
+    {
+      "bad": [
+        "SVG label collision: 200 / cas fictifs à classifier"
+      ],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 9,
+        "coverage": null
+      }
+    },
+    {
+      "bad": [],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 27,
+        "coverage": 0.6979166666666666
+      }
+    },
+    {
+      "bad": [],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 19,
+        "coverage": 0.5052083333333334
+      }
+    },
+    {
+      "bad": [
+        "Text collision: 84,2 % / Score F1"
+      ],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 19,
+        "coverage": 1
+      }
+    },
+    {
+      "bad": [],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 16,
+        "coverage": 0.4166666666666667
+      }
+    },
+    {
+      "bad": [],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 19,
+        "coverage": 0.296875
+      }
+    },
+    {
+      "bad": [
+        "Text collision: À tester / en conditions réelles"
+      ],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 20,
+        "coverage": 0.5329861111111112
+      }
+    },
+    {
+      "bad": [],
+      "warn": [],
+      "manual": [],
+      "stats": {
+        "texts": 18,
+        "coverage": 0.5121527777777778
+      }
+    }
+  ],
+  "summary": "8 diapositives · 3 à corriger",
+  "notes": "Moteur remplacé par la version officielle 3.1.0.",
+  "navigation": true,
+  "notes_panel": true,
+  "overview": true,
+  "errors": [],
+  "external_requests": []
+}

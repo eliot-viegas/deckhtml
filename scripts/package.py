@@ -53,6 +53,7 @@ def main() -> int:
     for name in ["00-brief-minimal-banques", "01-analytics-decrochage", "02-process-parcel", "05-pitch-tandem", "06-qualitatif-droit-oubli"]:
         shutil.copy(ROOT / "examples" / "html" / f"{name}.html", kit / "exemples" / f"{name}.html")
     shutil.copy(dist / "deckhtml-skill.zip", kit / "deckhtml-skill.zip")
+    shutil.copy(ROOT / "SKILL.md", kit / "SKILL.txt")  # some chat AIs refuse .md uploads
     n_kit = zip_dir(kit, dist / f"DeckHTML-kit-{V}.zip", "DeckHTML")
     # 3. source
     src_items = ["README.md", "CHANGELOG.md", "LIMITS.md", "BENCHMARK.md", "LICENSE", "SKILL.md", "deckhtml.py",
@@ -67,6 +68,30 @@ def main() -> int:
                 if ok(rel):
                     z.write(f, f"DeckHTML-{V}/{rel.as_posix()}")
                     n_src += 1
+    # 4. free chat AIs: loose files (several refuse .zip uploads), the Studio carries everything else
+    free = dist / "IA-gratuites"
+    (free / "resultats").mkdir(parents=True)
+    for f in ["SKILL.md", "deckhtml-studio.html"]:
+        shutil.copy(ROOT / f, free / f)
+    shutil.copy(ROOT / "SKILL.md", free / "SKILL.txt")
+    for f in ["COMMENCER-ICI.md", "TESTER-AVEC-UNE-IA.md"]:
+        shutil.copy(ROOT / "kit" / f, free / f)
+    (free / "A-LIRE.txt").write_text(
+        f"DeckHTML {V} — avec une IA gratuite (ChatGPT gratuit, Gemini, Mistral Le Chat, Copilot)\n\n"
+        "1. Ouvrez deckhtml-studio.html (double-clic). Étape 1 : tapez le sujet et les couleurs, téléchargez SKILL.md\n"
+        "   (ou SKILL.txt si l'IA refuse les .md) et copiez le message proposé.\n"
+        "2. Dans une NOUVELLE conversation, joignez SKILL.md et envoyez le message, ensemble.\n"
+        "   Ne joignez pas de .zip : les IA gratuites ne savent généralement pas les ouvrir.\n"
+        "3. L'IA répond par un bloc de code (ou un fichier) : collez toute sa réponse dans le Studio, étape 2,\n"
+        "   cliquez sur « Vérifier » puis « Télécharger presentation.html ».\n"
+        "4. Si le Studio signale des défauts : « Copier le message de correction », collez-le à l'IA, revérifiez.\n\n"
+        "Pour un test : rangez les fichiers dans resultats/ (ex. chatgpt-gratuit-test1-brut.txt,\n"
+        "chatgpt-gratuit-test1.html) et complétez resultats/resultats.md. Une nouvelle conversation par test.\n",
+        encoding="utf-8")
+    (free / "resultats" / "resultats.md").write_text(
+        "| IA | Test | Fichier / code / coupé | S'ouvre et se navigue (←/→, N, O) ? | Chiffres ou noms inventés ? | Note /10 | Remarque |\n"
+        "|---|---|---|---|---|---|---|\n", encoding="utf-8")
+    zip_dir(free, dist / f"DeckHTML-IA-gratuites-{V}.zip", "DeckHTML-IA-gratuites")
     for f in sorted(dist.glob("*.zip")):
         print(f"OK dist/{f.name} ({f.stat().st_size // 1024} KB)")
     print(f"   kit: {n_kit} files · skill: {n_skill} files · source: {n_src} files · unzipped kit: dist/DeckHTML/")

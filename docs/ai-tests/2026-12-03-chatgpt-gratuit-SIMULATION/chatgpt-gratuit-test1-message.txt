@@ -1,0 +1,5 @@
+Voici le code HTML complet à enregistrer en UTF-8 sous presentation.html.
+Rendu non vérifié.
+Ouvrez par double-clic. ←/→ navigation, N notes, O sommaire, F plein écran. Vérifiez ou réparez dans deckhtml-studio.html.
+
+[Simulation du message ; le code correspondant est conservé séparément. ]

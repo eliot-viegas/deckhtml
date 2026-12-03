@@ -4,6 +4,10 @@ Des présentations professionnelles et animées à partir d'un **sujet** et de *
 utilisez déjà. Le résultat est un fichier `presentation.html` qui s'ouvre par double-clic sur n'importe quel
 ordinateur (Windows, Mac, Linux, Chromebook) sans logiciel ni connexion.
 
+## Le plus simple
+Ouvrez **`deckhtml-studio.html`** (double-clic) : il prépare le message pour votre IA, vous donne `SKILL.md` à joindre,
+puis vérifie, répare et télécharge la présentation. Ce seul fichier suffit pour partager DeckHTML.
+
 ## En 3 étapes
 1. **Joignez `SKILL.md`** à votre IA (bouton trombone / « Ajouter un fichier »).
    Si votre IA sait exécuter du Python (ChatGPT, Claude, Gemini avec exécution de code), joignez aussi **`deckhtml.py`** :
@@ -11,15 +15,18 @@ ordinateur (Windows, Mac, Linux, Chromebook) sans logiciel ni connexion.
 2. **Copiez ce message**, en remplaçant le sujet et les couleurs :
    ```
    Utilise DeckHTML (fichier joint). Sujet : … Couleurs : …
-   Donne-moi le fichier presentation.html complet.
    ```
-   Avec une IA de discussion sans outils (Gemini, Mistral, Copilot, ChatGPT gratuit…), ajoutez **`mode compact`** :
-   la réponse est deux fois plus courte et ne risque pas d'être coupée.
-3. **Ouvrez le fichier** obtenu (double-clic). Si l'IA vous a donné du code au lieu d'un fichier, ou si quelque chose
-   s'affiche mal : ouvrez **`deckhtml-studio.html`**, collez le code ou déposez le fichier, puis cliquez sur
-   « Télécharger presentation.html ». Le Studio vérifie chaque diapositive et répare le moteur de navigation.
+   Une IA qui exécute du Python vous donne un fichier. Une IA de discussion sans outils (Gemini, Mistral, Copilot,
+   ChatGPT gratuit…) vous donne un **bloc de code compact** : c'est normal, il est trois fois plus court et ne risque
+   presque pas d'être coupé.
+3. **Ouvrez `deckhtml-studio.html`**, collez la réponse de l'IA (ou déposez le fichier), cliquez sur « Vérifier » puis
+   « Télécharger presentation.html ». Le Studio ajoute le moteur, vérifie chaque diapositive et signale ce qui est à revoir
+   (✕ à corriger, ! composition). Pour corriger : « Copier le message de correction », collez-le dans la conversation
+   avec l'IA, puis vérifiez la nouvelle réponse.
 
 Facultatif dans le message : public, durée, langue, nombre de diapositives, documents sources (joignez-les).
+Couleurs d'une marque, d'une école ou d'un club : donnez leurs codes (#…), sinon l'IA les devine ; le Studio sait les relever
+sur un logo (étape 1, « relevez-les sur son logo »).
 
 ## Pendant la présentation
 `→` / `espace` suivante · `←` précédente · `N` notes de l'orateur · `O` sommaire · `F` plein écran · `H` masquer les commandes.
@@ -29,10 +36,10 @@ PDF : Imprimer → Enregistrer en PDF, marges « Aucune », « Graphiques d'arri
 | IA | Fichiers à joindre | Ce qu'il faut savoir |
 |---|---|---|
 | ChatGPT (avec analyse de données) | `SKILL.md` + `deckhtml.py` | Elle compile et vous donne un lien de téléchargement. |
-| ChatGPT gratuit ou sans outils | `SKILL.md` | Ajoutez « mode compact » et collez la réponse dans le Studio. |
-| Gemini (application) | `SKILL.md` | Ajoutez « mode compact ». Collez la réponse dans le Studio pour obtenir le fichier. |
+| ChatGPT gratuit ou sans outils | `SKILL.md` | Réponse en bloc compact : collez-la dans le Studio. |
+| Gemini (application) | `SKILL.md` | Réponse en bloc compact : collez-la dans le Studio pour obtenir le fichier. |
 | Claude (claude.ai) | `SKILL.md` + `deckhtml.py` | Avec l'exécution de code activée, Claude crée le fichier. Vous pouvez aussi installer le skill (`deckhtml-skill.zip`). |
-| Mistral Le Chat, Copilot, DeepSeek, Perplexity, modèles locaux | `SKILL.md` | Ajoutez « mode compact » ; passez toujours par le Studio. |
+| Mistral Le Chat, Copilot, DeepSeek, Perplexity, modèles locaux | `SKILL.md` | Passez toujours par le Studio. Testé : Mistral Le Chat gratuit (fichier complet, 10 diapositives, 1 défaut). Si l'IA refuse un fichier de 120 Ko, joignez `SKILL.txt`. |
 | Agents de code (Claude Code, Cursor, Codex…) | dossier `deckhtml-skill/` | L'agent compile, vérifie dans un navigateur et corrige. |
 
 Pour un usage répété, créez un **GPT personnalisé** ou un **Gem** : instructions dans `integrations/INSTRUCTIONS-COURTES.md`,
