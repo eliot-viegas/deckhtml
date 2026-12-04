@@ -2,7 +2,7 @@
 name: deckhtml
 description: Create professional, animated, standalone HTML presentations from just a topic and a colour theme — thesis defences, master coursework, research talks, consulting recommendations, board and finance reviews, technical architecture, product pitches and qualitative essays. Produces one offline presentation.html with navigation, speaker notes, print/PDF and accessible, data-honest visuals.
 ---
-# DeckHTML 3.4.7
+# DeckHTML 3.5.0
 
 > **In 10 lines (read this first, then the whole file):**
 > 1. Deliverable: ONE `presentation.html` (16:9, offline, animated, with speaker notes) — as a file, or as a compact block
@@ -45,7 +45,10 @@ purpose, sources/files, accessibility needs, reference designs. Ask a question o
 useful or safe result.
 
 Defaults: informed adult audience; language of the brief; 16:9 canvas 1600×900; 8–12 slides for 10–15 min
-(5–7 for a 5-min pitch, 12–18 for a long defence); speaker notes on every slide. Do not invent content to reach
+(5–7 for a 5-min pitch, 12–18 for a long defence); speaker notes on every slide. **Several presenters** (the user names
+them, e.g. « Présentation à 3 voix : Léa, Hugo, Sam »): split the slides into balanced, contiguous blocks (similar speaking
+time, one block per person, in the order given), and start each slide's notes with the presenter's name and a dash:
+`Léa — <full spoken text>`. DeckHTML Studio reads this to show who presents what and to download each person's script. Do not invent content to reach
 a default count. If a count is imposed, respect it and say which density trade-offs you made.
 
 ## 1. Choose your working mode
@@ -415,11 +418,11 @@ runtime unchanged; replace only `<title>`, `lang`, the `:root` variables and the
 written in French: the engine relabels them in English when `lang` is not French.
 ```html
 <!doctype html>
-<html lang="fr" data-deckhtml="3.4.7" data-msg-full="Plein écran indisponible : utilisez celui du navigateur.">
+<html lang="fr" data-deckhtml="3.5.0" data-msg-full="Plein écran indisponible : utilisez celui du navigateur.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="generator" content="DeckHTML 3.4.7">
+<meta name="generator" content="DeckHTML 3.5.0">
 <title>PRESENTATION TITLE</title>
 <style>
 :root{--bg:#F7F7F5;--surface:#FFFFFF;--surface2:#EBEBEA;--text:#0E0E10;--muted:#696969;--soft:#B6B6B5;--line:#D6D6D5;--track:#E0E0DE;--accent:#E10A1E;--accentText:#D3091C;--accentOn:#FFFFFF;--accentSoft:#F4D6D7;--accentDark:#F74E5E;--inverse:#0E0E10;--inverseText:#FFFFFF;--inverseMuted:#B2B2B3;--inverseLine:#39393B;--inverseSurface:#242426;--inverseSurface2:#323234;--positive:#1E9E5A;--positiveText:#19864C;--positiveFill:#19864C;--negative:#E10A1E;--negativeText:#E10A1E;--s1:#E10A1E;--s2:#0E0E10;--s3:#777777;--s4:#EC808A;--s5:#B1B1B0;--font:"Inter", "InterVariable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--display:"Inter", "InterVariable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--mono:ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;--radius:14px;--shadow:0 1px 2px rgba(15,18,25,.05), 0 10px 30px rgba(15,18,25,.07);--title-weight:750}:root{--letterbox:#08090b}

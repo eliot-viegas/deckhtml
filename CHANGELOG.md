@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.5.0 — 2026-12-04
+### Ajouté (Studio)
+- **Oral à plusieurs** (au-dessus de l'aperçu) : prénoms des orateurs et durée totale ; le message demande à l'IA de répartir
+  les diapositives en blocs équilibrés et d'écrire le texte oral de chacun dans les notes, en commençant par son prénom.
+  Une fois la présentation chargée : qui présente quelles diapositives et pendant combien de temps (environ 130–140 mots/min),
+  lecture de la répartition écrite par l'IA ou répartition proposée par le Studio, « Télécharger le script » (texte par
+  orateur) et « Écrire les prénoms dans les notes ». Les prénoms restent dans le navigateur, sauf dans le message que vous envoyez.
+- `SKILL.md` : convention des notes pour plusieurs orateurs (`Prénom — texte oral`).
+
 ## 3.4.7 — 2026-12-04
 ### Corrigé (Studio)
 - Notes de l'orateur absentes : une seule ligne neutre (« N diapositives sans notes… ce n'est pas un défaut ») au lieu d'une

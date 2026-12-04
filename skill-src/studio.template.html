@@ -48,6 +48,12 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer
 .card .row{gap:8px}.card .row button{padding:9px 13px;font-size:14px}
 .exp{align-items:center}.exp span{font-size:14px;color:var(--muted)}
 .slides .tools{float:right;display:inline-flex;gap:2px}.slides .tools button{border:0;background:#eef0f3;border-radius:6px;padding:2px 7px;font-size:12px;cursor:pointer}
+.sp{margin-bottom:16px;padding:16px 18px}.sp .step{margin-bottom:4px}
+.sp-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp-row input{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:15px system-ui,sans-serif}
+#sp-name{flex:1;min-width:140px}.sp-min{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}#sp-min{width:74px}
+#sp-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#sp-chips span{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px;font-size:14px;background:#fff}
+#sp-chips button{border:0;background:none;cursor:pointer;padding:0 6px;font:16px/1 system-ui;color:var(--muted)}
+#sp-plan ul{list-style:none;margin:10px 0 0;padding:0;font-size:14px;line-height:1.6}#sp-plan li b{margin-right:6px}#sp-plan .help{margin:6px 0 0}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--muted)}
 </style>
 </head>
@@ -107,6 +113,14 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer
     </div>
   </section>
   <section class="sticky">
+    <div class="card sp" id="sp-card">
+      <div class="step" data-i18n="spTitle"></div>
+      <p class="help" data-i18n="spHelp" style="margin:0 0 10px"></p>
+      <div class="sp-row"><input id="sp-name" data-i18n-ph="spName" data-i18n-aria="spName" autocomplete="off"><button class="ghost" id="sp-add" type="button" data-i18n="spAdd"></button>
+        <label class="sp-min"><span data-i18n="spMin"></span><input id="sp-min" type="number" min="1" max="240" inputmode="numeric"></label></div>
+      <div id="sp-chips"></div>
+      <div id="sp-plan"></div>
+    </div>
     <div class="preview" id="pv"><div class="empty" id="empty" data-i18n="previewEmpty"></div></div>
     <div class="nav"><span id="pos"></span><span><button class="ghost" id="prev">←</button> <button class="ghost" id="next">→</button></span></div>
   </section>
@@ -242,6 +256,7 @@ function check() {
   render();
   show(pendingIndex);
   refreshTools();
+  renderSpeakers();
 }
 
 // results and notes are kept as data and rendered in the current Studio language
@@ -394,6 +409,14 @@ function computeTheme() {
   $('theme-unknown').textContent = th.unknown.length ? T('unknownCol', { w: th.unknown.join(', ') }) : '';
   $('theme-preview').hidden = false;
 }
+const SPEAK = {
+  fr: (n, d) => ` Présentation à ${n.length} voix : ${n.join(', ')}. Répartis les diapositives entre eux en blocs équilibrés${d ? `, pour ${d} minutes au total` : ''}, et écris dans les notes de chaque diapositive le texte oral complet, en commençant par le prénom de l'orateur (ex. « ${n[0]} — … »).`,
+  en: (n, d) => ` Presented by ${n.length} people: ${n.join(', ')}. Split the slides between them in balanced blocks${d ? `, ${d} minutes in total` : ''}, and write the full spoken text in each slide's notes, starting with the presenter's name (e.g. “${n[0]} — …”).`,
+  es: (n, d) => ` Presentación a ${n.length} voces: ${n.join(', ')}. Reparte las diapositivas entre ellos en bloques equilibrados${d ? `, para ${d} minutos en total` : ''}, y escribe en las notas de cada diapositiva el texto oral completo, empezando por el nombre del orador (p. ej. «${n[0]} — …»).`,
+  de: (n, d) => ` Vortrag mit ${n.length} Personen: ${n.join(', ')}. Teile die Folien in ausgewogenen Blöcken unter ihnen auf${d ? `, insgesamt ${d} Minuten` : ''}, und schreibe in die Notizen jeder Folie den vollständigen Sprechtext, beginnend mit dem Namen der vortragenden Person (z. B. „${n[0]} — …“).`,
+  it: (n, d) => ` Presentazione a ${n.length} voci: ${n.join(', ')}. Dividi le diapositive tra loro in blocchi equilibrati${d ? `, per ${d} minuti in totale` : ''}, e scrivi nelle note di ogni diapositiva il testo orale completo, iniziando con il nome del relatore (es. «${n[0]} — …»).`,
+  pt: (n, d) => ` Apresentação a ${n.length} vozes: ${n.join(', ')}. Reparte os diapositivos entre eles em blocos equilibrados${d ? `, para ${d} minutos no total` : ''}, e escreve nas notas de cada diapositivo o texto oral completo, começando pelo nome do orador (ex. «${n[0]} — …»).` };
+let speakers = [];
 const prompt = () => {
   computeTheme();
   const v = id => $(id).value.trim().replace(/[.\s]+$/, '');
@@ -402,7 +425,8 @@ const prompt = () => {
   // exact codes must not be "interpreted" by the AI
   if (/#[0-9a-f]{6}/i.test(c)) c += ` (${EXACT[dl]})`;
   $('prompt').value = PROMPTS[dl](v('q-topic') || '…', c, v('q-more')).replace(/…\./g, '…') + ($('q-trans').checked ? TRANS[dl] : '')
-    + (studioTheme && !studioTheme.unknown.length ? THEME_LINE[dl] + studioTheme.colours : '');
+    + (studioTheme && !studioTheme.unknown.length ? THEME_LINE[dl] + studioTheme.colours : '')
+    + (speakers.length ? (SPEAK[dl] || SPEAK.en)(speakers, Number($('sp-min').value) || 0) : '');
 };
 // colours read from a logo, locally: dominant saturated colours + the deepest one, near-whites and greys ignored
 function logoColors(img) {
@@ -495,7 +519,7 @@ function applyLang(l) {
   $('ui-lang').value = UI;
   if (!deckLangTouched) $('q-lang').value = UI;
   try { localStorage.setItem('deckhtml-ui', UI); } catch (_) {}
-  prompt(); render(); showSwatches(); if (typeof refreshTools === 'function') refreshTools();
+  prompt(); render(); showSwatches(); if (typeof refreshTools === 'function') refreshTools(); if (typeof renderSpeakers === 'function') renderSpeakers();
 }
 for (const [code, d] of Object.entries(I18N)) {
   $('ui-lang').add(new Option(d.name, code));
@@ -506,7 +530,7 @@ $('q-lang').addEventListener('change', () => { deckLangTouched = true; });
 applyLang(pickLang());
 
 %%TOOLS%%
-window.DeckStudio = {startEdit, stopEdit, moveSlide, renderSlides, buildPptx, zip, get deck() { return deck; }, get editing() { return editing; }, applyLang, get lang() { return UI; }, get busy() { return busy; }, logoColors, assemble, run, get results() { return results; }, get html() { return built; }, get fixText() { return fixText; }};
+window.DeckStudio = {get speakers() { return speakers; }, speakerPlan: () => speakerPlan(), scriptText: () => scriptText(), startEdit, stopEdit, moveSlide, renderSlides, buildPptx, zip, get deck() { return deck; }, get editing() { return editing; }, applyLang, get lang() { return UI; }, get busy() { return busy; }, logoColors, assemble, run, get results() { return results; }, get html() { return built; }, get fixText() { return fixText; }};
 })();
 </script>
 </body>

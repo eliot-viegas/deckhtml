@@ -263,3 +263,84 @@ $('slides').addEventListener('click', e => {
   const i = Number(b.dataset.i);
   if (b.dataset.act === 'up') moveSlide(i, -1); else if (b.dataset.act === 'down') moveSlide(i, 1); else deleteSlide(i);
 });
+
+// 5. several presenters: names -> message for the AI; once a deck is loaded, who presents which slides, a script, names in the notes
+const notesOf = i => { const m = /<aside class="speaker-notes">([\s\S]*?)<\/aside>/.exec(deck.slides[i]); const t = m ? plainNotes(m[1]) : ''; return t === '—' ? '' : t; };
+const titleOf = i => { const m = /aria-label="([^"]*)"/.exec(deck.slides[i]); return m ? plainNotes(m[1]) : ''; };
+const words = t => (t.match(/[\p{L}\p{N}’'-]+/gu) || []).length;
+const escRe = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function speakerPlan() {
+  if (!deck || !speakers.length) return null;
+  const n = deck.slides.length, notes = [...Array(n)].map((_, i) => notesOf(i)), w = notes.map(t => Math.max(1, words(t)));
+  // the AI's own split: notes that start with one of the names ("Léa — …", "Léa : …")
+  const who = notes.map(t => speakers.find(s => new RegExp('^\\s*' + escRe(s) + '\\s*[—–:-]', 'iu').test(t)) || null);
+  let found = who.filter(Boolean).length >= Math.ceil(n * 0.6), owner;
+  if (found) {
+    owner = who.slice();
+    for (let i = 0; i < n; i++) if (!owner[i]) owner[i] = owner[i - 1] || owner.find(Boolean);
+  } else {
+    // balanced contiguous blocks by spoken length; every presenter gets at least one slide when possible
+    const total = w.reduce((a, b) => a + b, 0), k = Math.min(speakers.length, n);
+    owner = []; let acc = 0, p = 0;
+    for (let i = 0; i < n; i++) {
+      const left = n - i, need = k - p - 1;
+      if (p < k - 1 && i > 0 && (acc >= total * (p + 1) / k - w[i] / 2 || left <= need)) p++;
+      owner.push(speakers[p]); acc += w[i];
+    }
+  }
+  const rate = /^(fr|es|it|pt)/.test(document.documentElement.lang) ? 140 : 130;  // spoken words per minute
+  const plan = speakers.map(s => ({ name: s, slides: owner.map((o, i) => (o === s ? i : -1)).filter(i => i >= 0) }));
+  plan.forEach(p => { p.words = p.slides.reduce((a, i) => a + words(notes[i]), 0); p.min = p.words ? Math.max(0.5, Math.round(p.words / rate * 2) / 2) : 0; });
+  return { plan, owner, notes, found };
+}
+const ranges = list => { const out = []; for (const i of list) { const r = out[out.length - 1]; if (r && i === r[1] + 1) r[1] = i; else out.push([i, i]); } return out; };
+function renderSpeakers() {
+  $('sp-chips').innerHTML = speakers.map(s => `<span>${esc(s)}<button type="button" data-sp="${esc(s)}" aria-label="${esc(T('spRemove', { c: s }))}" title="${esc(T('spRemove', { c: s }))}">×</button></span>`).join('');
+  const box = $('sp-plan');
+  if (!speakers.length) { box.innerHTML = ''; return; }
+  const sp = speakerPlan();
+  if (!sp) { box.innerHTML = `<p class="help">${esc(T('spEmpty'))}</p>`; return; }
+  box.innerHTML = '<ul>' + sp.plan.map(p => `<li><b>${esc(p.name)}</b>${p.slides.length ? ranges(p.slides).map(([a, b]) => esc(a === b ? T('spOne', { a: a + 1 }) : T('spRange', { a: a + 1, b: b + 1 }))).join(', ') : esc(T('spNone'))}`
+      + (p.min ? ` · ${esc(T('spTime', { m: String(p.min).replace('.', I18N[UI].dec) }))}` : '') + '</li>').join('') + '</ul>'
+    + `<p class="help">${esc(T(sp.found ? 'spFound' : 'spSplit'))}</p>`
+    + `<div class="row" style="margin-top:8px"><button class="ghost" id="sp-dl" type="button">${esc(T('spDownload'))}</button>`
+    + (sp.found ? '' : `<button class="ghost" id="sp-write" type="button">${esc(T('spWrite'))}</button>`) + '</div>';
+  $('sp-dl').onclick = () => saveBlob(new Blob([scriptText()], { type: 'text/plain;charset=utf-8' }), baseName() + '-script.txt');
+  if ($('sp-write')) $('sp-write').onclick = writeNames;
+}
+function scriptText() {
+  const sp = speakerPlan(); if (!sp) return '';
+  const lines = [`${T('spScript')} — ${deck.title || ''}`, ''];
+  for (const p of sp.plan) {
+    lines.push(`== ${p.name} — ${p.slides.length ? ranges(p.slides).map(([a, b]) => (a === b ? T('spOne', { a: a + 1 }) : T('spRange', { a: a + 1, b: b + 1 }))).join(', ') : T('spNone')}${p.min ? ' · ' + T('spTime', { m: String(p.min).replace('.', I18N[UI].dec) }) : ''}`, '');
+    for (const i of p.slides) {
+      const t = sp.notes[i].replace(new RegExp('^\\s*' + escRe(p.name) + '\\s*[—–:-]\\s*', 'iu'), '');
+      lines.push(`[${i + 1}] ${titleOf(i)}`, t || T('spNoNotes'), '');
+    }
+  }
+  return lines.join('\n');
+}
+function writeNames() {
+  const sp = speakerPlan(); if (!sp) return;
+  sp.owner.forEach((name, i) => {
+    const s = parseSlide(i);
+    let a = s.querySelector('.speaker-notes');
+    if (!a) { a = s.ownerDocument.createElement('aside'); a.className = 'speaker-notes'; s.appendChild(a); }
+    const t = a.textContent.trim() === '—' ? '' : a.textContent.trim();
+    if (!new RegExp('^\\s*' + escRe(name) + '\\s*[—–:-]', 'iu').test(t)) a.textContent = `${name} — ${t}`.trim();
+    deck.slides[i] = s.outerHTML;
+  });
+  notesState = notesState.filter(n => n[1] !== 'spWritten').concat([['fix', 'spWritten']]);
+  rebuild(current);
+}
+const addSpeaker = () => {
+  const v = $('sp-name').value.split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+  for (const x of v) if (!speakers.some(s => s.toLowerCase() === x.toLowerCase()) && speakers.length < 12) speakers.push(x.slice(0, 40));
+  $('sp-name').value = ''; renderSpeakers(); prompt();
+};
+$('sp-add').onclick = addSpeaker;
+$('sp-name').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addSpeaker(); } });
+$('sp-min').addEventListener('input', () => prompt());
+$('sp-chips').addEventListener('click', e => { const b = e.target.closest('button[data-sp]'); if (!b) return; speakers = speakers.filter(s => s !== b.dataset.sp); renderSpeakers(); prompt(); });
+renderSpeakers();
+

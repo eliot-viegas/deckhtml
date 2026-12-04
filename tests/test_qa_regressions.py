@@ -329,6 +329,22 @@ class TestAiTrials(unittest.TestCase):
         self.assertEqual([c for c, t in notes if "notes" in t], ["info"])          # not 5 red lines
         self.assertTrue(all(f"Choix {i}" in n for i, n in enumerate(names, 1)), names)
 
+    def test_several_presenters(self):
+        pg, errs = self.studio()
+        pg.fill("#sp-name", "Léa, Hugo"); pg.keyboard.press("Enter")
+        pg.fill("#sp-min", "12")
+        self.assertIn("Léa, Hugo", pg.input_value("#prompt"))
+        self.assertIn("« Léa — … »", pg.input_value("#prompt"))
+        deck = "<body>" + "".join(f'<section class="slide"><h2>T{i}</h2><aside class="speaker-notes">{"Léa" if i < 3 else "Hugo"} — texte {i} ' + "mot " * 40 + "</aside></section>" for i in range(1, 6)) + "</body>"
+        studio_run(pg, deck)
+        plan = pg.evaluate("DeckStudio.speakerPlan().plan.map(p => [p.name, p.slides])")
+        self.assertEqual(plan, [["Léa", [0, 1]], ["Hugo", [2, 3, 4]]])     # read from the AI's notes
+        script = pg.evaluate("DeckStudio.scriptText()")
+        self.assertIn("== Hugo", script)
+        self.assertIn("[3] T3", script)
+        pg.close()
+        self.assertEqual(errs, [])
+
     def test_english_deck_gets_english_controls(self):
         pg, _ = self.studio()
         studio_run(pg, (TRIALS / "2026-12-03-chatgpt-gratuit-SIMULATION" / "chatgpt-gratuit-test3.html").read_text(encoding="utf-8"))

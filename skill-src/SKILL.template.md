@@ -45,7 +45,10 @@ purpose, sources/files, accessibility needs, reference designs. Ask a question o
 useful or safe result.
 
 Defaults: informed adult audience; language of the brief; 16:9 canvas 1600×900; 8–12 slides for 10–15 min
-(5–7 for a 5-min pitch, 12–18 for a long defence); speaker notes on every slide. Do not invent content to reach
+(5–7 for a 5-min pitch, 12–18 for a long defence); speaker notes on every slide. **Several presenters** (the user names
+them, e.g. « Présentation à 3 voix : Léa, Hugo, Sam »): split the slides into balanced, contiguous blocks (similar speaking
+time, one block per person, in the order given), and start each slide's notes with the presenter's name and a dash:
+`Léa — <full spoken text>`. DeckHTML Studio reads this to show who presents what and to download each person's script. Do not invent content to reach
 a default count. If a count is imposed, respect it and say which density trade-offs you made.
 
 ## 1. Choose your working mode

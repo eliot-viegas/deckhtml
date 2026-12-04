@@ -21,6 +21,8 @@ Also online, nothing to install: https://eliot-viegas.github.io/deckhtml/?lang=e
    presentation.html” (download). The Studio adds the engine, checks every slide and lists what to review (✕ defect,
    ! composition). To fix: “Copier le message de correction” (copy the correction message), paste it to the AI, check again.
 
+Several presenters? Add their first names in the box above the preview before sending the message: the AI splits the
+slides and writes each person's spoken text in the notes; the Studio then shows who presents what and downloads each script.
 After the AI's answer, in the Studio: **Edit text** in the preview, ↑ ↓ ✕ to reorder or delete slides, **Export** to PDF or
 PowerPoint (direct export in Chrome, Edge or Firefox; if Safari cannot, the PDF goes through printing and the Studio says so).
 
