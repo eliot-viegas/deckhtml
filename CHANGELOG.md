@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.4.7 — 2026-12-04
+### Corrigé (Studio)
+- Notes de l'orateur absentes : une seule ligne neutre (« N diapositives sans notes… ce n'est pas un défaut ») au lieu d'une
+  ligne rouge par diapositive, qui laissait croire à des erreurs alors que le résumé disait « aucun défaut ».
+- Présentation sans titres balisés : la liste nomme chaque diapositive par son titre visible (et non « Slide 1, Slide 2… »).
+- « Aucune palette trouvée » reformulé : le style propre de la présentation est conservé.
+
 ## 3.4.6 — 2026-12-03
 ### Corrigé (glisser-déposer : « la zone devient rouge, je relâche, et rien »)
 - L'état s'affiche juste sous la zone : « Lecture de … », puis « chargé » ou l'erreur exacte (avant, l'erreur n'apparaissait que

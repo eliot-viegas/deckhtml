@@ -318,6 +318,17 @@ class TestAiTrials(unittest.TestCase):
         pg.close()
         self.assertEqual(errs, [])
 
+    def test_missing_notes_is_one_neutral_line_and_slides_get_names(self):
+        deck = "<body>" + "".join(f'<section class="slide"><div class="eyebrow">ATELIER</div><div class="ttl">Choix {i}</div></section>' for i in range(1, 6)) + "</body>"
+        pg, errs = self.studio()
+        studio_run(pg, deck)
+        notes = pg.evaluate("[...document.querySelectorAll('#notes li')].map(l => [l.className, l.textContent])")
+        names = pg.evaluate("[...document.querySelectorAll('#slides li')].map(l => l.textContent)")
+        pg.close()
+        self.assertEqual(errs, [])
+        self.assertEqual([c for c, t in notes if "notes" in t], ["info"])          # not 5 red lines
+        self.assertTrue(all(f"Choix {i}" in n for i, n in enumerate(names, 1)), names)
+
     def test_english_deck_gets_english_controls(self):
         pg, _ = self.studio()
         studio_run(pg, (TRIALS / "2026-12-03-chatgpt-gratuit-SIMULATION" / "chatgpt-gratuit-test3.html").read_text(encoding="utf-8"))

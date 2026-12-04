@@ -24,7 +24,7 @@ button{font:inherit;border:0;border-radius:10px;padding:11px 16px;cursor:pointer
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 #summary{font-size:18px;font-weight:650;margin:0 0 10px}
 #notes{margin:0 0 12px;padding-left:18px;color:var(--muted);line-height:1.5;font-size:14px}
-#notes li.bad{color:var(--bad)}#notes li.fix{color:var(--ok)}
+#notes li.bad{color:var(--bad)}#notes li.fix{color:var(--ok)}#notes li.info{color:var(--muted)}
 .slides{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
 .slides li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px;line-height:1.4}
 .slides li b{margin-right:6px}.slides li.ok b{color:var(--ok)}.slides li.ko b{color:var(--bad)}.slides li.wa b{color:var(--warn)}.slides li.sel{outline:2px solid var(--ink)}
@@ -191,15 +191,27 @@ function assemble(text) {
   else notes.push(['fix', 'engineReplaced', { v: %%VERSION_JSON%% }]);
   if (removed) notes.push(['fix', 'activeRemoved', { n: removed }]);
   if (ext || imports) notes.push(['bad', 'external', { n: ext + imports }]);
-  if (!/--bg\s*:/.test(css)) notes.push(['fix', 'noPalette']);
+  if (!/--bg\s*:/.test(css)) notes.push(['info', 'noPalette']);
   const ids = new Map();
+  let missingNotes = 0;
   slides.forEach((s, i) => {
     s.classList.add('slide'); s.classList.toggle('active', i === 0);
     if (!s.id) s.id = 's' + (i + 1);
-    if (!s.getAttribute('aria-label')) s.setAttribute('aria-label', (s.querySelector('h1,h2,.big')?.textContent || 'Slide ' + (i + 1)).trim().slice(0, 120));
-    if (!s.querySelector('.speaker-notes')) { const a = doc.createElement('aside'); a.className = 'speaker-notes'; a.textContent = '—'; s.appendChild(a); notes.push(['bad', 'noNotes', { i: i + 1 }]); }
+    // a readable name for the slide list: its heading, else a title-like element, else the start of its text
+    if (!s.getAttribute('aria-label')) {
+      const h = s.querySelector('h1,h2,h3,[class*="title"],[class*="titre"],[class*="headline"],[class*="heading"],.big,h4');
+      // no heading: the first piece of text that is not a small all-capitals label (eyebrow, section name)
+      const chunks = [];
+      const walk = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) { const v = walk.currentNode.textContent.replace(/\s+/g, ' ').trim(); if (v && !walk.currentNode.parentElement.closest('script,style,.speaker-notes')) chunks.push(v); }
+      const pick = chunks.find(c => c.length >= 4 && c !== c.toUpperCase()) || chunks[0] || '';
+      const name = (h?.textContent.replace(/\s+/g, ' ').trim() || pick);
+      s.setAttribute('aria-label', (name || 'Slide ' + (i + 1)).slice(0, 90));
+    }
+    if (!s.querySelector('.speaker-notes')) { const a = doc.createElement('aside'); a.className = 'speaker-notes'; a.textContent = '—'; s.appendChild(a); missingNotes++; }
     s.querySelectorAll('[id]').forEach(e => ids.set(e.id, (ids.get(e.id) || 0) + 1));
   });
+  if (missingNotes) notes.push(['info', 'noNotesAll', { n: missingNotes }]);  // one neutral line, not a defect per slide
   const dup = [...ids].filter(([, n]) => n > 1).map(([k]) => k);
   if (dup.length) notes.push(['bad', 'dupIds', { ids: dup.slice(0, 5).join(', ') }]);
   const shell = SHELLS[lang].replace(/<html lang="[^"]*"/, `<html lang="${esc((declared || lang).slice(0, 12))}"`);

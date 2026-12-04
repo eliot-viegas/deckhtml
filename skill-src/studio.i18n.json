@@ -57,8 +57,7 @@
   "engineReplaced": "Moteur remplacé par la version officielle {v}.",
   "activeRemoved": "{n} script(s) ou attribut(s) actif(s) retiré(s) des diapositives.",
   "external": "{n} ressource(s) externe(s) retirée(s) (image, police ou CSS en ligne) : une présentation DeckHTML ne dépend jamais d'Internet. Demandez à l'IA un visuel intégré si elle était utile.",
-  "noPalette": "Aucune palette trouvée : palette par défaut appliquée.",
-  "noNotes": "Diapositive {i} : pas de notes orateur.",
+  "noPalette": "Pas de variables de thème DeckHTML : le style de la présentation est conservé, la palette par défaut ne sert qu'aux éléments du moteur.",
   "dupIds": "Identifiants dupliqués ({ids}) : flèches ou dégradés SVG risquent de mal s'afficher.",
   "noColor": "Aucune couleur nette trouvée sur cette image : saisissez les couleurs à la main.",
   "badImage": "Image illisible.",
@@ -124,7 +123,8 @@
   "readError": "Impossible de lire « {name} » : réessayez en cliquant dans la zone pour le choisir.",
   "reading": "Lecture de « {name} »…",
   "loaded": "« {name} » chargé : résultat ci-dessous.",
-  "dropNothing": "Le navigateur n'a transmis aucun fichier lisible ({types}). Cliquez dans la zone pour choisir le fichier, ou glissez-le depuis le Finder."
+  "dropNothing": "Le navigateur n'a transmis aucun fichier lisible ({types}). Cliquez dans la zone pour choisir le fichier, ou glissez-le depuis le Finder.",
+  "noNotesAll": "{n} diapositive(s) sans notes de l'orateur (texte affiché avec la touche N) : ce n'est pas un défaut, la présentation fonctionne. Demandez-les à l'IA si vous en voulez."
  },
  "en": {
   "name": "English",
@@ -184,8 +184,7 @@
   "engineReplaced": "Engine replaced by the official version {v}.",
   "activeRemoved": "{n} script(s) or active attribute(s) removed from the slides.",
   "external": "{n} external resource(s) removed (online image, font or CSS): a DeckHTML presentation never depends on the Internet. Ask the AI for an embedded visual if it was useful.",
-  "noPalette": "No palette found: default palette applied.",
-  "noNotes": "Slide {i}: no speaker notes.",
+  "noPalette": "No DeckHTML theme variables: the presentation keeps its own style; the default palette only serves the engine's elements.",
   "dupIds": "Duplicate ids ({ids}): SVG arrows or gradients may display wrongly.",
   "noColor": "No clear colour found in this image: type the colours by hand.",
   "badImage": "Unreadable image.",
@@ -251,7 +250,8 @@
   "readError": "Could not read “{name}”: try again by clicking the zone to choose it.",
   "reading": "Reading “{name}”…",
   "loaded": "“{name}” loaded: result below.",
-  "dropNothing": "The browser passed no readable file ({types}). Click the zone to choose the file, or drag it from the Finder."
+  "dropNothing": "The browser passed no readable file ({types}). Click the zone to choose the file, or drag it from the Finder.",
+  "noNotesAll": "{n} slide(s) without speaker notes (the text shown with the N key): not a defect, the presentation works. Ask the AI for them if you want some."
  },
  "es": {
   "name": "Español",
@@ -311,8 +311,7 @@
   "engineReplaced": "Motor sustituido por la versión oficial {v}.",
   "activeRemoved": "{n} script(s) o atributo(s) activo(s) eliminado(s) de las diapositivas.",
   "external": "{n} recurso(s) externo(s) eliminado(s) (imagen, fuente o CSS en línea): una presentación DeckHTML nunca depende de Internet. Pide a la IA un visual integrado si era útil.",
-  "noPalette": "No se encontró ninguna paleta: se aplicó la paleta por defecto.",
-  "noNotes": "Diapositiva {i}: sin notas del orador.",
+  "noPalette": "Sin variables de tema DeckHTML: la presentación conserva su estilo; la paleta por defecto solo sirve a los elementos del motor.",
   "dupIds": "Identificadores duplicados ({ids}): las flechas o degradados SVG pueden verse mal.",
   "noColor": "No se encontró ningún color claro en esta imagen: escribe los colores a mano.",
   "badImage": "Imagen ilegible.",
@@ -378,7 +377,8 @@
   "readError": "No se pudo leer «{name}»: inténtalo de nuevo haciendo clic en la zona para elegirlo.",
   "reading": "Leyendo «{name}»…",
   "loaded": "«{name}» cargado: resultado abajo.",
-  "dropNothing": "El navegador no transmitió ningún archivo legible ({types}). Haz clic en la zona para elegir el archivo, o arrástralo desde el Finder."
+  "dropNothing": "El navegador no transmitió ningún archivo legible ({types}). Haz clic en la zona para elegir el archivo, o arrástralo desde el Finder.",
+  "noNotesAll": "{n} diapositiva(s) sin notas del orador (texto mostrado con la tecla N): no es un defecto, la presentación funciona. Pídeselas a la IA si las quieres."
  },
  "de": {
   "name": "Deutsch",
@@ -438,8 +438,7 @@
   "engineReplaced": "Engine durch die offizielle Version {v} ersetzt.",
   "activeRemoved": "{n} Skript(e) oder aktive(s) Attribut(e) aus den Folien entfernt.",
   "external": "{n} externe Ressource(n) entfernt (Online-Bild, -Schrift oder -CSS): eine DeckHTML-Präsentation hängt nie vom Internet ab. Bitte die KI um ein eingebettetes Bild, falls es nützlich war.",
-  "noPalette": "Keine Palette gefunden: Standardpalette angewendet.",
-  "noNotes": "Folie {i}: keine Sprechernotizen.",
+  "noPalette": "Keine DeckHTML-Themenvariablen: die Präsentation behält ihren eigenen Stil; die Standardpalette dient nur den Elementen der Engine.",
   "dupIds": "Doppelte IDs ({ids}): SVG-Pfeile oder -Verläufe werden eventuell falsch angezeigt.",
   "noColor": "Keine klare Farbe in diesem Bild gefunden: Farben bitte von Hand eingeben.",
   "badImage": "Bild nicht lesbar.",
@@ -505,7 +504,8 @@
   "readError": "„{name}“ konnte nicht gelesen werden: erneut versuchen, indem du in das Feld klickst und die Datei wählst.",
   "reading": "„{name}“ wird gelesen…",
   "loaded": "„{name}“ geladen: Ergebnis unten.",
-  "dropNothing": "Der Browser hat keine lesbare Datei übergeben ({types}). Klicke in das Feld, um die Datei zu wählen, oder ziehe sie aus dem Finder."
+  "dropNothing": "Der Browser hat keine lesbare Datei übergeben ({types}). Klicke in das Feld, um die Datei zu wählen, oder ziehe sie aus dem Finder.",
+  "noNotesAll": "{n} Folie(n) ohne Sprechernotizen (Text, der mit der Taste N erscheint): kein Fehler, die Präsentation funktioniert. Bitte die KI darum, wenn du welche möchtest."
  },
  "it": {
   "name": "Italiano",
@@ -565,8 +565,7 @@
   "engineReplaced": "Motore sostituito dalla versione ufficiale {v}.",
   "activeRemoved": "{n} script o attributi attivi rimossi dalle diapositive.",
   "external": "{n} risorsa/e esterna/e rimossa/e (immagine, font o CSS online): una presentazione DeckHTML non dipende mai da Internet. Chiedi all'IA un visual integrato se era utile.",
-  "noPalette": "Nessuna palette trovata: applicata la palette predefinita.",
-  "noNotes": "Diapositiva {i}: nessuna nota del relatore.",
+  "noPalette": "Nessuna variabile di tema DeckHTML: la presentazione conserva il suo stile; la palette predefinita serve solo agli elementi del motore.",
   "dupIds": "Identificatori duplicati ({ids}): frecce o sfumature SVG potrebbero essere visualizzate male.",
   "noColor": "Nessun colore netto trovato in questa immagine: inserisci i colori a mano.",
   "badImage": "Immagine illeggibile.",
@@ -632,7 +631,8 @@
   "readError": "Impossibile leggere «{name}»: riprova facendo clic nella zona per sceglierlo.",
   "reading": "Lettura di «{name}»…",
   "loaded": "«{name}» caricato: risultato qui sotto.",
-  "dropNothing": "Il browser non ha passato alcun file leggibile ({types}). Fai clic nella zona per scegliere il file, oppure trascinalo dal Finder."
+  "dropNothing": "Il browser non ha passato alcun file leggibile ({types}). Fai clic nella zona per scegliere il file, oppure trascinalo dal Finder.",
+  "noNotesAll": "{n} diapositiva/e senza note del relatore (testo mostrato con il tasto N): non è un difetto, la presentazione funziona. Chiedile all'IA se le vuoi."
  },
  "pt": {
   "name": "Português",
@@ -692,8 +692,7 @@
   "engineReplaced": "Motor substituído pela versão oficial {v}.",
   "activeRemoved": "{n} script(s) ou atributo(s) ativo(s) removido(s) dos diapositivos.",
   "external": "{n} recurso(s) externo(s) removido(s) (imagem, tipo de letra ou CSS online): uma apresentação DeckHTML nunca depende da Internet. Peça à IA um visual integrado se era útil.",
-  "noPalette": "Nenhuma paleta encontrada: aplicada a paleta predefinida.",
-  "noNotes": "Diapositivo {i}: sem notas do orador.",
+  "noPalette": "Sem variáveis de tema DeckHTML: a apresentação mantém o seu estilo; a paleta predefinida só serve os elementos do motor.",
   "dupIds": "Identificadores duplicados ({ids}): setas ou gradientes SVG podem aparecer mal.",
   "noColor": "Nenhuma cor nítida encontrada nesta imagem: escreva as cores à mão.",
   "badImage": "Imagem ilegível.",
@@ -759,6 +758,7 @@
   "readError": "Não foi possível ler «{name}»: tente de novo clicando na zona para o escolher.",
   "reading": "A ler «{name}»…",
   "loaded": "«{name}» carregado: resultado abaixo.",
-  "dropNothing": "O navegador não transmitiu nenhum ficheiro legível ({types}). Clique na zona para escolher o ficheiro, ou arraste-o a partir do Finder."
+  "dropNothing": "O navegador não transmitiu nenhum ficheiro legível ({types}). Clique na zona para escolher o ficheiro, ou arraste-o a partir do Finder.",
+  "noNotesAll": "{n} diapositivo(s) sem notas do orador (texto mostrado com a tecla N): não é um defeito, a apresentação funciona. Peça-as à IA se as quiser."
  }
 }
