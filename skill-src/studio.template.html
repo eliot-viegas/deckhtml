@@ -530,7 +530,7 @@ $('q-lang').addEventListener('change', () => { deckLangTouched = true; });
 applyLang(pickLang());
 
 %%TOOLS%%
-window.DeckStudio = {get speakers() { return speakers; }, speakerPlan: () => speakerPlan(), scriptText: () => scriptText(), startEdit, stopEdit, moveSlide, renderSlides, buildPptx, zip, get deck() { return deck; }, get editing() { return editing; }, applyLang, get lang() { return UI; }, get busy() { return busy; }, logoColors, assemble, run, get results() { return results; }, get html() { return built; }, get fixText() { return fixText; }};
+window.DeckStudio = {get speakers() { return speakers; }, speakerPlan: () => speakerPlan(), scriptText: () => scriptText(), scriptPages: () => scriptPages(), exportScript: () => exportScript(), startEdit, stopEdit, moveSlide, renderSlides, buildPptx, zip, get deck() { return deck; }, get editing() { return editing; }, applyLang, get lang() { return UI; }, get busy() { return busy; }, logoColors, assemble, run, get results() { return results; }, get html() { return built; }, get fixText() { return fixText; }};
 })();
 </script>
 </body>

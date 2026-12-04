@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.5.1 — 2026-12-04
+### Changé
+- « Télécharger le script » produit un PDF A4 « script par personne » : une page (ou plus) par orateur, prénom en grand avec
+  une barre aux couleurs de la présentation, ligne « Diapositives 1 à 4 · environ 3,2 min · sections », puis pour chaque
+  diapositive son numéro, son titre et le texte à dire, séparés par des filets ; libellés dans la langue de la présentation ;
+  repli par impression A4 si le navigateur ne dessine pas les pages.
+
 ## 3.5.0 — 2026-12-04
 ### Ajouté (Studio)
 - **Oral à plusieurs** (au-dessus de l'aperçu) : prénoms des orateurs et durée totale ; le message demande à l'IA de répartir

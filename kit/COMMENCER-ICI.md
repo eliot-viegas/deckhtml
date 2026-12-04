@@ -31,7 +31,7 @@ sur un logo (étape 1, « relevez-les sur son logo »).
 
 ## Après la réponse de l'IA, dans le Studio
 - **Oral à plusieurs** (au-dessus de l'aperçu) : ajoutez les prénoms avant d'envoyer le message ; le Studio montre ensuite qui
-  présente quoi et télécharge le script de chacun.
+  présente quoi et télécharge le script par personne (PDF A4, une page par orateur).
 - **Modifier le texte** : corrigez une faute ou un chiffre directement dans l'aperçu ; ↑ ↓ ✕ dans la liste pour réordonner
   ou supprimer une diapositive.
 - **Exporter** : PDF ou PowerPoint (une image par diapositive + notes). Export direct dans Chrome, Edge ou Firefox ; si Safari

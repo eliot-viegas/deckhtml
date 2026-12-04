@@ -10,7 +10,7 @@ and colours, with any AI.*
 **Le plus simple : [ouvrir DeckHTML Studio](https://eliot-viegas.github.io/deckhtml/)** — en ligne, sans compte ; rien n'est envoyé,
 tout reste dans votre navigateur (langue : menu 🌐 ou `?lang=en`, `es`, `de`, `it`, `pt`). Hors ligne : le kit ci-dessous.
 
-**[⬇ Télécharger le kit (DeckHTML-kit-3.5.0.zip)](https://github.com/eliot-viegas/deckhtml/releases/latest)**,
+**[⬇ Télécharger le kit (DeckHTML-kit-3.5.1.zip)](https://github.com/eliot-viegas/deckhtml/releases/latest)**,
 décompressez-le et ouvrez `deckhtml-studio.html` : ce seul fichier prépare le message pour l'IA, fournit `SKILL.md`
 et vérifie la réponse (guide : `COMMENCER-ICI.md`, EN : `START-HERE.md`). Sans compte ni installation :
 1. Joignez `SKILL.md` à votre IA (+ `deckhtml.py` si elle exécute du Python).

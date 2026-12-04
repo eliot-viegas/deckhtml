@@ -335,13 +335,25 @@ class TestAiTrials(unittest.TestCase):
         pg.fill("#sp-min", "12")
         self.assertIn("Léa, Hugo", pg.input_value("#prompt"))
         self.assertIn("« Léa — … »", pg.input_value("#prompt"))
-        deck = "<body>" + "".join(f'<section class="slide"><h2>T{i}</h2><aside class="speaker-notes">{"Léa" if i < 3 else "Hugo"} — texte {i} ' + "mot " * 40 + "</aside></section>" for i in range(1, 6)) + "</body>"
+        deck = '<body lang="fr">' + "".join(f'<section class="slide"><h2>T{i}</h2><aside class="speaker-notes">{"Léa" if i < 3 else "Hugo"} — texte {i} ' + "mot " * 40 + "</aside></section>" for i in range(1, 6)) + "</body>"
         studio_run(pg, deck)
         plan = pg.evaluate("DeckStudio.speakerPlan().plan.map(p => [p.name, p.slides])")
         self.assertEqual(plan, [["Léa", [0, 1]], ["Hugo", [2, 3, 4]]])     # read from the AI's notes
         script = pg.evaluate("DeckStudio.scriptText()")
         self.assertIn("== Hugo", script)
         self.assertIn("[3] T3", script)
+        # the downloadable script: an A4 PDF, one presenter per page
+        pg2 = self.browser.new_page(accept_downloads=True)
+        pg2.goto((ROOT / "deckhtml-studio.html").resolve().as_uri() + "?lang=fr")
+        pg2.fill("#sp-name", "Léa, Hugo"); pg2.keyboard.press("Enter")
+        studio_run(pg2, deck)
+        with pg2.expect_download(timeout=60000) as d:
+            pg2.click("#sp-dl")
+        pdf = Path(d.value.path()).read_bytes()
+        self.assertTrue(d.value.suggested_filename.endswith("script-par-personne.pdf"))
+        self.assertEqual(len(re.findall(rb"/Type /Page\b", pdf)), 2)
+        self.assertIn(b"/MediaBox [0 0 595.28 841.89]", pdf)
+        pg2.close()
         pg.close()
         self.assertEqual(errs, [])
 

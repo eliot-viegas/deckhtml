@@ -142,7 +142,13 @@
   "spFound": "Répartition lue dans les notes de l'IA.",
   "spSplit": "Répartition proposée par le Studio (blocs équilibrés selon la longueur des notes).",
   "spScript": "Script",
-  "spNoNotes": "(pas de notes : à demander à l'IA)"
+  "spNoNotes": "(pas de notes : à demander à l'IA)",
+  "scrSlides": "Diapositives {a} à {b}",
+  "scrSlide": "Diapositive {a}",
+  "scrAbout": "environ {m} min",
+  "scrShort": "Diapo {n}",
+  "scrCont": "suite",
+  "scrFile": "script-par-personne"
  },
  "en": {
   "name": "English",
@@ -287,7 +293,13 @@
   "spFound": "Split read from the AI's notes.",
   "spSplit": "Split proposed by the Studio (balanced blocks by note length).",
   "spScript": "Script",
-  "spNoNotes": "(no notes: ask the AI for them)"
+  "spNoNotes": "(no notes: ask the AI for them)",
+  "scrSlides": "Slides {a} to {b}",
+  "scrSlide": "Slide {a}",
+  "scrAbout": "about {m} min",
+  "scrShort": "Slide {n}",
+  "scrCont": "continued",
+  "scrFile": "script-per-person"
  },
  "es": {
   "name": "Español",
@@ -432,7 +444,13 @@
   "spFound": "Reparto leído en las notas de la IA.",
   "spSplit": "Reparto propuesto por el Studio (bloques equilibrados según la longitud de las notas).",
   "spScript": "Guion",
-  "spNoNotes": "(sin notas: pídeselas a la IA)"
+  "spNoNotes": "(sin notas: pídeselas a la IA)",
+  "scrSlides": "Diapositivas {a} a {b}",
+  "scrSlide": "Diapositiva {a}",
+  "scrAbout": "unos {m} min",
+  "scrShort": "Diapo {n}",
+  "scrCont": "continuación",
+  "scrFile": "guion-por-persona"
  },
  "de": {
   "name": "Deutsch",
@@ -577,7 +595,13 @@
   "spFound": "Aufteilung aus den Notizen der KI gelesen.",
   "spSplit": "Aufteilung vom Studio vorgeschlagen (ausgewogene Blöcke nach Notizlänge).",
   "spScript": "Skript",
-  "spNoNotes": "(keine Notizen: bei der KI anfragen)"
+  "spNoNotes": "(keine Notizen: bei der KI anfragen)",
+  "scrSlides": "Folien {a} bis {b}",
+  "scrSlide": "Folie {a}",
+  "scrAbout": "etwa {m} Min.",
+  "scrShort": "Folie {n}",
+  "scrCont": "Fortsetzung",
+  "scrFile": "skript-pro-person"
  },
  "it": {
   "name": "Italiano",
@@ -722,7 +746,13 @@
   "spFound": "Ripartizione letta nelle note dell'IA.",
   "spSplit": "Ripartizione proposta dallo Studio (blocchi equilibrati secondo la lunghezza delle note).",
   "spScript": "Copione",
-  "spNoNotes": "(nessuna nota: chiedile all'IA)"
+  "spNoNotes": "(nessuna nota: chiedile all'IA)",
+  "scrSlides": "Diapositive da {a} a {b}",
+  "scrSlide": "Diapositiva {a}",
+  "scrAbout": "circa {m} min",
+  "scrShort": "Slide {n}",
+  "scrCont": "segue",
+  "scrFile": "copione-per-persona"
  },
  "pt": {
   "name": "Português",
@@ -867,6 +897,12 @@
   "spFound": "Repartição lida nas notas da IA.",
   "spSplit": "Repartição proposta pelo Studio (blocos equilibrados segundo o tamanho das notas).",
   "spScript": "Guião",
-  "spNoNotes": "(sem notas: peça-as à IA)"
+  "spNoNotes": "(sem notas: peça-as à IA)",
+  "scrSlides": "Diapositivos {a} a {b}",
+  "scrSlide": "Diapositivo {a}",
+  "scrAbout": "cerca de {m} min",
+  "scrShort": "Diapo {n}",
+  "scrCont": "continuação",
+  "scrFile": "guiao-por-pessoa"
  }
 }

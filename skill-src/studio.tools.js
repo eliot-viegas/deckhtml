@@ -90,14 +90,14 @@ function printPdf() {
     + '.stage{width:auto!important}.slide{zoom:.46;break-inside:avoid;page-break-inside:avoid;margin:0 auto 24px}}</style></head>');
   notesState = notesState.filter(n => n[1] !== 'pdfHelp').concat([['fix', 'pdfHelp']]); render();
 }
-async function buildPdf(imgs) {
+async function buildPdf(imgs, W = 960, H = 540) {
   const enc = new TextEncoder(), chunks = [], offsets = [];
   let len = 0;
   const put = x => { const u = typeof x === 'string' ? enc.encode(x) : x; chunks.push(u); len += u.length; };
   const obj = (n, body) => { offsets[n] = len; put(`${n} 0 obj\n`); body(); put('\nendobj\n'); };
   // text strings in UTF-16BE so accents survive in the document title
   const utf16 = str => '<FEFF' + [...str].map(c => { const cp = c.codePointAt(0); const u = cp > 0xFFFF ? [0xD800 + ((cp - 0x10000) >> 10), 0xDC00 + ((cp - 0x10000) & 0x3FF)] : [cp]; return u.map(v => v.toString(16).padStart(4, '0')).join(''); }).join('').toUpperCase() + '>';
-  const W = 960, H = 540, n = imgs.length, first = 4;
+  const n = imgs.length, first = 4;
   put('%PDF-1.4\n'); put(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
   obj(1, () => put('<< /Type /Catalog /Pages 2 0 R >>'));
   obj(2, () => put(`<< /Type /Pages /Count ${n} /Kids [${imgs.map((_, k) => `${first + 3 * k} 0 R`).join(' ')}] >>`));
@@ -128,6 +128,31 @@ async function exportPdf() {
   btn.textContent = label; btn.disabled = false; render();
 }
 // a slide is drawn into a canvas through an SVG <foreignObject>: works in Chromium and Firefox; Safari blocks reading it back
+// draws an element (with its own <style>) into an image through an SVG <foreignObject>; checks the browser really painted it
+async function rasterize(wrap, W, H, scale, bg, type) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject x="0" y="0" width="${W}" height="${H}">${new XMLSerializer().serializeToString(wrap)}</foreignObject></svg>`;
+  const img = new Image();
+  await new Promise((ok, ko) => { img.onload = ok; img.onerror = () => ko(new Error('render')); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+  try { await img.decode(); } catch (_) {}
+  const cv = document.createElement('canvas'); cv.width = W * scale; cv.height = H * scale;
+  const g = cv.getContext('2d'); g.scale(scale, scale);
+  const painted = () => {
+    const t = document.createElement('canvas'); t.width = 64; t.height = Math.round(64 * H / W);
+    const x = t.getContext('2d'); x.drawImage(cv, 0, 0, t.width, t.height);
+    const d = x.getImageData(0, 0, t.width, t.height).data; let lo = Infinity, hi = -Infinity, clear = 0;
+    for (let k = 0; k < d.length; k += 4) { if (d[k + 3] < 250) clear++; const v = d[k] + d[k + 1] + d[k + 2]; lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    return clear < 64 && hi - lo > 40;
+  };
+  let ok = false;
+  for (const wait of [0, 250, 700]) {
+    if (wait) await new Promise(r => setTimeout(r, wait));
+    g.fillStyle = bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg) ? bg : '#ffffff';
+    g.fillRect(0, 0, W, H); g.drawImage(img, 0, 0, W, H);
+    if ((ok = painted())) break;
+  }
+  if (!ok) throw new Error('blank');
+  return new Promise((res, ko) => { try { cv.toBlob(b => (b ? res(b) : ko(new Error('blob'))), type, 0.92); } catch (e) { ko(e); } });
+}
 async function renderSlides(scale = 1.5, onStep = () => {}, type = 'image/png') {
   const w = frame.contentWindow, d = frame.contentDocument;
   const css = [...d.querySelectorAll('style')].filter(s => s.id !== 'dh-edit').map(s => s.textContent).join('\n')
@@ -150,29 +175,7 @@ async function renderSlides(scale = 1.5, onStep = () => {}, type = 'image/png') 
     c.removeAttribute('inert'); c.removeAttribute('aria-hidden');
     c.querySelectorAll('.speaker-notes,[data-dh-edit]').forEach(x => { if (x.classList.contains('speaker-notes')) x.remove(); else { x.removeAttribute('contenteditable'); x.removeAttribute('data-dh-edit'); } });
     wrap.appendChild(c);
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><foreignObject x="0" y="0" width="1600" height="900">${new XMLSerializer().serializeToString(wrap)}</foreignObject></svg>`;
-    const img = new Image();
-    await new Promise((ok, ko) => { img.onload = ok; img.onerror = () => ko(new Error('render')); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
-    try { await img.decode(); } catch (_) {}
-    const cv = document.createElement('canvas'); cv.width = 1600 * scale; cv.height = 900 * scale;
-    const g = cv.getContext('2d'); g.scale(scale, scale);
-    // a slide has an opaque background: a transparent or uniform canvas means the browser painted nothing
-    const painted = () => {
-      const t = document.createElement('canvas'); t.width = 64; t.height = 36;
-      const x = t.getContext('2d'); x.drawImage(cv, 0, 0, 64, 36);
-      const d = x.getImageData(0, 0, 64, 36).data; let lo = Infinity, hi = -Infinity, clear = 0;
-      for (let k = 0; k < d.length; k += 4) { if (d[k + 3] < 250) clear++; const v = d[k] + d[k + 1] + d[k + 2]; lo = Math.min(lo, v); hi = Math.max(hi, v); }
-      return clear < 64 && hi - lo > 40;
-    };
-    let ok = false;
-    for (const wait of [0, 250, 700]) {
-      if (wait) await new Promise(r => setTimeout(r, wait));
-      g.fillStyle = bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg) ? bg : '#ffffff';
-      g.fillRect(0, 0, 1600, 900); g.drawImage(img, 0, 0, 1600, 900);
-      if ((ok = painted())) break;
-    }
-    if (!ok) throw new Error('blank');
-    const blob = await new Promise((ok, ko) => { try { cv.toBlob(b => (b ? ok(b) : ko(new Error('blob'))), type, 0.92); } catch (e) { ko(e); } });
+    const blob = await rasterize(wrap, 1600, 900, scale, bg, type);
     out.push({ blob, notes: (deck.slides[i].match(/<aside class="speaker-notes">([\s\S]*?)<\/aside>/) || [, ''])[1], label: slides[i].getAttribute('aria-label') || '' });
   }
   show(current);
@@ -305,7 +308,7 @@ function renderSpeakers() {
     + `<p class="help">${esc(T(sp.found ? 'spFound' : 'spSplit'))}</p>`
     + `<div class="row" style="margin-top:8px"><button class="ghost" id="sp-dl" type="button">${esc(T('spDownload'))}</button>`
     + (sp.found ? '' : `<button class="ghost" id="sp-write" type="button">${esc(T('spWrite'))}</button>`) + '</div>';
-  $('sp-dl').onclick = () => saveBlob(new Blob([scriptText()], { type: 'text/plain;charset=utf-8' }), baseName() + '-script.txt');
+  $('sp-dl').onclick = exportScript;
   if ($('sp-write')) $('sp-write').onclick = writeNames;
 }
 function scriptText() {
@@ -343,4 +346,77 @@ $('sp-name').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key =
 $('sp-min').addEventListener('input', () => prompt());
 $('sp-chips').addEventListener('click', e => { const b = e.target.closest('button[data-sp]'); if (!b) return; speakers = speakers.filter(s => s !== b.dataset.sp); renderSpeakers(); prompt(); });
 renderSpeakers();
+
+// the script as a document: one A4 page (or more) per presenter, in the deck's colours, like a printed rehearsal script
+function scriptPages() {
+  const sp = speakerPlan(); if (!sp) return null;
+  const dl = (frame.contentDocument.documentElement.lang || UI).slice(0, 2).toLowerCase(), D = I18N[dl] || I18N[UI];
+  const TL = (k, v = {}) => String(D[k] ?? I18N.en[k]).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
+  const root = frame.contentWindow.getComputedStyle(frame.contentDocument.documentElement);
+  const cv = k => root.getPropertyValue(k).trim();
+  const bars = [cv('--text') || '#111111', cv('--accent') || '#d7263d'];
+  const body = cv('--font') || 'system-ui, sans-serif';
+  const cond = '"Oswald", "Barlow Condensed", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
+  const css = `.scr{box-sizing:border-box;width:794px;height:1123px;padding:58px 64px;background:#fff;color:#1c1c1c;font-family:${body};-webkit-font-smoothing:antialiased}
+.scr *{box-sizing:border-box}.scr h1{display:flex;align-items:center;gap:14px;margin:0;font-family:${cond};font-stretch:condensed;font-weight:700;font-size:40px;line-height:1;letter-spacing:-.01em}
+.scr h1 i{display:inline-block;width:7px;height:38px}.scr h1 small{font-size:20px;font-weight:500;color:#8a8a8a;margin-left:6px}
+.scr .meta{font-size:11.5px;line-height:1.4;color:#7c7c7c;margin:10px 0 6px;padding-bottom:16px;border-bottom:1px solid #dcdcdc}
+.scr .row{display:grid;grid-template-columns:86px 1fr;column-gap:14px;padding:14px 0 12px;border-bottom:1px solid #e4e4e4}
+.scr .n{font-family:${cond};font-stretch:condensed;font-weight:600;font-size:12.5px;color:#8a8a8a;padding-top:3px}
+.scr h2{margin:0 0 8px;font-family:${cond};font-stretch:condensed;font-weight:600;font-size:16px;line-height:1.25}
+.scr p{margin:0 0 5px;font-size:11.6px;line-height:1.62;color:#2b2b2b}.scr p.none{color:#9a9a9a;font-style:italic}`;
+  const host = document.createElement('div');
+  host.style.cssText = 'position:fixed;left:-20000px;top:0';
+  const st = document.createElement('style'); st.textContent = css; host.appendChild(st);
+  document.body.appendChild(host);
+  const pages = [], fmt = m => String(Math.round(m * 10) / 10).replace('.', D.dec);
+  const rate = /^(fr|es|it|pt)/.test(dl) ? 140 : 130;
+  sp.plan.forEach((p, k) => {
+    const secs = [...new Set(p.slides.map(i => (/data-section="([^"]*)"/.exec(deck.slides[i]) || [, ''])[1]).filter(Boolean).map(plainNotes))];
+    const range = p.slides.length ? ranges(p.slides).map(([a, b]) => (a === b ? TL('scrSlide', { a: a + 1 }) : TL('scrSlides', { a: a + 1, b: b + 1 }))).join(', ') : TL('spNone');
+    const meta = [range, p.words ? TL('scrAbout', { m: fmt(p.words / rate) }) : '', secs.join(', ')].filter(Boolean).join(' · ');
+    const newPage = cont => {
+      const pg = document.createElement('div'); pg.className = 'scr';
+      pg.innerHTML = `<h1><i style="background:${bars[k % 2]}"></i>${esc(p.name)}${cont ? `<small>(${esc(TL('scrCont'))})</small>` : ''}</h1>` + (cont ? '' : `<div class="meta">${esc(meta)}</div>`);
+      const box = document.createElement('div'); pg.appendChild(box); host.appendChild(pg); pages.push(pg); return box;
+    };
+    let box = newPage(false);
+    // the page has a fixed A4 height: compare where the content ends with the bottom margin
+    const full = () => box.getBoundingClientRect().bottom - box.parentElement.getBoundingClientRect().top > 1123 - 58;
+    for (const i of p.slides) {
+      const text = sp.notes[i].replace(new RegExp('^\\s*' + escRe(p.name) + '\\s*[—–:-]\\s*', 'iu'), '');
+      const row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = `<div class="n">${esc(TL('scrShort', { n: i + 1 }))}</div><div><h2>${esc(titleOf(i))}</h2>`
+        + (text ? text.split(/\n+/).map(t => `<p>${esc(t)}</p>`).join('') : `<p class="none">${esc(T('spNoNotes'))}</p>`) + '</div>';
+      box.appendChild(row);
+      if (full() && box.children.length > 1) { row.remove(); box = newPage(true); box.appendChild(row); }
+    }
+  });
+  return { host, pages, css, name: TL('scrFile') };
+}
+async function exportScript() {
+  const btn = $('sp-dl'), label = btn.textContent, sp = scriptPages(); if (!sp) return;
+  btn.disabled = true;
+  try {
+    const imgs = [];
+    for (let i = 0; i < sp.pages.length; i++) {
+      btn.textContent = T('exporting', { i: i + 1, n: sp.pages.length });
+      const wrap = document.createElementNS('http://www.w3.org/1999/xhtml', 'div');
+      const st = document.createElementNS('http://www.w3.org/1999/xhtml', 'style'); st.textContent = sp.css; wrap.appendChild(st);
+      wrap.appendChild(sp.pages[i].cloneNode(true));
+      imgs.push({ blob: await rasterize(wrap, 794, 1123, 2, '#ffffff', 'image/jpeg'), w: 1588, h: 2246 });
+    }
+    saveBlob(await buildPdf(imgs, 595.28, 841.89), baseName() + '-' + sp.name + '.pdf');
+  } catch (e) {
+    // the browser could not draw the pages: print them instead (A4 portrait, one presenter per page)
+    const f = document.createElement('iframe');
+    f.style.cssText = 'position:fixed;left:-20000px;top:0;width:794px;height:1123px;border:0';
+    f.onload = () => setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } finally { setTimeout(() => f.remove(), 120000); } }, 300);
+    document.body.appendChild(f);
+    f.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(deck.title || '')}</title><style>@page{size:A4;margin:0}body{margin:0}${sp.css}.scr{page-break-after:always;break-after:page}</style></head><body>${sp.pages.map(pg => pg.outerHTML).join('')}</body></html>`;
+    notesState = notesState.filter(n => n[1] !== 'pdfHelp').concat([['fix', 'pdfHelp']]); render();
+  } finally {
+    sp.host.remove(); btn.textContent = label; btn.disabled = false;
+  }
+}
 
